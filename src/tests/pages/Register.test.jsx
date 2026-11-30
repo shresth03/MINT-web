@@ -156,11 +156,23 @@ describe('Create account: step 2, Organization', () => {
     fireEvent.change(screen.getByLabelText('Country / region'), { target: { value: 'GB' } })
     fireEvent.change(screen.getByLabelText('Your name'), { target: { value: 'Bob Lee' } })
     fireEvent.change(screen.getByLabelText('Your role (e.g. Editor)'), { target: { value: 'Editor' } })
+    fireEvent.change(screen.getByLabelText(/^Country code/), { target: { value: 'GB' } })
+    fireEvent.change(screen.getByLabelText('Phone number'), { target: { value: '7700 900123' } })
     fireEvent.click(screen.getByRole('button', { name: 'Request organization access' }))
 
     await waitFor(() => expect(mockSignUp).toHaveBeenCalledWith('bob@news.org', 'password123', 'bob', 'reporter', {
-      org_name: 'City News', org_type: 'News outlet', website: 'citynews.org', country: 'GB', contact_name: 'Bob Lee', contact_role: 'Editor',
+      org_name: 'City News', org_type: 'News outlet', website: 'citynews.org', country: 'GB', contact_name: 'Bob Lee', contact_role: 'Editor', phone: '+447700900123',
     }))
+  })
+
+  it('needs the contact phone number', () => {
+    renderRegister()
+    fireEvent.click(screen.getByRole('radio', { name: /Organization/ }))
+    fillStep1({ username: 'bob', email: 'bob@news.org' })
+    expect(screen.getByLabelText('Phone number')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Request organization access' }))
+    expect(screen.getByText('Enter a valid phone number')).toBeInTheDocument()
+    expect(mockSignUp).not.toHaveBeenCalled()
   })
 
   it('checks the website looks like a website', () => {

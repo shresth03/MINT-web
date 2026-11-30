@@ -53,6 +53,9 @@ function DetailsStep({ isOrg, loading, onSubmit }) {
   const set = k => e => setV(s => ({ ...s, [k]: typeof e === 'string' ? e : e.target.value }))
   const dialCountry = useMemo(() => COUNTRIES.find(c => c.code === v.dial), [v.dial])
   const t = k => (v[k] || '').trim()
+  const digits = (v.phone || '').replace(/\D/g, '')
+  const phoneOk = () => digits.length >= 6 && digits.length <= 15
+  const phone = `+${dialCountry?.dial ?? ''}${digits}`
 
   const validate = () => {
     const e = {}
@@ -63,10 +66,10 @@ function DetailsStep({ isOrg, loading, onSubmit }) {
       if (!v.country) e.country = 'Choose a country'
       if (!t('contact_name')) e.contact_name = 'Enter your name'
       if (!t('contact_role')) e.contact_role = 'Enter your role'
+      if (!phoneOk()) e.phone = 'Enter a valid phone number'
     } else {
       if (!t('full_name')) e.full_name = 'Enter your full name'
-      const digits = (v.phone || '').replace(/\D/g, '')
-      if (digits.length < 6 || digits.length > 15) e.phone = 'Enter a valid phone number'
+      if (!phoneOk()) e.phone = 'Enter a valid phone number'
       if (!v.country) e.country = 'Choose a country'
       if (!v.birth_date) e.birth_date = 'Choose your date of birth'
     }
@@ -79,10 +82,29 @@ function DetailsStep({ isOrg, loading, onSubmit }) {
     setErrors(e)
     if (Object.keys(e).length) return
     const details = isOrg
-      ? { org_name: v.org_name, org_type: v.org_type, website: v.website, country: v.country, contact_name: v.contact_name, contact_role: v.contact_role }
-      : { full_name: v.full_name, phone: `+${dialCountry?.dial ?? ''}${(v.phone || '').replace(/\D/g, '')}`, country: v.country, birth_date: v.birth_date }
+      ? { org_name: v.org_name, org_type: v.org_type, website: v.website, country: v.country, contact_name: v.contact_name, contact_role: v.contact_role, phone }
+      : { full_name: v.full_name, phone, country: v.country, birth_date: v.birth_date }
     onSubmit(details)
   }
+
+  // Country code + phone number: an individual's own, or the organization contact's.
+  const phoneRow = (
+    <>
+      <div className="mr-row">
+        <label className="mh-fld sel">
+          <select value={v.dial} onChange={set('dial')} aria-label={`Country code, ${dialCountry?.name} +${dialCountry?.dial}`}>
+            {BY_NAME.map(c => <option key={c.code} value={c.code}>{`${flagOf(c.code)} +${c.dial}`}</option>)}
+          </select>
+          <span>Code</span>
+        </label>
+        <label className="mh-fld">
+          <input type="tel" placeholder=" " value={v.phone || ''} onChange={set('phone')} autoComplete="tel-national" />
+          <span>Phone number</span>
+        </label>
+      </div>
+      {errors.phone && <p className="mr-err">{errors.phone}</p>}
+    </>
+  )
 
   return (
     <form className="mh-form" onSubmit={submit} noValidate>
@@ -99,25 +121,14 @@ function DetailsStep({ isOrg, loading, onSubmit }) {
           <CountrySelect label="Country / region" value={v.country || ''} onChange={set('country')} error={errors.country} />
           <Field label="Your name" error={errors.contact_name}><input placeholder=" " value={v.contact_name || ''} onChange={set('contact_name')} autoComplete="name" /></Field>
           <Field label="Your role (e.g. Editor)" error={errors.contact_role}><input placeholder=" " value={v.contact_role || ''} onChange={set('contact_role')} autoComplete="organization-title" /></Field>
+          {phoneRow}
           <button type="submit" className="mh-btn red" disabled={loading}>{loading ? 'Sending…' : 'Request organization access'}</button>
           <p className="mr-note">You can use MINT as an individual while we review it.</p>
         </>
       ) : (
         <>
           <Field label="Full name" error={errors.full_name}><input placeholder=" " value={v.full_name || ''} onChange={set('full_name')} autoComplete="name" /></Field>
-          <div className="mr-row">
-            <label className="mh-fld sel">
-              <select value={v.dial} onChange={set('dial')} aria-label={`Country code, ${dialCountry?.name} +${dialCountry?.dial}`}>
-                {BY_NAME.map(c => <option key={c.code} value={c.code}>{`${flagOf(c.code)} +${c.dial}`}</option>)}
-              </select>
-              <span>Code</span>
-            </label>
-            <label className="mh-fld">
-              <input type="tel" placeholder=" " value={v.phone || ''} onChange={set('phone')} autoComplete="tel-national" />
-              <span>Phone number</span>
-            </label>
-          </div>
-          {errors.phone && <p className="mr-err">{errors.phone}</p>}
+          {phoneRow}
           <CountrySelect label="Country / region" value={v.country || ''} onChange={set('country')} error={errors.country} />
           <Field label="Date of birth" error={errors.birth_date} className="date">
             <input type="date" max={today()} min="1900-01-01" value={v.birth_date || ''} onChange={set('birth_date')} autoComplete="bday" />
