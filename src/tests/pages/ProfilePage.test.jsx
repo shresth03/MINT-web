@@ -55,7 +55,7 @@ describe('ProfilePage', () => {
 
   it('renders MY PROFILE title', () => {
     renderPage()
-    expect(screen.getByText('MY PROFILE')).toBeInTheDocument()
+    expect(screen.getByText('My profile')).toBeInTheDocument()
   })
 
   it('shows the username in the input', () => {
@@ -78,7 +78,7 @@ describe('ProfilePage', () => {
     })
 
     renderPage()
-    fireEvent.click(screen.getByText('SAVE CHANGES'))
+    fireEvent.click(screen.getByText('Save changes'))
     await waitFor(() => {
       expect(mockUpdateProfile).toHaveBeenCalled()
     })
@@ -89,7 +89,7 @@ describe('ProfilePage', () => {
 
   it('shows Saved! banner after successful save', async () => {
     renderPage()
-    fireEvent.click(screen.getByText('SAVE CHANGES'))
+    fireEvent.click(screen.getByText('Save changes'))
     await waitFor(() => {
       expect(screen.getByText(/Saved!/i)).toBeInTheDocument()
     })
@@ -98,7 +98,7 @@ describe('ProfilePage', () => {
   it('schedules Saved! banner dismissal after 2000ms', async () => {
     const timeoutSpy = vi.spyOn(globalThis, 'setTimeout')
     renderPage()
-    fireEvent.click(screen.getByText('SAVE CHANGES'))
+    fireEvent.click(screen.getByText('Save changes'))
     await waitFor(() => expect(screen.getByText(/Saved!/i)).toBeInTheDocument())
     expect(timeoutSpy).toHaveBeenCalledWith(expect.any(Function), 2000)
     timeoutSpy.mockRestore()
@@ -108,7 +108,7 @@ describe('ProfilePage', () => {
     renderPage()
     const input = screen.getByPlaceholderText('your username')
     fireEvent.change(input, { target: { value: 'alice_new' } })
-    fireEvent.click(screen.getByText('SAVE CHANGES'))
+    fireEvent.click(screen.getByText('Save changes'))
     await waitFor(() => {
       expect(mockUpdateProfile).toHaveBeenCalledWith({ username: 'alice_new' })
     })
@@ -117,7 +117,7 @@ describe('ProfilePage', () => {
   it('does not show Saved! if updateProfile returns an error', async () => {
     mockUpdateProfile.mockResolvedValue({ error: { message: 'DB error' } })
     renderPage()
-    fireEvent.click(screen.getByText('SAVE CHANGES'))
+    fireEvent.click(screen.getByText('Save changes'))
     await waitFor(() => expect(mockUpdateProfile).toHaveBeenCalled())
     expect(screen.queryByText(/Saved!/i)).not.toBeInTheDocument()
   })

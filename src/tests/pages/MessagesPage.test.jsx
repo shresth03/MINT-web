@@ -141,7 +141,7 @@ describe('MessagesPage', () => {
     renderPage()
     fireEvent.click(screen.getByText('signal_desk'))
     expect(await screen.findByText(/This is the start of your conversation with @signal_desk/)).toBeInTheDocument()
-    expect(screen.getByText('PUBLIC USER')).toBeInTheDocument()
+    expect(screen.getAllByText('Individual').length).toBeGreaterThan(0)
   })
 
   // ── Composer ─────────────────────────────────────────────────────────────
@@ -243,7 +243,7 @@ describe('MessagesPage', () => {
     fireEvent.click(screen.getByText('Mumbai Flood'))
     expect(await screen.findByText('Water is rising')).toBeInTheDocument()
     expect(screen.getByText('geo_watch')).toBeInTheDocument()
-    expect(screen.getByText('3 MEMBERS')).toBeInTheDocument()
+    expect(screen.getByText('3 Members')).toBeInTheDocument()
     expect(screen.queryByText(/VIEW PROFILE/)).not.toBeInTheDocument()
   })
 

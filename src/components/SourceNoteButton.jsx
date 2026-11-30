@@ -40,7 +40,7 @@ export default function SourceNoteButton({ post }) {
           padding:'2px 8px', borderRadius:4, marginTop:8,
           background: cs.bg, border:`1px solid ${cs.color}33`
         }}>
-          <span style={{ fontFamily:'var(--mono)', fontSize:9, fontWeight:700, color:cs.color, letterSpacing:1 }}>
+          <span style={{ fontFamily:'var(--mono)', fontSize: 11, fontWeight: 600, color:cs.color, letterSpacing: 0.3 }}>
             {cs.label}
           </span>
           {claim.resolution_note && (
@@ -53,8 +53,8 @@ export default function SourceNoteButton({ post }) {
         onClick={() => setOpen(true)}
         style={{
           background:'none', border:'1px solid var(--border)', borderRadius:4,
-          padding:'3px 10px', fontFamily:'var(--mono)', fontSize:9,
-          color:'var(--muted)', cursor:'pointer', letterSpacing:1,
+          padding:'3px 10px', fontFamily:'var(--mono)', fontSize: 11,
+          color:'var(--muted)', cursor:'pointer', letterSpacing: 0.3,
           marginTop:8, transition:'all 0.15s'
         }}
         onMouseOver={e => { e.currentTarget.style.color='#ff9f43'; e.currentTarget.style.borderColor='#ff9f43' }}
@@ -75,12 +75,12 @@ export default function SourceNoteButton({ post }) {
           }} onClick={e => e.stopPropagation()}>
 
             <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:16 }}>
-              <div style={{ fontFamily:'var(--mono)', fontSize:11, letterSpacing:2, color:'var(--accent)' }}>COMMUNITY NOTES</div>
+              <div style={{ fontFamily:'var(--mono)', fontSize: 12, letterSpacing: 0.3, color:'var(--accent)' }}>Community notes</div>
               <button onClick={() => setOpen(false)} style={{ background:'none', border:'none', color:'var(--muted)', cursor:'pointer', fontSize:18 }}>×</button>
             </div>
 
             <div style={{ background:'var(--bg)', border:'1px solid var(--border)', borderRadius:6, padding:12, marginBottom:16 }}>
-              <div style={{ fontFamily:'var(--mono)', fontSize:10, color:'var(--muted)', marginBottom:6 }}>
+              <div style={{ fontFamily:'var(--mono)', fontSize: 12, color:'var(--muted)', marginBottom:6 }}>
                 {post.users?.username || 'Unknown'}
               </div>
               <div style={{ fontSize:12, color:'var(--text)', lineHeight:1.5 }}>
@@ -93,7 +93,7 @@ export default function SourceNoteButton({ post }) {
                 padding:'8px 12px', borderRadius:6, marginBottom:16,
                 background: cs.bg, border:`1px solid ${cs.color}22`
               }}>
-                <span style={{ fontFamily:'var(--mono)', fontSize:11, fontWeight:700, color:cs.color }}>{cs.label}</span>
+                <span style={{ fontFamily:'var(--mono)', fontSize: 12, fontWeight: 600, color:cs.color }}>{cs.label}</span>
                 {claim.resolution_note && (
                   <span style={{ fontSize:11, color:'var(--muted)', marginLeft:8 }}>— {claim.resolution_note}</span>
                 )}
@@ -101,29 +101,29 @@ export default function SourceNoteButton({ post }) {
             )}
 
             <div style={{ display:'flex', gap:10, marginBottom:16 }}>
-              <div style={{ flex:1, padding:'8px 12px', background:'rgba(255,71,87,0.06)', border:'1px solid rgba(255,71,87,0.2)', borderRadius:6, fontFamily:'var(--mono)', fontSize:10, color:'#ff4757', textAlign:'center' }}>
+              <div style={{ flex:1, padding:'8px 12px', background:'rgba(255,71,87,0.06)', border:'1px solid rgba(255,71,87,0.2)', borderRadius:6, fontFamily:'var(--mono)', fontSize: 12, color:'#ff4757', textAlign:'center' }}>
                 ⚑ CHALLENGING<br/><span style={{ fontSize:18, fontWeight:700 }}>{challengeWeight}</span>
               </div>
-              <div style={{ flex:1, padding:'8px 12px', background:'rgba(0,255,136,0.06)', border:'1px solid rgba(0,255,136,0.2)', borderRadius:6, fontFamily:'var(--mono)', fontSize:10, color:'var(--verified)', textAlign:'center' }}>
+              <div style={{ flex:1, padding:'8px 12px', background:'rgba(0,255,136,0.06)', border:'1px solid rgba(0,255,136,0.2)', borderRadius:6, fontFamily:'var(--mono)', fontSize: 12, color:'var(--verified)', textAlign:'center' }}>
                 ✓ SUPPORTING<br/><span style={{ fontSize:18, fontWeight:700 }}>{supportWeight}</span>
               </div>
             </div>
 
             {notes.length > 0 && (
               <div style={{ marginBottom:16 }}>
-                <div style={{ fontFamily:'var(--mono)', fontSize:9, letterSpacing:2, color:'var(--muted)', marginBottom:8 }}>NOTES ({notes.length})</div>
+                <div style={{ fontFamily:'var(--mono)', fontSize: 11, letterSpacing: 0.3, color:'var(--muted)', marginBottom:8 }}>NOTES ({notes.length})</div>
                 {notes.map(n => (
                   <div key={n.id} style={{
                     padding:'10px 12px', marginBottom:8, background:'var(--bg)', borderRadius:6,
                     border:`1px solid ${n.stance==='challenges' ? 'rgba(255,71,87,0.25)' : 'rgba(0,255,136,0.2)'}`
                   }}>
                     <div style={{ display:'flex', gap:8, alignItems:'center', marginBottom:6 }}>
-                      <span style={{ fontFamily:'var(--mono)', fontSize:10, fontWeight:600, color: n.users?.role==='osint' ? 'var(--verified)' : 'var(--text)' }}>
+                      <span style={{ fontFamily:'var(--mono)', fontSize: 12, fontWeight:600, color: n.users?.role==='osint' ? 'var(--verified)' : 'var(--text)' }}>
                         {n.users?.username || 'Unknown'}
                         {n.users?.role==='osint' && <span style={{ color:'var(--verified)', marginLeft:3 }}>◆</span>}
                       </span>
                       <span style={{
-                        fontFamily:'var(--mono)', fontSize:8, padding:'1px 6px', borderRadius:3,
+                        fontFamily:'var(--mono)', fontSize: 10, padding:'1px 6px', borderRadius:3,
                         background: n.stance==='challenges' ? 'rgba(255,71,87,0.15)' : 'rgba(0,255,136,0.12)',
                         color: n.stance==='challenges' ? '#ff4757' : 'var(--verified)'
                       }}>
@@ -138,7 +138,7 @@ export default function SourceNoteButton({ post }) {
 
             {!submitted && !userNote ? (
               <div>
-                <div style={{ fontFamily:'var(--mono)', fontSize:9, letterSpacing:2, color:'var(--muted)', marginBottom:10 }}>WRITE A NOTE</div>
+                <div style={{ fontFamily:'var(--mono)', fontSize: 11, letterSpacing: 0.3, color:'var(--muted)', marginBottom:10 }}>Write a note</div>
                 <div style={{ display:'flex', gap:8, marginBottom:12 }}>
                   {['challenges','supports'].map(s => (
                     <button key={s} onClick={() => setStance(s)} style={{
@@ -162,20 +162,20 @@ export default function SourceNoteButton({ post }) {
                   onBlur={e => e.target.style.borderColor='var(--border)'}
                 />
                 <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center' }}>
-                  <span style={{ fontFamily:'var(--mono)', fontSize:9, color:'var(--muted)' }}>
+                  <span style={{ fontFamily:'var(--mono)', fontSize: 11, color:'var(--muted)' }}>
                     {body.length}/500
                     {err && <span style={{ color:'var(--accent2)', marginLeft:8 }}>⚠ {err}</span>}
                   </span>
                   <div style={{ display:'flex', gap:8 }}>
-                    <button onClick={() => setOpen(false)} style={{ padding:'7px 14px', background:'transparent', border:'1px solid var(--border)', color:'var(--muted)', borderRadius:4, fontFamily:'var(--mono)', fontSize:10, cursor:'pointer' }}>CANCEL</button>
+                    <button onClick={() => setOpen(false)} style={{ padding:'7px 14px', background:'transparent', border:'1px solid var(--border)', color:'var(--muted)', borderRadius:4, fontFamily:'var(--mono)', fontSize: 12, cursor:'pointer' }}>Cancel</button>
                     <button onClick={handleSubmit} disabled={!body.trim() || submitting} style={{
                       padding:'7px 16px',
                       background: stance==='challenges' ? '#ff4757' : 'var(--verified)',
-                      color:'#000', border:'none', borderRadius:4, fontFamily:'var(--mono)', fontSize:10, fontWeight:700,
+                      color:'#000', border:'none', borderRadius:4, fontFamily:'var(--mono)', fontSize: 12, fontWeight: 600,
                       cursor: !body.trim() || submitting ? 'not-allowed' : 'pointer',
-                      opacity: !body.trim() || submitting ? 0.5 : 1, letterSpacing:1
+                      opacity: !body.trim() || submitting ? 0.5 : 1, letterSpacing: 0.3
                     }}>
-                      {submitting ? '...' : 'SUBMIT NOTE'}
+                      {submitting ? '...' : 'Submit note'}
                     </button>
                   </div>
                 </div>
@@ -183,7 +183,7 @@ export default function SourceNoteButton({ post }) {
             ) : userNote && !submitted ? (
               <EditNoteSection userNote={userNote} updateNote={updateNote} deleteNote={deleteNote} />
             ) : (
-              <div style={{ padding:'12px 16px', background:'rgba(0,255,136,0.06)', border:'1px solid rgba(0,255,136,0.2)', borderRadius:6, fontFamily:'var(--mono)', fontSize:11, color:'var(--verified)', textAlign:'center' }}>
+              <div style={{ padding:'12px 16px', background:'rgba(0,255,136,0.06)', border:'1px solid rgba(0,255,136,0.2)', borderRadius:6, fontFamily:'var(--mono)', fontSize: 12, color:'var(--verified)', textAlign:'center' }}>
                 ✓ Your note has been submitted
               </div>
             )}

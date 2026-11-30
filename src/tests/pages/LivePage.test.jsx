@@ -79,7 +79,7 @@ describe('LivePage', () => {
   it('shows ◷ SCHEDULED section heading', () => {
     renderPage()
     // The scheduled section header has the ◷ symbol prefix
-    expect(screen.getByText('◷ SCHEDULED')).toBeInTheDocument()
+    expect(screen.getByText('◷ Scheduled')).toBeInTheDocument()
   })
 
   it('shows GO LIVE button for eligible users', async () => {
@@ -98,7 +98,7 @@ describe('LivePage', () => {
   it('closes create modal on CANCEL', async () => {
     renderPage()
     fireEvent.click((await screen.findAllByText('▶ GO LIVE'))[0])
-    fireEvent.click(screen.getByText('CANCEL'))
+    fireEvent.click(screen.getByText('Cancel'))
     expect(screen.queryByPlaceholderText(/Stream title/i)).not.toBeInTheDocument()
   })
 

@@ -30,13 +30,13 @@ describe('Register page', () => {
 
   it('renders account type selector with Public and Reporter options', () => {
     renderRegister()
-    expect(screen.getByText(/PUBLIC/i)).toBeInTheDocument()
-    expect(screen.getByText(/REPORTER/i)).toBeInTheDocument()
+    expect(screen.getByText(/Individual/i)).toBeInTheDocument()
+    expect(screen.getByText(/Organization/i)).toBeInTheDocument()
   })
 
   it('defaults to public account type — public button has active background', () => {
     renderRegister()
-    const publicBtn = screen.getByText(/PUBLIC/i).closest('button')
+    const publicBtn = screen.getByText(/Individual/i).closest('button')
     // Active state sets a non-transparent rgba background
     expect(publicBtn.style.background).not.toBe('transparent')
     expect(publicBtn.style.background).not.toBe('')
@@ -44,7 +44,7 @@ describe('Register page', () => {
 
   it('switches to reporter when clicked — reporter button gets active background', () => {
     renderRegister()
-    const reporterBtn = screen.getByText(/REPORTER/i).closest('button')
+    const reporterBtn = screen.getByText(/Organization/i).closest('button')
     fireEvent.click(reporterBtn)
     expect(reporterBtn.style.background).not.toBe('transparent')
     expect(reporterBtn.style.background).not.toBe('')
@@ -52,7 +52,7 @@ describe('Register page', () => {
 
   it('shows validation error when fields are empty', async () => {
     renderRegister()
-    fireEvent.click(screen.getByText('CREATE ACCOUNT'))
+    fireEvent.click(screen.getByText('Create account'))
     await waitFor(() => {
       expect(screen.getByText(/fill in all fields/i)).toBeInTheDocument()
     })
@@ -63,7 +63,7 @@ describe('Register page', () => {
     fireEvent.change(screen.getByPlaceholderText('Username'), { target: { value: 'alice' } })
     fireEvent.change(screen.getByPlaceholderText('Email address'), { target: { value: 'alice@test.com' } })
     fireEvent.change(screen.getByPlaceholderText(/Password/i), { target: { value: '123' } })
-    fireEvent.click(screen.getByText('CREATE ACCOUNT'))
+    fireEvent.click(screen.getByText('Create account'))
     await waitFor(() => {
       expect(screen.getByText(/at least 6 characters/i)).toBeInTheDocument()
     })
@@ -74,7 +74,7 @@ describe('Register page', () => {
     fireEvent.change(screen.getByPlaceholderText('Username'), { target: { value: 'alice' } })
     fireEvent.change(screen.getByPlaceholderText('Email address'), { target: { value: 'alice@test.com' } })
     fireEvent.change(screen.getByPlaceholderText(/Password/i), { target: { value: 'password123' } })
-    fireEvent.click(screen.getByText('CREATE ACCOUNT'))
+    fireEvent.click(screen.getByText('Create account'))
     await waitFor(() => {
       expect(mockSignUp).toHaveBeenCalledWith('alice@test.com', 'password123', 'alice', 'public')
     })
@@ -82,11 +82,11 @@ describe('Register page', () => {
 
   it('calls signUp with reporter role when reporter is selected', async () => {
     renderRegister()
-    fireEvent.click(screen.getByText(/REPORTER/i).closest('button'))
+    fireEvent.click(screen.getByText(/Organization/i).closest('button'))
     fireEvent.change(screen.getByPlaceholderText('Username'), { target: { value: 'bob' } })
     fireEvent.change(screen.getByPlaceholderText('Email address'), { target: { value: 'bob@test.com' } })
     fireEvent.change(screen.getByPlaceholderText(/Password/i), { target: { value: 'password123' } })
-    fireEvent.click(screen.getByText('CREATE ACCOUNT'))
+    fireEvent.click(screen.getByText('Create account'))
     await waitFor(() => {
       expect(mockSignUp).toHaveBeenCalledWith('bob@test.com', 'password123', 'bob', 'reporter')
     })
@@ -98,7 +98,7 @@ describe('Register page', () => {
     fireEvent.change(screen.getByPlaceholderText('Username'), { target: { value: 'alice' } })
     fireEvent.change(screen.getByPlaceholderText('Email address'), { target: { value: 'alice@test.com' } })
     fireEvent.change(screen.getByPlaceholderText(/Password/i), { target: { value: 'password123' } })
-    fireEvent.click(screen.getByText('CREATE ACCOUNT'))
+    fireEvent.click(screen.getByText('Create account'))
     await waitFor(() => {
       expect(mockNavigate).toHaveBeenCalledWith('/feed')
     })
@@ -110,7 +110,7 @@ describe('Register page', () => {
     fireEvent.change(screen.getByPlaceholderText('Username'), { target: { value: 'alice' } })
     fireEvent.change(screen.getByPlaceholderText('Email address'), { target: { value: 'alice@test.com' } })
     fireEvent.change(screen.getByPlaceholderText(/Password/i), { target: { value: 'password123' } })
-    fireEvent.click(screen.getByText('CREATE ACCOUNT'))
+    fireEvent.click(screen.getByText('Create account'))
     await waitFor(() => {
       expect(mockNavigate).toHaveBeenCalledWith('/verify-email?email=alice%40test.com')
     })
@@ -122,7 +122,7 @@ describe('Register page', () => {
     fireEvent.change(screen.getByPlaceholderText('Username'), { target: { value: 'alice' } })
     fireEvent.change(screen.getByPlaceholderText('Email address'), { target: { value: 'alice@test.com' } })
     fireEvent.change(screen.getByPlaceholderText(/Password/i), { target: { value: 'password123' } })
-    fireEvent.click(screen.getByText('CREATE ACCOUNT'))
+    fireEvent.click(screen.getByText('Create account'))
     await waitFor(() => {
       expect(screen.getByText('Email already in use')).toBeInTheDocument()
     })
@@ -144,14 +144,14 @@ describe('Register page', () => {
 
   it('active account type button background uses CSS variable, not hardcoded hex', () => {
     renderRegister()
-    const publicBtn = screen.getByText(/PUBLIC/i).closest('button')
+    const publicBtn = screen.getByText(/Individual/i).closest('button')
     // CSS variable value should be var(--active-bg), not a raw rgba/hex
     expect(publicBtn.style.background).toBe('var(--active-bg)')
   })
 
   it('inactive account type button has transparent background', () => {
     renderRegister()
-    const reporterBtn = screen.getByText(/REPORTER/i).closest('button')
+    const reporterBtn = screen.getByText(/Organization/i).closest('button')
     expect(reporterBtn.style.background).toBe('transparent')
   })
 
@@ -187,7 +187,7 @@ describe('Register page', () => {
     fireEvent.change(screen.getByPlaceholderText('Username'), { target: { value: 'taken_name' } })
     fireEvent.change(screen.getByPlaceholderText('Email address'), { target: { value: 'new@test.com' } })
     fireEvent.change(screen.getByPlaceholderText(/Password/i), { target: { value: 'password123' } })
-    fireEvent.click(screen.getByText('CREATE ACCOUNT'))
+    fireEvent.click(screen.getByText('Create account'))
     await waitFor(() => {
       expect(screen.getByText('Username already taken')).toBeInTheDocument()
     })

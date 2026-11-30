@@ -4,8 +4,8 @@ import { useAuth } from '../../hooks/core/useAuth'
 import { CircleDot, PenLine } from 'lucide-react'
 
 const ACCOUNT_TYPES = [
-  { id: 'public',   label: 'Public',   Icon: CircleDot, desc: 'Read intel, follow analysts, join discussions' },
-  { id: 'reporter', label: 'Reporter', Icon: PenLine,   desc: 'Access articles, publish live broadcasts & reels' },
+  { id: 'public',   label: 'Individual',   Icon: CircleDot, desc: 'Read intel, follow verified sources, join discussions' },
+  { id: 'reporter', label: 'Organization', Icon: PenLine,   desc: 'Publish articles and live broadcasts, verified by our team' },
 ]
 
 export default function Register() {
@@ -57,13 +57,13 @@ export default function Register() {
           />
         </div>
 
-        <div style={{ fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 2, color: 'var(--muted)', textAlign: 'center', marginBottom: 24, textTransform: 'uppercase' }}>
+        <div style={{ fontFamily: 'var(--mono)', fontSize: 12, letterSpacing: 0.3, color: 'var(--muted)', textAlign: 'center', marginBottom: 24, }}>
           Create your account
         </div>
 
         {/* Account type selector */}
         <div style={{ marginBottom: 20 }}>
-          <div style={{ fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: 2, color: 'var(--muted)', marginBottom: 8, textTransform: 'uppercase' }}>
+          <div style={{ fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 0.3, color: 'var(--muted)', marginBottom: 8, }}>
             Account type
           </div>
           <div style={{ display: 'flex', gap: 8 }}>
@@ -78,7 +78,7 @@ export default function Register() {
                   borderRadius: 6, textAlign: 'left', transition: 'all 0.15s',
                 }}
               >
-                <div style={{ fontFamily: 'var(--mono)', fontSize: 11, fontWeight: 700, color: accountType === t.id ? 'var(--accent)' : 'var(--text)', marginBottom: 4 }}>
+                <div style={{ fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600, color: accountType === t.id ? 'var(--accent)' : 'var(--text)', marginBottom: 4 }}>
                   <t.Icon size={11} style={{ display:'inline', verticalAlign:'middle', marginRight:5 }} />{t.label.toUpperCase()}
                 </div>
                 <div style={{ fontFamily: 'var(--sans)', fontSize: 10, color: 'var(--muted)', lineHeight: 1.4 }}>
@@ -112,11 +112,11 @@ export default function Register() {
           width: '100%', padding: 11, marginTop: 4,
           background: loading ? 'var(--border)' : 'var(--accent)',
           color: loading ? 'var(--muted)' : 'var(--on-accent)',
-          fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 700,
-          letterSpacing: 1, border: 'none', borderRadius: 4,
+          fontFamily: 'var(--mono)', fontSize: 13, fontWeight: 600,
+          letterSpacing: 0.3, border: 'none', borderRadius: 4,
           cursor: loading ? 'not-allowed' : 'pointer', transition: 'background 0.15s',
         }}>
-          {loading ? 'CREATING ACCOUNT...' : 'CREATE ACCOUNT'}
+          {loading ? 'Creating account...' : 'Create account'}
         </button>
 
         <div style={{ textAlign: 'center', marginTop: 20, fontSize: 12, color: 'var(--muted)', fontFamily: 'var(--sans)' }}>

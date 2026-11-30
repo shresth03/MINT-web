@@ -15,7 +15,7 @@
   --warn: #b06020;
   --text: #1a1614;
   --muted: #7a6a60;
-  --mono: 'JetBrains Mono', monospace;
+  --mono: 'Inter', sans-serif; /* one font, like the app */
   --sans: 'Inter', sans-serif;
   --active-bg: rgba(192,64,74,0.06);
   --story-active-bg: rgba(192,64,74,0.04);
@@ -44,7 +44,7 @@
   --warn: #e8a020;
   --text: #e0e8f0;
   --muted: #5a6880;
-  --mono: 'JetBrains Mono', monospace;
+  --mono: 'Inter', sans-serif; /* one font, like the app */
   --sans: 'Inter', sans-serif;
   --active-bg: rgba(192,64,74,0.06);
   --story-active-bg: rgba(192,64,74,0.05);

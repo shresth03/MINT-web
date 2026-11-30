@@ -23,8 +23,8 @@ vi.mock('../../hooks/core/useAuth', () => ({
 const renderPage = () => render(<MemoryRouter><HomePage /></MemoryRouter>)
 
 // Helper — footer has an anchor "SIGN IN"; scope to <button> elements only
-const getSignInBtn  = () => screen.getAllByRole('button', { name: /^SIGN IN$/ })
-const getCrAcctBtn  = () => screen.getAllByRole('button', { name: /^CREATE ACCOUNT$/ })
+const getSignInBtn  = () => screen.getAllByRole('button', { name: /^Sign in$/ })
+const getCrAcctBtn  = () => screen.getAllByRole('button', { name: /^Create account$/ })
 
 describe('HomePage — unauthenticated', () => {
   beforeEach(() => {
@@ -79,7 +79,7 @@ describe('HomePage — unauthenticated', () => {
     expect(screen.getByText('Verified Channels')).toBeInTheDocument()
     expect(screen.getByText('Live Broadcasts')).toBeInTheDocument()
     expect(screen.getByText('Community Notes')).toBeInTheDocument()
-    expect(screen.getByText('Trending & Reels')).toBeInTheDocument()
+    expect(screen.getByText('Trending')).toBeInTheDocument()
   })
 
   it('renders how-it-works step numbers', () => {
@@ -123,8 +123,8 @@ describe('HomePage — authenticated', () => {
 
   it('does NOT show SIGN IN or CREATE ACCOUNT buttons when logged in', () => {
     renderPage()
-    expect(screen.queryAllByRole('button', { name: /^SIGN IN$/ })).toHaveLength(0)
-    expect(screen.queryAllByRole('button', { name: /^CREATE ACCOUNT$/ })).toHaveLength(0)
+    expect(screen.queryAllByRole('button', { name: /^Sign in$/ })).toHaveLength(0)
+    expect(screen.queryAllByRole('button', { name: /^Create account$/ })).toHaveLength(0)
   })
 
   it('ENTER FEED navigates to /feed', () => {

@@ -7,33 +7,32 @@ import { useNotifications } from '../../hooks/social/useNotifications'
 import ThemeRipple from '../ThemeRipple'
 import NotificationPanel from '../NotificationPanel'
 import {
-  Rss, Globe, TrendingUp, Newspaper, Radio, Film,
-  Search, MessageSquareHeart, Bell, User, Plus, LogOut,
+  Radar, House, TrendingUp, Newspaper, Radio,
+  Search, MessageSquareText, Bell, CircleUserRound, Plus, LogOut,
   BadgeCheck, PenLine, ShieldAlert, CircleDot,
 } from 'lucide-react'
 
 const ROLE_BADGE = {
-  osint:    { Icon: BadgeCheck,  label: 'OSINT ANALYST', color: 'var(--verified)' },
-  reporter: { Icon: PenLine,     label: 'REPORTER',       color: 'var(--accent)' },
+  osint:    { Icon: BadgeCheck,  label: 'Verified source', color: 'var(--verified)' },
+  reporter: { Icon: PenLine,     label: 'Organization',  color: 'var(--accent)' },
   admin:    { Icon: ShieldAlert, label: 'ADMIN',           color: '#ff9f43' },
-  public:   { Icon: CircleDot,   label: 'PUBLIC',          color: 'var(--muted)' },
+  public:   { Icon: CircleDot,   label: 'Individual',      color: 'var(--muted)' },
 }
 
 const NAV = [
   { section: 'Feed' },
-  { id: 'feed',     path: '/feed',     label: 'Intel Feed',   Icon: Rss },
-  { id: 'general',  path: '/feed',     label: 'General',      Icon: Globe },
+  { id: 'feed',     path: '/feed',     label: 'Intel Feed',   Icon: Radar },
+  { id: 'general',  path: '/feed',     label: 'General',      Icon: House },
   { id: 'trending', path: '/feed',     label: 'Trending',     Icon: TrendingUp },
   { section: 'Media' },
   { id: 'articles', path: '/articles', label: 'Articles',     Icon: Newspaper },
   { id: 'live',     path: '/live',     label: 'Live',         Icon: Radio, accent: '#e84848' },
-  { id: 'reels',    path: '/reels',    label: 'Reels',        Icon: Film },
   { section: 'OSINT' },
   { id: 'search',        path: '/search',   label: 'Search',        Icon: Search },
-  { id: 'messages',      path: '/messages', label: 'Messages',      Icon: MessageSquareHeart },
+  { id: 'messages',      path: '/messages', label: 'Messages',      Icon: MessageSquareText },
   { id: 'notifications', label: 'Notifications', Icon: Bell },
   { section: 'Account' },
-  { id: 'profile',  path: '/profile',  label: 'My Profile',   Icon: User },
+  { id: 'profile',  path: '/profile',  label: 'My Profile',   Icon: CircleUserRound },
 ]
 
 
@@ -187,8 +186,8 @@ export default function Sidebar({ setShowApply }) {
         <button
           onClick={async () => { await signOut(); navigate('/login') }}
           style={{
-            marginTop: 10, fontFamily: 'var(--mono)', fontSize: 10, fontWeight: 700,
-            color: 'var(--accent2)', cursor: 'pointer', letterSpacing: 1,
+            marginTop: 10, fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600,
+            color: 'var(--accent2)', cursor: 'pointer', letterSpacing: 0.3,
             background: 'transparent', border: '1px solid var(--accent2)', borderRadius: 4,
             padding: '6px 12px', textAlign: 'left', transition: 'background 0.15s',
           }}

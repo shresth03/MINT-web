@@ -34,7 +34,7 @@ describe('StoryComposer', () => {
 
   it('NEXT button disabled when body is empty', () => {
     render(<StoryComposer {...defaultProps} />)
-    const nextBtn = screen.getByText('NEXT →')
+    const nextBtn = screen.getByText('Next →')
     fireEvent.click(nextBtn)
     // Should still be on step 1
     expect(screen.getByPlaceholderText(/Write your intelligence report/i)).toBeInTheDocument()
@@ -44,7 +44,7 @@ describe('StoryComposer', () => {
     render(<StoryComposer {...defaultProps} />)
     const textarea = screen.getByPlaceholderText(/Write your intelligence report/i)
     await userEvent.type(textarea, 'Indian vessels spotted near Thailand')
-    fireEvent.click(screen.getByText('NEXT →'))
+    fireEvent.click(screen.getByText('Next →'))
     await waitFor(() => {
       expect(screen.getByText(/ATTACH TO THREAD/i)).toBeInTheDocument()
     })
@@ -56,7 +56,7 @@ describe('StoryComposer', () => {
       screen.getByPlaceholderText(/Write your intelligence report/i),
       'Test post'
     )
-    fireEvent.click(screen.getByText('NEXT →'))
+    fireEvent.click(screen.getByText('Next →'))
     await waitFor(() => {
       expect(screen.getByText('Indian vessels spotted')).toBeInTheDocument()
     })
@@ -68,9 +68,9 @@ describe('StoryComposer', () => {
       screen.getByPlaceholderText(/Write your intelligence report/i),
       'Indian vessels spotted near Thailand'
     )
-    fireEvent.click(screen.getByText('NEXT →'))
+    fireEvent.click(screen.getByText('Next →'))
     await waitFor(() => screen.getByText(/ATTACH TO THREAD/i))
-    fireEvent.click(screen.getByText('PREVIEW →'))
+    fireEvent.click(screen.getByText('Preview →'))
     await waitFor(() => {
       expect(screen.getByText(/AI HEADLINE/i)).toBeInTheDocument()
       expect(screen.getByText(/AI DRAFT/i)).toBeInTheDocument()
@@ -79,7 +79,7 @@ describe('StoryComposer', () => {
 
   it('calls onClose when cancel is clicked', () => {
     render(<StoryComposer {...defaultProps} />)
-    fireEvent.click(screen.getByText('CANCEL'))
+    fireEvent.click(screen.getByText('Cancel'))
     expect(defaultProps.onClose).toHaveBeenCalled()
   })
 
@@ -89,9 +89,9 @@ describe('StoryComposer', () => {
       screen.getByPlaceholderText(/Write your intelligence report/i),
       'Test post body'
     )
-    fireEvent.click(screen.getByText('NEXT →'))
+    fireEvent.click(screen.getByText('Next →'))
     await waitFor(() => screen.getByText(/ATTACH TO THREAD/i))
-    fireEvent.click(screen.getByText('PREVIEW →'))
+    fireEvent.click(screen.getByText('Preview →'))
     await waitFor(() => screen.getByText(/PUBLISH STORY/i))
     fireEvent.click(screen.getByText(/PUBLISH STORY/i))
     await waitFor(() => {

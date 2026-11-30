@@ -22,7 +22,7 @@ export default function Composer({ value, onChange, onSend, sending, isMobile, c
         padding: '14px 20px', borderTop: '1px solid var(--border)',
         background: 'var(--surface)', flexShrink: 0,
         display: 'flex', alignItems: 'center', gap: 10,
-        fontFamily: 'var(--mono)', fontSize: 10.5, letterSpacing: 0.5,
+        fontFamily: 'var(--mono)', fontSize: 12, letterSpacing: 0.3,
         color: 'var(--muted)', lineHeight: 1.6,
       }}>
         <Lock size={13} style={{ flexShrink: 0 }} aria-hidden="true" />
@@ -79,7 +79,7 @@ export default function Composer({ value, onChange, onSend, sending, isMobile, c
       </div>
       {error && (
         <div role="alert" style={{
-          fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--accent)',
+          fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--accent)',
           marginTop: 6, paddingLeft: 16,
         }}>
           {error}
@@ -87,8 +87,8 @@ export default function Composer({ value, onChange, onSend, sending, isMobile, c
       )}
       {!isMobile && (
         <div style={{
-          fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--muted)',
-          letterSpacing: 0.5, marginTop: 6, paddingLeft: 16,
+          fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)',
+          letterSpacing: 0.3, marginTop: 6, paddingLeft: 16,
         }}>
           Enter for a new line · press the arrow to send
         </div>

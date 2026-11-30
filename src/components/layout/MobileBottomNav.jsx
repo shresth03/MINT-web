@@ -1,11 +1,11 @@
 import { useNavigate, useLocation } from 'react-router-dom'
-import { Rss, Search, MessageSquareHeart, User, Settings } from 'lucide-react'
+import { House, Search, MessageSquareText, CircleUserRound, Settings } from 'lucide-react'
 
 const NAV_ITEMS = [
-  { label: 'Feed',     Icon: Rss,           path: '/feed' },
+  { label: 'Feed',     Icon: House,         path: '/feed' },
   { label: 'Search',   Icon: Search,        path: '/search' },
-  { label: 'Messages', Icon: MessageSquareHeart, path: '/messages' },
-  { label: 'Profile',  Icon: User,          path: '/profile' },
+  { label: 'Messages', Icon: MessageSquareText, path: '/messages' },
+  { label: 'Profile',  Icon: CircleUserRound, path: '/profile' },
   { label: 'Settings', Icon: Settings,      path: '/settings' },
 ]
 
@@ -34,8 +34,8 @@ export default function MobileBottomNav() {
           gap: 3px; flex: 1; height: 100%;
           background: none; border: none; cursor: pointer;
           color: var(--muted);
-          font-family: var(--mono); font-size: 9px;
-          letter-spacing: 0.5px; text-transform: uppercase;
+          font-family: var(--mono); font-size: 11px;
+          letter-spacing: 0.3px;
           transition: color 0.15s; padding: 0;
         }
         .sbn-btn.active { color: var(--accent); }

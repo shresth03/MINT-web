@@ -6,6 +6,7 @@ import { contentDb } from '../../api/supabase'
 import { BadgeCheck, ShieldAlert, CircleDot, Bookmark, Check, LogOut } from 'lucide-react'
 import { usePosts } from '../../hooks/feed/usePosts'
 import PageShell from '../../components/PageShell'
+import { roleLabel } from '../../lib/roles'
 
 export default function ProfilePage() {
   const { user, signOut } = useAuth()
@@ -67,21 +68,21 @@ export default function ProfilePage() {
   }
 
   const sectionLabel = {
-    fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: 2,
-    color: 'var(--muted)', textTransform: 'uppercase',
+    fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 0.3,
+    color: 'var(--muted)',
     marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8,
   }
 
   if (loading) return (
-    <PageShell title="MY PROFILE">
-      <div style={{ padding: 40, textAlign: 'center', fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)' }}>
-        LOADING...
+    <PageShell title="My profile">
+      <div style={{ padding: 40, textAlign: 'center', fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)' }}>
+        Loading...
       </div>
     </PageShell>
   )
 
   return (
-    <PageShell title="MY PROFILE">
+    <PageShell title="My profile">
       <div style={{ maxWidth: 700, margin: '0 auto', padding: '32px 24px' }}>
 
         {/* Profile Header Card */}
@@ -91,7 +92,7 @@ export default function ProfilePage() {
               width: 64, height: 64, borderRadius: '50%',
               background: 'var(--accent)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: 24, fontWeight: 700, color: 'var(--on-accent)',
+              fontSize: 24, fontWeight: 600, color: 'var(--on-accent)',
               border: '2px solid var(--border)', flexShrink: 0,
               fontFamily: 'var(--mono)',
             }}>
@@ -101,7 +102,7 @@ export default function ProfilePage() {
               <div style={{ fontSize: 20, fontWeight: 600, marginBottom: 4, color: 'var(--text)', fontFamily: 'var(--sans)' }}>
                 {profile?.username || 'Unknown'}
               </div>
-              <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)', marginBottom: 8 }}>
+              <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', marginBottom: 8 }}>
                 @{profile?.username || 'unknown'}
               </div>
               <span style={{
@@ -119,10 +120,10 @@ export default function ProfilePage() {
                   : 'var(--border)'}`,
               }}>
                 {profile?.role === 'osint'
-                  ? <><BadgeCheck size={10} style={{display:'inline',verticalAlign:'middle',marginRight:4}} />VERIFIED OSINT</>
+                  ? <><BadgeCheck size={10} style={{display:'inline',verticalAlign:'middle',marginRight:4}} />Verified source</>
                   : profile?.role === 'admin'
                   ? <><ShieldAlert size={10} style={{display:'inline',verticalAlign:'middle',marginRight:4}} />ADMIN</>
-                  : <><CircleDot size={10} style={{display:'inline',verticalAlign:'middle',marginRight:4}} />PUBLIC USER</>
+                  : <><CircleDot size={10} style={{display:'inline',verticalAlign:'middle',marginRight:4}} />{profile?.role === 'reporter' ? 'Organization' : 'Individual'}</>
                 }
               </span>
             </div>
@@ -138,8 +139,8 @@ export default function ProfilePage() {
             }}>
               <BadgeCheck size={24} style={{ color: 'var(--verified)' }} />
               <div>
-                <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--verified)', fontWeight: 600, marginBottom: 3 }}>
-                  VERIFIED OSINT CHANNEL
+                <div style={{ fontFamily: 'var(--mono)', fontSize: 13, color: 'var(--verified)', fontWeight: 600, marginBottom: 3 }}>
+                  Verified OSINT channel
                 </div>
                 <div style={{ fontSize: 11, color: 'var(--muted)', fontFamily: 'var(--sans)' }}>
                   You have access to post in Intel Stories. Credibility score: {profile?.score || 0}/100
@@ -159,19 +160,19 @@ export default function ProfilePage() {
             {[
               { num: postCount, lbl: 'Posts' },
               { num: profile?.score || 0, lbl: 'Score' },
-              { num: profile?.role?.toUpperCase() || 'PUBLIC', lbl: 'Role', small: true },
+              { num: roleLabel(profile?.role), lbl: 'Role', small: true },
             ].map(s => (
               <div key={s.lbl} style={{
                 background: 'var(--surface2)', border: '1px solid var(--border)',
                 borderRadius: 8, padding: 14, textAlign: 'center',
               }}>
                 <div style={{
-                  fontFamily: 'var(--mono)', fontWeight: 700, color: 'var(--accent)',
+                  fontFamily: 'var(--mono)', fontWeight: 600, color: 'var(--accent)',
                   fontSize: s.small ? 14 : 24, paddingTop: s.small ? 4 : 0,
                 }}>
                   {s.num}
                 </div>
-                <div style={{ fontSize: 10, color: 'var(--muted)', marginTop: 4, fontFamily: 'var(--mono)', letterSpacing: 1 }}>
+                <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 4, fontFamily: 'var(--mono)', letterSpacing: 0.3 }}>
                   {s.lbl}
                 </div>
               </div>
@@ -186,9 +187,9 @@ export default function ProfilePage() {
             <span style={{ flex: 1, height: 1, background: 'var(--border)' }} />
           </div>
           {savesLoading ? (
-            <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)' }}>LOADING...</div>
+            <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)' }}>Loading...</div>
           ) : savedPosts.length === 0 ? (
-            <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)', padding: '8px 0' }}>
+            <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', padding: '8px 0' }}>
               No saved posts yet. Bookmark posts to see them here.
             </div>
           ) : savedPosts.map(s => (
@@ -203,14 +204,14 @@ export default function ProfilePage() {
               onMouseOver={e => e.currentTarget.style.opacity = '0.7'}
               onMouseOut={e => e.currentTarget.style.opacity = '1'}
             >
-              <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)', marginBottom: 4 }}>
+              <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', marginBottom: 4 }}>
                 {s.posts?.users?.username || 'Unknown'} · <Bookmark size={9} style={{display:'inline',verticalAlign:'middle',marginRight:2}} />saved
               </div>
               <div style={{ fontSize: 13, color: 'var(--text)', lineHeight: 1.5, fontFamily: 'var(--sans)' }}>
                 {s.posts?.body || ''}
               </div>
-              <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--accent)', marginTop: 6 }}>
-                TAP TO VIEW →
+              <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--accent)', marginTop: 6 }}>
+                Tap to view →
               </div>
             </div>
           ))}
@@ -223,8 +224,8 @@ export default function ProfilePage() {
             <span style={{ flex: 1, height: 1, background: 'var(--border)' }} />
           </div>
           <div style={{ marginBottom: 16 }}>
-            <label style={{ fontFamily: 'var(--mono)', fontSize: 10, letterSpacing: 1, color: 'var(--muted)', marginBottom: 6, display: 'block' }}>
-              USERNAME
+            <label style={{ fontFamily: 'var(--mono)', fontSize: 12, letterSpacing: 0.3, color: 'var(--muted)', marginBottom: 6, display: 'block' }}>
+              Username
             </label>
             <input
               value={username}
@@ -236,8 +237,8 @@ export default function ProfilePage() {
             />
           </div>
           <div style={{ marginBottom: 16 }}>
-            <label style={{ fontFamily: 'var(--mono)', fontSize: 10, letterSpacing: 1, color: 'var(--muted)', marginBottom: 6, display: 'block' }}>
-              EMAIL
+            <label style={{ fontFamily: 'var(--mono)', fontSize: 12, letterSpacing: 0.3, color: 'var(--muted)', marginBottom: 6, display: 'block' }}>
+              Email
             </label>
             <input
               value={user?.email || ''}
@@ -252,16 +253,16 @@ export default function ProfilePage() {
               style={{
                 padding: '9px 22px', background: 'var(--accent)',
                 color: 'var(--on-accent)', border: 'none', borderRadius: 4,
-                fontFamily: 'var(--mono)', fontSize: 11, fontWeight: 700,
+                fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600,
                 cursor: saving ? 'not-allowed' : 'pointer',
-                opacity: saving ? 0.5 : 1, letterSpacing: 1,
+                opacity: saving ? 0.5 : 1, letterSpacing: 0.3,
                 transition: 'all 0.15s',
               }}
             >
-              {saving ? 'SAVING...' : 'SAVE CHANGES'}
+              {saving ? 'Saving...' : 'Save changes'}
             </button>
             {saved && (
-              <span style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--verified)' }}>
+              <span style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--verified)' }}>
                 <Check size={10} style={{display:'inline',verticalAlign:'middle',marginRight:4}} />Saved!
               </span>
             )}
@@ -276,8 +277,8 @@ export default function ProfilePage() {
               display: 'flex', alignItems: 'center', gap: 8,
               background: 'transparent', border: '1px solid var(--accent)',
               borderRadius: 4, padding: '9px 20px', cursor: 'pointer',
-              fontFamily: 'var(--mono)', fontSize: 11, fontWeight: 700, color: 'var(--accent)',
-              letterSpacing: 1, transition: 'background 0.15s',
+              fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600, color: 'var(--accent)',
+              letterSpacing: 0.3, transition: 'background 0.15s',
             }}
             onMouseOver={e => { e.currentTarget.style.background = 'var(--topbar-hover)' }}
             onMouseOut={e => { e.currentTarget.style.background = 'transparent' }}

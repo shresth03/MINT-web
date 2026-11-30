@@ -29,7 +29,7 @@ describe('ErrorBoundary', () => {
   it('shows the error screen with the technical message', () => {
     render(<ErrorBoundary><Boom /></ErrorBoundary>)
     expect(screen.getByRole('alert')).toBeInTheDocument()
-    expect(screen.getByText('SYSTEM ERROR')).toBeInTheDocument()
+    expect(screen.getByText('System error')).toBeInTheDocument()
     expect(screen.getByText('Cannot read properties of undefined')).toBeInTheDocument()
   })
 

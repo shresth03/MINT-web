@@ -14,14 +14,13 @@ function SectionLabel({ children }) {
   return (
     <div style={{
       fontFamily: 'var(--mono)',
-      fontSize: 9,
-      letterSpacing: 2,
+      fontSize: 11,
+      letterSpacing: 0.3,
       color: 'var(--muted)',
       marginBottom: 16,
       display: 'flex',
       alignItems: 'center',
       gap: 8,
-      textTransform: 'uppercase',
     }}>
       {children}
       <span style={{ flex: 1, height: 1, background: 'var(--border)' }} />
@@ -36,7 +35,7 @@ function NotifRow({ label, desc, enabled, onToggle }) {
       padding: '12px 0', borderBottom: '1px solid var(--border)',
     }}>
       <div>
-        <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--text)', marginBottom: 3 }}>
+        <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--text)', marginBottom: 3 }}>
           {label}
         </div>
         <div style={{ fontFamily: 'var(--sans)', fontSize: 12, color: 'var(--muted)' }}>
@@ -182,12 +181,11 @@ export default function SettingsPage() {
 
   const labelStyle = {
     fontFamily: 'var(--mono)',
-    fontSize: 10,
-    letterSpacing: 1,
+    fontSize: 12,
+    letterSpacing: 0.3,
     color: 'var(--muted)',
     marginBottom: 6,
     display: 'block',
-    textTransform: 'uppercase',
   }
 
   const roleBadgeStyle = {
@@ -206,7 +204,7 @@ export default function SettingsPage() {
   }
 
   return (
-    <PageShell title="SETTINGS">
+    <PageShell title="Settings">
       <div style={{ maxWidth: 700, margin: '0 auto', padding: '32px 24px' }}>
 
         {/* ── ACCOUNT ── */}
@@ -219,7 +217,7 @@ export default function SettingsPage() {
               width: 56, height: 56, borderRadius: '50%',
               background: 'var(--accent)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontFamily: 'var(--mono)', fontSize: 22, fontWeight: 700,
+              fontFamily: 'var(--mono)', fontSize: 22, fontWeight: 600,
               color: 'var(--on-accent)', flexShrink: 0,
             }}>
               {profile?.username?.[0]?.toUpperCase() || user?.email?.[0]?.toUpperCase() || 'U'}
@@ -230,10 +228,10 @@ export default function SettingsPage() {
               </div>
               <span style={roleBadgeStyle}>
                 {profile?.role === 'osint'
-                  ? <><BadgeCheck size={11} style={{display:'inline',verticalAlign:'middle',marginRight:4}} />VERIFIED OSINT</>
+                  ? <><BadgeCheck size={11} style={{display:'inline',verticalAlign:'middle',marginRight:4}} />Verified source</>
                   : profile?.role === 'admin'
                   ? <><ShieldAlert size={11} style={{display:'inline',verticalAlign:'middle',marginRight:4}} />ADMIN</>
-                  : <><CircleDot size={11} style={{display:'inline',verticalAlign:'middle',marginRight:4}} />PUBLIC USER</>
+                  : <><CircleDot size={11} style={{display:'inline',verticalAlign:'middle',marginRight:4}} />{profile?.role === 'reporter' ? 'Organization' : 'Individual'}</>
                 }
               </span>
             </div>
@@ -271,15 +269,15 @@ export default function SettingsPage() {
                 background: saving ? 'var(--border)' : 'var(--accent)',
                 color: saving ? 'var(--muted)' : 'var(--on-accent)',
                 border: 'none', borderRadius: 4,
-                fontFamily: 'var(--mono)', fontSize: 11, fontWeight: 700,
-                letterSpacing: 1, cursor: saving ? 'not-allowed' : 'pointer',
+                fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600,
+                letterSpacing: 0.3, cursor: saving ? 'not-allowed' : 'pointer',
                 opacity: saving ? 0.6 : 1, transition: 'all 0.15s',
               }}
             >
-              {saving ? 'SAVING...' : 'SAVE CHANGES'}
+              {saving ? 'Saving...' : 'Save changes'}
             </button>
             {saved && (
-              <span style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--verified)' }}>
+              <span style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--verified)' }}>
                 <Check size={11} style={{display:'inline',verticalAlign:'middle',marginRight:4}} />Saved!
               </span>
             )}
@@ -322,14 +320,14 @@ export default function SettingsPage() {
                 color: resetLoading ? 'var(--muted)' : 'var(--accent)',
                 border: '1px solid var(--accent)',
                 borderRadius: 4,
-                fontFamily: 'var(--mono)', fontSize: 11, fontWeight: 700,
-                letterSpacing: 1, cursor: resetLoading ? 'not-allowed' : 'pointer',
+                fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600,
+                letterSpacing: 0.3, cursor: resetLoading ? 'not-allowed' : 'pointer',
                 opacity: resetLoading ? 0.6 : 1, transition: 'all 0.15s',
               }}
               onMouseOver={e => { if (!resetLoading) e.currentTarget.style.background = 'var(--mf-active-bg)' }}
               onMouseOut={e => { e.currentTarget.style.background = 'transparent' }}
             >
-              {resetLoading ? 'SENDING...' : 'SEND RESET LINK'}
+              {resetLoading ? 'Sending...' : 'Send reset link'}
             </button>
           )}
         </div>
@@ -343,7 +341,7 @@ export default function SettingsPage() {
             marginBottom: 10,
           }}>
             <div>
-              <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--text)', marginBottom: 3 }}>
+              <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--text)', marginBottom: 3 }}>
                 Theme
               </div>
               <div style={{ fontFamily: 'var(--sans)', fontSize: 12, color: 'var(--muted)' }}>
@@ -394,14 +392,14 @@ export default function SettingsPage() {
                 color: 'var(--accent)',
                 border: '1px solid var(--accent)',
                 borderRadius: 4,
-                fontFamily: 'var(--mono)', fontSize: 11, fontWeight: 700,
-                letterSpacing: 1, cursor: 'pointer',
+                fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600,
+                letterSpacing: 0.3, cursor: 'pointer',
                 transition: 'all 0.15s',
               }}
               onMouseOver={e => { e.currentTarget.style.background = 'var(--topbar-hover)' }}
               onMouseOut={e => { e.currentTarget.style.background = 'transparent' }}
             >
-              SIGN OUT
+              Sign out
             </button>
 
             {/* Delete account */}
@@ -414,14 +412,14 @@ export default function SettingsPage() {
                   color: 'var(--on-accent)',
                   border: '1px solid var(--accent)',
                   borderRadius: 4,
-                  fontFamily: 'var(--mono)', fontSize: 11, fontWeight: 700,
-                  letterSpacing: 1, cursor: 'pointer',
+                  fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600,
+                  letterSpacing: 0.3, cursor: 'pointer',
                   transition: 'all 0.15s',
                 }}
                 onMouseOver={e => { e.currentTarget.style.opacity = '0.85' }}
                 onMouseOut={e => { e.currentTarget.style.opacity = '1' }}
               >
-                DELETE ACCOUNT
+                Delete account
               </button>
             )}
           </div>
@@ -448,14 +446,14 @@ export default function SettingsPage() {
                     color: 'var(--muted)',
                     border: '1px solid var(--border)',
                     borderRadius: 4,
-                    fontFamily: 'var(--mono)', fontSize: 11, fontWeight: 700,
-                    letterSpacing: 1, cursor: 'pointer',
+                    fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600,
+                    letterSpacing: 0.3, cursor: 'pointer',
                     transition: 'all 0.15s',
                   }}
                   onMouseOver={e => { e.currentTarget.style.borderColor = 'var(--muted)' }}
                   onMouseOut={e => { e.currentTarget.style.borderColor = 'var(--border)' }}
                 >
-                  CANCEL
+                  Cancel
                 </button>
                 <button
                   disabled
@@ -466,14 +464,14 @@ export default function SettingsPage() {
                     color: 'var(--on-accent)',
                     border: '1px solid var(--accent)',
                     borderRadius: 4,
-                    fontFamily: 'var(--mono)', fontSize: 11, fontWeight: 700,
-                    letterSpacing: 1, cursor: 'not-allowed', opacity: 0.4,
+                    fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600,
+                    letterSpacing: 0.3, cursor: 'not-allowed', opacity: 0.4,
                   }}
                 >
-                  YES, DELETE MY ACCOUNT
+                  Yes, delete my account
                 </button>
               </div>
-              <div style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--muted)', letterSpacing: 1 }}>
+              <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)', letterSpacing: 0.3 }}>
                 To delete your account, email{' '}
                 <a
                   href="mailto:support@mintintel.com"
@@ -489,8 +487,8 @@ export default function SettingsPage() {
         {/* Footer note */}
         <div style={{
           textAlign: 'center',
-          fontFamily: 'var(--mono)', fontSize: 9,
-          color: 'var(--muted)', letterSpacing: 1,
+          fontFamily: 'var(--mono)', fontSize: 11,
+          color: 'var(--muted)', letterSpacing: 0.3,
           marginTop: 8, paddingBottom: 32,
         }}>
           MINT · Account Settings · v0.1.0

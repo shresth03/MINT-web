@@ -47,13 +47,13 @@ describe('PageShell', () => {
 
   it('renders page title when provided', () => {
     renderShell({ title: 'SETTINGS' })
-    expect(screen.getByText('SETTINGS')).toBeInTheDocument()
+    expect(screen.getByText('Settings')).toBeInTheDocument()
   })
 
   it('does not render title when not provided', () => {
     renderShell()
     // default title prop is undefined — no title span
-    expect(screen.queryByText('SETTINGS')).not.toBeInTheDocument()
+    expect(screen.queryByText('My profile')).not.toBeInTheDocument()
   })
 
   // ── Back button ──────────────────────────────────────────────────────────

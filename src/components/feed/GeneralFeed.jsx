@@ -11,6 +11,7 @@ import { moderateNewsPost } from '../../lib/moderation/newsModeration'
 import TimeStamp from '../TimeStamp'
 import PostAttachments from './PostAttachments'
 import PostPoll from './PostPoll'
+import { roleLabel } from '../../lib/roles'
 
 
 function RichBody({ text, navigate }) {
@@ -144,28 +145,28 @@ function MentionTextarea({ value, onChange, placeholder, rows = 2, onKeyDown, au
                 width: 24, height: 24, borderRadius: '50%',
                 background: 'var(--accent)', display: 'flex',
                 alignItems: 'center', justifyContent: 'center',
-                fontSize: 10, fontWeight: 700, color: 'var(--on-accent)',
+                fontSize: 12, fontWeight: 600, color: 'var(--on-accent)',
                 fontFamily: 'var(--mono)', flexShrink: 0,
               }}>
                 {u.username[0].toUpperCase()}
               </div>
               <div>
                 <div style={{
-                  fontFamily: 'var(--mono)', fontSize: 11, fontWeight: 600,
+                  fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600,
                   color: u.role === 'osint' ? 'var(--verified)'
                     : u.role === 'admin' ? 'var(--accent)' : 'var(--text)'
                 }}>
                   @{u.username}
                   {u.role === 'osint' && <BadgeCheck size={10} style={{ color: 'var(--verified)', marginLeft: 4, display: 'inline', verticalAlign: 'middle' }} />}
                 </div>
-                <div style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--muted)' }}>
-                  {u.role.toUpperCase()}
+                <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)' }}>
+                  {roleLabel(u.role)}
                 </div>
               </div>
             </div>
           ))}
           <div style={{
-            padding: '4px 12px', fontFamily: 'var(--mono)', fontSize: 8,
+            padding: '4px 12px', fontFamily: 'var(--mono)', fontSize: 10,
             color: 'var(--muted)', borderTop: '1px solid var(--border)',
           }}>
             ↑↓ navigate · Enter to select · Esc to close
@@ -222,7 +223,7 @@ function ReplyNode({ node, depth = 0, postId, createReply, createNotification, p
           width: 28, height: 28, borderRadius: '50%',
           background: 'var(--accent)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: 11, fontWeight: 700, color: 'var(--on-accent)',
+          fontSize: 12, fontWeight: 600, color: 'var(--on-accent)',
           flexShrink: 0, fontFamily: 'var(--mono)', marginBottom: 4,
         }}>
           {node.users?.username?.[0]?.toUpperCase() || 'U'}
@@ -245,11 +246,11 @@ function ReplyNode({ node, depth = 0, postId, createReply, createNotification, p
       <div style={{ flex: 1, minWidth: 0 }}>
         {/* Header */}
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: collapsed ? 0 : 4 }}>
-          <span style={{ fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 700, color: usernameColor }}>
+          <span style={{ fontFamily: 'var(--mono)', fontSize: 13, fontWeight: 600, color: usernameColor }}>
             {node.users?.username || 'Unknown'}
             {node.users?.role === 'osint' && <BadgeCheck size={11} style={{ color: 'var(--verified)', marginLeft: 4, display: 'inline', verticalAlign: 'middle' }} />}
           </span>
-          <span style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)' }}>
+          <span style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)' }}>
             · <TimeStamp value={node.created_at} />
           </span>
           {collapsed && (
@@ -294,7 +295,7 @@ function ReplyNode({ node, depth = 0, postId, createReply, createNotification, p
                   onMouseOut={e => { if (userVote !== 1) e.currentTarget.style.color = 'var(--muted)' }}
                 >↑</button>
                 <span style={{
-                  fontFamily: 'var(--mono)', fontSize: 11,
+                  fontFamily: 'var(--mono)', fontSize: 12,
                   color: voteCount > 0 ? 'var(--accent)' : voteCount < 0 ? 'var(--accent2)' : 'var(--muted)',
                   minWidth: 20, textAlign: 'center', fontWeight: 600,
                 }}>
@@ -318,7 +319,7 @@ function ReplyNode({ node, depth = 0, postId, createReply, createNotification, p
                 style={{
                   background: 'none', border: 'none', cursor: 'pointer',
                   padding: '3px 10px', borderRadius: 20,
-                  fontFamily: 'var(--mono)', fontSize: 11,
+                  fontFamily: 'var(--mono)', fontSize: 12,
                   color: replyOpen ? 'var(--accent)' : 'var(--muted)',
                   transition: 'all 0.15s',
                 }}
@@ -333,7 +334,7 @@ function ReplyNode({ node, depth = 0, postId, createReply, createNotification, p
                 style={{
                   background: 'none', border: 'none', cursor: 'pointer',
                   padding: '3px 10px', borderRadius: 20,
-                  fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)',
+                  fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)',
                 }}
                 onMouseOver={e => e.currentTarget.style.background = 'var(--surface2)'}
                 onMouseOut={e => e.currentTarget.style.background = 'none'}
@@ -347,7 +348,7 @@ function ReplyNode({ node, depth = 0, postId, createReply, createNotification, p
                   style={{
                     background: 'none', border: 'none', cursor: 'pointer',
                     padding: '3px 8px', borderRadius: 20,
-                    fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)',
+                    fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)',
                   }}
                   onMouseOver={e => e.currentTarget.style.background = 'var(--surface2)'}
                   onMouseOut={e => e.currentTarget.style.background = 'none'}
@@ -373,7 +374,7 @@ function ReplyNode({ node, depth = 0, postId, createReply, createNotification, p
                 />
 
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 6 }}>
-                  <span style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--muted)' }}>
+                  <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)' }}>
                     {body.length}/500 · ⌘Enter to send
                   </span>
                   <div style={{ display: 'flex', gap: 8 }}>
@@ -382,7 +383,7 @@ function ReplyNode({ node, depth = 0, postId, createReply, createNotification, p
                       style={{
                         padding: '5px 12px', background: 'transparent',
                         border: '1px solid var(--border)', color: 'var(--muted)',
-                        borderRadius: 20, fontFamily: 'var(--mono)', fontSize: 10, cursor: 'pointer',
+                        borderRadius: 20, fontFamily: 'var(--mono)', fontSize: 12, cursor: 'pointer',
                       }}
                     >Cancel</button>
                     <button
@@ -391,7 +392,7 @@ function ReplyNode({ node, depth = 0, postId, createReply, createNotification, p
                       style={{
                         padding: '5px 14px', background: 'var(--accent)', color: 'var(--on-accent)',
                         border: 'none', borderRadius: 20, fontFamily: 'var(--mono)',
-                        fontSize: 10, fontWeight: 700,
+                        fontSize: 12, fontWeight: 600,
                         cursor: !body.trim() || sending ? 'not-allowed' : 'pointer',
                         opacity: !body.trim() || sending ? 0.4 : 1,
                       }}
@@ -482,11 +483,11 @@ function ReplyThread({ postId, authorId, createReply, fetchReplies, createNotifi
       padding: '8px 16px 16px',
     }}>
       {loading ? (
-        <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)', padding: '8px 0' }}>
-          LOADING REPLIES...
+        <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', padding: '8px 0' }}>
+          Loading replies...
         </div>
       ) : replies.length === 0 ? (
-        <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)', padding: '8px 0' }}>
+        <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', padding: '8px 0' }}>
           No replies yet. Be the first.
         </div>
       ) : (
@@ -516,7 +517,7 @@ function ReplyThread({ postId, authorId, createReply, fetchReplies, createNotifi
         <div style={{
           width: 28, height: 28, borderRadius: '50%', background: 'var(--accent)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: 11, fontWeight: 700, color: 'var(--on-accent)', flexShrink: 0,
+          fontSize: 12, fontWeight: 600, color: 'var(--on-accent)', flexShrink: 0,
           fontFamily: 'var(--mono)',
         }}>
           {user?.email?.[0]?.toUpperCase() || 'U'}
@@ -534,7 +535,7 @@ function ReplyThread({ postId, authorId, createReply, fetchReplies, createNotifi
           />
           
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 4 }}>
-            <span style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--muted)' }}>
+            <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)' }}>
               {body.length}/500 · ⌘Enter to send
             </span>
             <button
@@ -543,7 +544,7 @@ function ReplyThread({ postId, authorId, createReply, fetchReplies, createNotifi
               style={{
                 padding: '5px 16px', background: 'var(--accent)', color: 'var(--on-accent)',
                 border: 'none', borderRadius: 20, fontFamily: 'var(--mono)',
-                fontSize: 10, fontWeight: 700,
+                fontSize: 12, fontWeight: 600,
                 cursor: !body.trim() || sending ? 'not-allowed' : 'pointer',
                 opacity: !body.trim() || sending ? 0.4 : 1,
               }}
@@ -588,7 +589,7 @@ function ComposerInner({ user, body, setBody, error, setError, mediaFile, mediaP
       <div style={{
         width: 36, height: 36, borderRadius: '50%', background: 'var(--accent)',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
-        fontSize: 13, fontWeight: 700, color: 'var(--on-accent)', flexShrink: 0, fontFamily: 'var(--mono)',
+        fontSize: 15, fontWeight: 600, color: 'var(--on-accent)', flexShrink: 0, fontFamily: 'var(--mono)',
       }}>
         {user?.email?.[0]?.toUpperCase() || 'U'}
       </div>
@@ -622,7 +623,7 @@ function ComposerInner({ user, body, setBody, error, setError, mediaFile, mediaP
             }}>✕</button>
             <div style={{
               position: 'absolute', bottom: 6, left: 8, fontFamily: 'var(--mono)',
-              fontSize: 9, color: 'rgba(255,255,255,0.7)',
+              fontSize: 11, color: 'rgba(255,255,255,0.7)',
               background: 'rgba(0,0,0,0.5)', padding: '2px 6px', borderRadius: 3,
             }}>
               {(mediaFile?.size / 1024).toFixed(0)}KB
@@ -635,7 +636,7 @@ function ComposerInner({ user, body, setBody, error, setError, mediaFile, mediaP
           <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 10 }}>
             {/* Counter only once it matters */}
             {body.length > 400 && (
-              <span style={{ fontFamily: 'var(--mono)', fontSize: 10, color: body.length > 450 ? 'var(--accent2)' : 'var(--muted)' }}>
+              <span style={{ fontFamily: 'var(--mono)', fontSize: 12, color: body.length > 450 ? 'var(--accent2)' : 'var(--muted)' }}>
                 {body.length}/500
               </span>
             )}
@@ -645,17 +646,17 @@ function ComposerInner({ user, body, setBody, error, setError, mediaFile, mediaP
               style={{
                 padding: '7px 18px', background: 'var(--accent)', color: 'var(--on-accent)',
                 border: 'none', borderRadius: 4, fontFamily: 'var(--mono)',
-                fontSize: 10, fontWeight: 700, letterSpacing: 1,
+                fontSize: 12, fontWeight: 600, letterSpacing: 0.3,
                 cursor: !body.trim() || posting ? 'not-allowed' : 'pointer',
                 opacity: !body.trim() || posting ? 0.5 : 1, transition: 'all 0.15s',
               }}
             >
-              {uploading ? 'UPLOADING...' : posting ? 'POSTING...' : 'POST'}
+              {uploading ? 'Uploading...' : posting ? 'Posting...' : 'Post'}
             </button>
           </div>
         </div>
         {error ? (
-          <div className="compose-hint" style={{ color: 'var(--accent2)', fontFamily: 'var(--mono)', fontSize: 10 }}>⚠ {error}</div>
+          <div className="compose-hint" style={{ color: 'var(--accent2)', fontFamily: 'var(--mono)', fontSize: 12 }}>⚠ {error}</div>
         ) : postType === 'news' && (
           <div className="compose-hint"><b>News:</b> marked as a news report in the feed</div>
         )}
@@ -674,7 +675,7 @@ const ACTION_CSS = `
     background: none; border: none; cursor: pointer;
     display: flex; align-items: center; gap: 6px;
     padding: 6px 8px; border-radius: 16px;
-    font-family: var(--mono); font-size: 11px; font-variant-numeric: tabular-nums;
+    font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums;
     color: var(--muted); transition: color 0.15s, background 0.15s;
   }
   .post-act:hover { color: var(--c); background: color-mix(in srgb, var(--c) 10%, transparent); }
@@ -880,17 +881,17 @@ export default function GeneralFeed() {
             borderRadius:10, padding:24, width:480, maxWidth:'90vw'
           }} onClick={e => e.stopPropagation()}>
             <div style={{
-              fontFamily:'var(--mono)', fontSize:11, letterSpacing:2,
+              fontFamily:'var(--mono)', fontSize: 12, letterSpacing: 0.3,
               color:'var(--accent)', marginBottom:16
             }}>
               <Repeat2 size={12} style={{ display: 'inline', verticalAlign: 'middle', marginRight: 6 }} />
-              {repostModal.reposted ? 'UNDO REPOST' : 'REPOST'}
+              {repostModal.reposted ? 'Undo repost' : 'Repost'}
             </div>
             <div style={{
               background:'var(--bg)', border:'1px solid var(--border)',
               borderRadius:6, padding:12, marginBottom:16
             }}>
-              <div style={{ fontFamily:'var(--mono)', fontSize:11, color:'var(--muted)', marginBottom:6 }}>
+              <div style={{ fontFamily:'var(--mono)', fontSize: 12, color:'var(--muted)', marginBottom:6 }}>
                 {repostModal.users?.username || 'Unknown'}
               </div>
               <div style={{ fontSize:12, color:'var(--text)', lineHeight:1.5 }}>
@@ -914,7 +915,7 @@ export default function GeneralFeed() {
                     boxSizing:'border-box'
                   }}
                 />
-                <div style={{ fontFamily:'var(--mono)', fontSize:9, color:'var(--muted)', marginBottom:16 }}>
+                <div style={{ fontFamily:'var(--mono)', fontSize: 11, color:'var(--muted)', marginBottom:16 }}>
                   {quoteBody.length}/500
                 </div>
               </>
@@ -925,10 +926,10 @@ export default function GeneralFeed() {
                 style={{
                   padding:'8px 16px', background:'transparent',
                   border:'1px solid var(--border)', color:'var(--muted)',
-                  borderRadius:4, fontFamily:'var(--mono)', fontSize:10, cursor:'pointer'
+                  borderRadius:4, fontFamily:'var(--mono)', fontSize: 12, cursor:'pointer'
                 }}
               >
-                CANCEL
+                Cancel
               </button>
               <button
                 onClick={async () => {
@@ -940,10 +941,10 @@ export default function GeneralFeed() {
                   padding:'8px 16px',
                   background: repostModal.reposted ? 'var(--accent2)' : 'var(--verified)',
                   color:'#000', border:'none', borderRadius:4,
-                  fontFamily:'var(--mono)', fontSize:10, fontWeight:700, cursor:'pointer'
+                  fontFamily:'var(--mono)', fontSize: 12, fontWeight: 600, cursor:'pointer'
                 }}
               >
-                {repostModal.reposted ? 'UNDO REPOST' : 'REPOST'}
+                {repostModal.reposted ? 'Undo repost' : 'Repost'}
               </button>
             </div>
           </div>
@@ -962,11 +963,11 @@ export default function GeneralFeed() {
             borderRadius:10, padding:24, width:420, maxWidth:'90vw'
           }} onClick={e => e.stopPropagation()}>
             <div style={{
-              fontFamily:'var(--mono)', fontSize:11, letterSpacing:2,
+              fontFamily:'var(--mono)', fontSize: 12, letterSpacing: 0.3,
               color:'#b22222', marginBottom:16
             }}>
               <AlertTriangle size={12} style={{ display: 'inline', verticalAlign: 'middle', marginRight: 6 }} />
-              POST AS NEWS?
+              Post as news?
             </div>
             <div style={{
               background:'rgba(178,34,34,0.12)', border:'1px solid #b22222',
@@ -984,11 +985,11 @@ export default function GeneralFeed() {
                 style={{
                   padding:'8px 16px', background:'transparent',
                   border:'1px solid var(--border)', color:'var(--muted)',
-                  borderRadius:4, fontFamily:'var(--mono)', fontSize:10,
+                  borderRadius:4, fontFamily:'var(--mono)', fontSize: 12,
                   cursor: moderating ? 'not-allowed' : 'pointer', opacity: moderating ? 0.5 : 1,
                 }}
               >
-                CANCEL
+                Cancel
               </button>
               <button
                 onClick={confirmNewsPost}
@@ -996,11 +997,11 @@ export default function GeneralFeed() {
                 style={{
                   padding:'8px 16px', background:'#b22222', color:'#fff',
                   border:'none', borderRadius:4, fontFamily:'var(--mono)',
-                  fontSize:10, fontWeight:700,
+                  fontSize: 12, fontWeight: 600,
                   cursor: moderating ? 'not-allowed' : 'pointer', opacity: moderating ? 0.7 : 1,
                 }}
               >
-                {moderating ? 'CHECKING...' : 'POST AS NEWS'}
+                {moderating ? 'Checking...' : 'Post as news'}
               </button>
             </div>
           </div>
@@ -1068,16 +1069,16 @@ export default function GeneralFeed() {
               }}
               style={{
                 background: 'none', border: 'none', color: 'var(--muted)',
-                fontFamily: 'var(--mono)', fontSize: 11, cursor: 'pointer', letterSpacing: 1,
+                fontFamily: 'var(--mono)', fontSize: 12, cursor: 'pointer', letterSpacing: 0.3,
               }}
             >
-              CANCEL
+              Cancel
             </button>
             <span style={{
-              fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--accent)',
-              letterSpacing: 2, flex: 1, textAlign: 'center',
+              fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--accent)',
+              letterSpacing: 0.3, flex: 1, textAlign: 'center',
             }}>
-              NEW POST
+              New post
             </span>
             <button
               onClick={requestPost}
@@ -1085,12 +1086,12 @@ export default function GeneralFeed() {
               style={{
                 padding: '7px 18px', background: 'var(--accent)', color: 'var(--on-accent)',
                 border: 'none', borderRadius: 4, fontFamily: 'var(--mono)',
-                fontSize: 11, fontWeight: 700, letterSpacing: 1,
+                fontSize: 12, fontWeight: 600, letterSpacing: 0.3,
                 cursor: !body.trim() || posting ? 'not-allowed' : 'pointer',
                 opacity: !body.trim() || posting ? 0.4 : 1,
               }}
             >
-              {posting ? '...' : 'POST'}
+              {posting ? '...' : 'Post'}
             </button>
           </div>
 
@@ -1100,7 +1101,7 @@ export default function GeneralFeed() {
               <div style={{
                 width: 36, height: 36, borderRadius: '50%', background: 'var(--accent)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: 13, fontWeight: 700, color: 'var(--on-accent)', flexShrink: 0,
+                fontSize: 15, fontWeight: 600, color: 'var(--on-accent)', flexShrink: 0,
                 fontFamily: 'var(--mono)',
               }}>
                 {user?.email?.[0]?.toUpperCase() || 'U'}
@@ -1119,7 +1120,7 @@ export default function GeneralFeed() {
                   }}
                 />
                 {error && (
-                  <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--accent2)', marginTop: 8 }}>
+                  <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--accent2)', marginTop: 8 }}>
                     ⚠ {error}
                   </div>
                 )}
@@ -1154,13 +1155,13 @@ export default function GeneralFeed() {
               />
               <ComposerTools mediaFile={mediaFile} fileInputRef={fileInputRef} postType={postType} setPostType={setPostType} />
               {uploading && (
-                <span style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)' }}>
-                  UPLOADING...
+                <span style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)' }}>
+                  Uploading...
                 </span>
               )}
             </div>
             <span style={{
-              fontFamily: 'var(--mono)', fontSize: 11,
+              fontFamily: 'var(--mono)', fontSize: 12,
               color: body.length > 450 ? 'var(--accent2)' : 'var(--muted)',
             }}>
               {body.length}/500
@@ -1177,9 +1178,9 @@ export default function GeneralFeed() {
             style={{
               flex: 1, padding: '10px 0', background: 'none', border: 'none',
               borderBottom: feedTab === t.id ? '2px solid var(--accent)' : '2px solid transparent',
-              fontFamily: 'var(--mono)', fontSize: 10, letterSpacing: 1,
+              fontFamily: 'var(--mono)', fontSize: 12, letterSpacing: 0.3,
               color: feedTab === t.id ? 'var(--accent)' : 'var(--muted)',
-              cursor: 'pointer', transition: 'all 0.15s', textTransform: 'uppercase',
+              cursor: 'pointer', transition: 'all 0.15s',
             }}
           >
             {t.label}
@@ -1192,9 +1193,9 @@ export default function GeneralFeed() {
         {loading ? (
           <div style={{
             padding:40, textAlign:'center',
-            fontFamily:'var(--mono)', fontSize:11, color:'var(--muted)'
+            fontFamily:'var(--mono)', fontSize: 12, color:'var(--muted)'
           }}>
-            LOADING FEED...
+            Loading feed...
           </div>
         ) : (() => {
           const hotScore = p => (p.likes || 0) + (p.reply_count || 0) * 2 + (p.repost_count || 0)
@@ -1215,14 +1216,14 @@ export default function GeneralFeed() {
             return (
               <div style={{ padding: 40, textAlign: 'center' }}>
                 <Inbox size={28} style={{ marginBottom: 12, color: 'var(--border)' }} />
-                <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)', letterSpacing: 1, marginBottom: 8 }}>
+                <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', letterSpacing: 0.3, marginBottom: 8 }}>
                   {feedTab === 'following'
                     ? followedIds.length === 0
-                      ? 'YOU\'RE NOT FOLLOWING ANYONE YET'
-                      : 'NO POSTS FROM PEOPLE YOU FOLLOW'
+                      ? 'You\'re not following anyone yet'
+                      : 'No posts from people you follow'
                     : feedTab === 'trending'
-                      ? 'NO ACTIVITY IN THE LAST 48 HOURS'
-                      : 'NO POSTS YET'}
+                      ? 'No activity in the last 48 hours'
+                      : 'No posts yet'}
                 </div>
                 {feedTab === 'following' && followedIds.length === 0 && (
                   <div style={{ fontSize: 12, color: 'var(--muted)', fontFamily: 'var(--sans)', marginTop: 4 }}>
@@ -1248,7 +1249,7 @@ export default function GeneralFeed() {
               {feedTab === 'trending' && (
                 <div style={{
                   padding: '6px 16px 0', display: 'flex', alignItems: 'center', gap: 8,
-                  fontFamily: 'var(--mono)', fontSize: 10,
+                  fontFamily: 'var(--mono)', fontSize: 12,
                 }}>
                   <span style={{
                     fontSize: 14, fontWeight: 700, minWidth: 20,
@@ -1267,7 +1268,7 @@ export default function GeneralFeed() {
                 <div style={{
                   padding: '6px 16px 0',
                   display: 'flex', alignItems: 'center', gap: 6,
-                  fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)',
+                  fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)',
                 }}>
                   <Repeat2 size={13} style={{ color: 'var(--verified)' }} />
                   <span
@@ -1288,7 +1289,7 @@ export default function GeneralFeed() {
                     width: 36, height: 36, borderRadius: '50%',
                     background: 'var(--accent)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontSize: 13, fontWeight: 700, color: 'var(--on-accent)', flexShrink: 0,
+                    fontSize: 15, fontWeight: 600, color: 'var(--on-accent)', flexShrink: 0,
                     fontFamily: 'var(--mono)',
                   }}>
                     {post.users?.username?.[0]?.toUpperCase() || 'U'}
@@ -1296,7 +1297,7 @@ export default function GeneralFeed() {
                   <div style={{ flex: 1 }}>
                     <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 4 }}>
                       <span style={{
-                        fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600,
+                        fontFamily: 'var(--mono)', fontSize: 13, fontWeight: 600,
                         color: post.users?.role === 'osint' ? 'var(--verified)' :
                                post.users?.role === 'admin' ? 'var(--accent)' : 'var(--text)'
                       }}>
@@ -1315,12 +1316,12 @@ export default function GeneralFeed() {
                           <BadgeCheck size={12} style={{ color: 'var(--accent)', marginLeft: 4, display: 'inline', verticalAlign: 'middle' }} />
                         )}
                       </span>
-                      <span style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)' }}>
+                      <span style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)' }}>
                         <TimeStamp value={post.created_at} />
                       </span>
                       {post.post_type === 'news' && new Date(post.created_at) > cutoff48h && (
                         <span style={{
-                          fontFamily: 'var(--mono)', fontSize: 8, letterSpacing: 1,
+                          fontFamily: 'var(--mono)', fontSize: 10, letterSpacing: 0.3,
                           padding: '2px 6px', borderRadius: 3,
                           background: 'rgba(48,216,128,0.1)', border: '1px solid var(--verified)',
                           color: 'var(--verified)',
@@ -1341,7 +1342,7 @@ export default function GeneralFeed() {
                         onClick={() => navigate(`/search?q=%23${post.tag.toLowerCase()}`)}
                         style={{
                           display: 'inline-block', marginBottom: 8,
-                          fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: 1,
+                          fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 0.3,
                           padding: '2px 8px', borderRadius: 10,
                           border: '1px solid var(--verified)', color: 'var(--verified)',
                           cursor: 'pointer', transition: 'opacity 0.15s',

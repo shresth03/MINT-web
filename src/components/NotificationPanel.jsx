@@ -102,10 +102,10 @@ export default function NotificationPanel({ notifications, unreadCount, onMarkAl
         flexShrink: 0
       }}>
         <div style={{
-          fontFamily: 'var(--mono)', fontSize: 11,
-          letterSpacing: 2, color: 'var(--accent)'
+          fontFamily: 'var(--mono)', fontSize: 12,
+          letterSpacing: 0.3, color: 'var(--accent)'
         }}>
-          NOTIFICATIONS
+          Notifications
           {unreadCount > 0 && (
             <span style={{
               marginLeft: 8, background: 'var(--accent2)',
@@ -121,12 +121,12 @@ export default function NotificationPanel({ notifications, unreadCount, onMarkAl
             onClick={onMarkAllRead}
             style={{
               background: 'none', border: 'none',
-              fontFamily: 'var(--mono)', fontSize: 9,
+              fontFamily: 'var(--mono)', fontSize: 11,
               color: 'var(--muted)', cursor: 'pointer',
-              letterSpacing: 1
+              letterSpacing: 0.3
             }}
           >
-            MARK ALL READ
+            Mark all read
           </button>
         )}
       </div>
@@ -136,8 +136,8 @@ export default function NotificationPanel({ notifications, unreadCount, onMarkAl
         {notifications.length === 0 ? (
           <div style={{
             padding: 40, textAlign: 'center',
-            fontFamily: 'var(--mono)', fontSize: 11,
-            color: 'var(--muted)', letterSpacing: 1
+            fontFamily: 'var(--mono)', fontSize: 12,
+            color: 'var(--muted)', letterSpacing: 0.3
           }}>
             <Inbox size={24} style={{ marginBottom: 12, opacity: 0.3 }} />
             No notifications yet
@@ -184,7 +184,7 @@ export default function NotificationPanel({ notifications, unreadCount, onMarkAl
                     </div>
                   )}
                   <div style={{
-                    fontFamily: 'var(--mono)', fontSize: 9,
+                    fontFamily: 'var(--mono)', fontSize: 11,
                     color: 'var(--muted)'
                   }}>
                     <TimeStamp value={n.created_at} compact />

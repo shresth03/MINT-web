@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import { Lock } from 'lucide-react'
 import Avatar from './Avatar'
 import UserName from './UserName'
+import { roleLabel } from '../../lib/roles'
 
 // Who you're talking to, above the messages (desktop only)
 export default function ThreadHeader({ otherUser, conversation, name }) {
@@ -9,8 +10,8 @@ export default function ThreadHeader({ otherUser, conversation, name }) {
   const isGroup = !!conversation?.isGroup
   const memberCount = conversation?.participants?.length || 0
   const subtitle = isGroup
-    ? `${memberCount || ''} ${memberCount === 1 ? 'MEMBER' : 'MEMBERS'}`.trim()
-    : otherUser?.role?.toUpperCase() || 'USER'
+    ? `${memberCount || ''} ${memberCount === 1 ? 'Member' : 'Members'}`.trim()
+    : roleLabel(otherUser?.role)
 
   return (
     <div style={{
@@ -22,7 +23,7 @@ export default function ThreadHeader({ otherUser, conversation, name }) {
       <div>
         <UserName user={isGroup ? { username: name } : otherUser} fontSize={12} badgeGap={4} />
         <div style={{
-          fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--muted)', marginTop: 2,
+          fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)', marginTop: 2,
           display: 'flex', alignItems: 'center', gap: 6,
         }}>
           {subtitle}
@@ -40,10 +41,10 @@ export default function ThreadHeader({ otherUser, conversation, name }) {
             marginLeft: 'auto', background: 'transparent',
             border: '1px solid var(--border)', borderRadius: 4,
             padding: '5px 12px', fontFamily: 'var(--mono)',
-            fontSize: 9, color: 'var(--muted)', cursor: 'pointer', letterSpacing: 1,
+            fontSize: 11, color: 'var(--muted)', cursor: 'pointer', letterSpacing: 0.3,
           }}
         >
-          VIEW PROFILE →
+          View profile →
         </button>
       )}
     </div>

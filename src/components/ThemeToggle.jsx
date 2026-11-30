@@ -9,8 +9,8 @@ export default function ThemeToggle({ theme, onToggle }) {
           background: 'transparent',
           border: '1px solid var(--border)',
           borderRadius: 4, cursor: 'pointer',
-          fontFamily: 'var(--mono)', fontSize: 9,
-          color: 'var(--muted)', letterSpacing: 1,
+          fontFamily: 'var(--mono)', fontSize: 11,
+          color: 'var(--muted)', letterSpacing: 0.3,
           transition: 'all 0.2s', flexShrink: 0,
         }}
         onMouseOver={e => {
@@ -45,7 +45,7 @@ export default function ThemeToggle({ theme, onToggle }) {
             </>
           )}
         </svg>
-        {theme === 'dark' ? 'GHOST' : 'VOID'}
+        {theme === 'dark' ? 'Ghost' : 'Void'}
       </button>
     )
   }

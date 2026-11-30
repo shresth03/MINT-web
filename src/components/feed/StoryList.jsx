@@ -96,13 +96,13 @@ export default function StoryList({ stories, activeStory, onSelect, loading }) {
                     onClick={e => toggleThread(e, s.id)}
                     style={{
                       background:'none', border:'none', cursor:'pointer',
-                      fontFamily:'var(--mono)', fontSize:9, color:'var(--muted)',
-                      padding:'2px 6px', letterSpacing:1, flexShrink:0
+                      fontFamily:'var(--mono)', fontSize: 11, color:'var(--muted)',
+                      padding:'2px 6px', letterSpacing: 0.3, flexShrink:0
                     }}
                   >
                     {isExpanded
-                      ? <><ChevronUp size={10} style={{ display:'inline', verticalAlign:'middle', marginRight:3 }} />HIDE</>
-                      : <><ChevronDown size={10} style={{ display:'inline', verticalAlign:'middle', marginRight:3 }} />STORIES</>
+                      ? <><ChevronUp size={10} style={{ display:'inline', verticalAlign:'middle', marginRight:3 }} />Hide</>
+                      : <><ChevronDown size={10} style={{ display:'inline', verticalAlign:'middle', marginRight:3 }} />Stories</>
                     }
                   </button>
                 )}
@@ -131,7 +131,7 @@ export default function StoryList({ stories, activeStory, onSelect, loading }) {
                           <span
                             onClick={() => post.users?.username && navigate(`/channel/${post.users.username}`)}
                             style={{
-                              fontFamily:'var(--mono)', fontSize:10, fontWeight:600,
+                              fontFamily:'var(--mono)', fontSize: 12, fontWeight:600,
                               color: post.users?.role === 'osint' ? 'var(--verified)' :
                                      post.users?.role === 'admin' ? 'var(--accent)' : 'var(--text)',
                               cursor: post.users?.username ? 'pointer' : 'default'
@@ -142,14 +142,14 @@ export default function StoryList({ stories, activeStory, onSelect, loading }) {
                           </span>
                           {post.users?.score != null && (
                             <span style={{
-                              fontFamily:'var(--mono)', fontSize:8,
+                              fontFamily:'var(--mono)', fontSize: 10,
                               color: post.users.score >= 75 ? 'var(--verified)' : post.users.score >= 50 ? 'var(--accent)' : 'var(--warn)',
                               padding:'1px 5px', border:'1px solid var(--border)', borderRadius:3
                             }}>
                               <Gauge size={8} style={{ display:'inline', verticalAlign:'middle', marginRight:2 }} />{post.users.score}
                             </span>
                           )}
-                          <span style={{ fontFamily:'var(--mono)', fontSize:9, color:'var(--muted)', marginLeft:'auto' }}>
+                          <span style={{ fontFamily:'var(--mono)', fontSize: 11, color:'var(--muted)', marginLeft:'auto' }}>
                             <TimeStamp value={post.created_at} />
                           </span>
                         </div>

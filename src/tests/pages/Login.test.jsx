@@ -146,7 +146,7 @@ describe('Login page', () => {
     renderLogin()
     fireEvent.click(screen.getByText(/Forgot password/i))
     fireEvent.change(screen.getByPlaceholderText('Email address'), { target: { value: 'a@b.com' } })
-    fireEvent.click(screen.getByText('SEND RESET LINK'))
+    fireEvent.click(screen.getByText('Send reset link'))
     await waitFor(() => {
       expect(mockResetPassword).toHaveBeenCalledWith('a@b.com')
       expect(
@@ -160,7 +160,7 @@ describe('Login page', () => {
     renderLogin()
     fireEvent.click(screen.getByText(/Forgot password/i))
     fireEvent.change(screen.getByPlaceholderText('Email address'), { target: { value: 'x@x.com' } })
-    fireEvent.click(screen.getByText('SEND RESET LINK'))
+    fireEvent.click(screen.getByText('Send reset link'))
     await waitFor(() => {
       expect(screen.getByText('User not found')).toBeInTheDocument()
     })

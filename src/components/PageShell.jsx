@@ -37,9 +37,8 @@ export default function PageShell({ children, title, showBack = true }) {
         {title && (
           <span style={{
             position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -50%)',
-            fontFamily: 'var(--mono)', fontSize: 15, fontWeight: 700,
-            letterSpacing: 1, color: 'var(--accent)',
-            textTransform: 'uppercase',
+            fontFamily: 'var(--mono)', fontSize: 15, fontWeight: 600,
+            letterSpacing: 0.3, color: 'var(--accent)',
             pointerEvents: 'none',
           }}>
             {title}

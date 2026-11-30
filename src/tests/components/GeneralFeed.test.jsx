@@ -76,7 +76,7 @@ describe('GeneralFeed', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Repost, 1' }))
     const repostHeaders = screen.getAllByText(/REPOST/i)
     expect(repostHeaders.length).toBeGreaterThan(0)
-    expect(screen.getByText('CANCEL')).toBeInTheDocument()
+    expect(screen.getByText('Cancel')).toBeInTheDocument()
   })
 
   it('shows composer on desktop', () => {

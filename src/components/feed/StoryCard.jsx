@@ -20,7 +20,7 @@ export default function StoryCard({ story, isActive, onClick }) {
             </div>
           ))}
           <span style={{
-            fontSize: 9,
+            fontSize: 11,
             color: story.sources.length === 1 ? "var(--warn)" : "var(--muted)",
             fontFamily: "var(--mono)"
           }}>

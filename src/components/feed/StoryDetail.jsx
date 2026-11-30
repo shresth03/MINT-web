@@ -5,7 +5,7 @@ export default function StoryDetail({ story, onViewMap }) {
       return (
         <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", color: "var(--muted)", gap: 12 }}>
           <Cpu size={40} style={{ opacity: 0.25 }} />
-          <div style={{ fontFamily: "var(--mono)", fontSize: 11, letterSpacing: 1 }}>Select a story</div>
+          <div style={{ fontFamily: "var(--mono)", fontSize: 12, letterSpacing: 0.3 }}>Select a story</div>
         </div>
       )
     }
@@ -15,12 +15,12 @@ export default function StoryDetail({ story, onViewMap }) {
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 14, flexWrap: "wrap" }}>
           {story.breaking && <span className="breaking-tag">BREAKING</span>}
           <span className="story-tag">{story.tag}</span>
-          <span style={{ fontFamily: "var(--mono)", fontSize: 9, color: "var(--muted)" }}>
+          <span style={{ fontFamily: "var(--mono)", fontSize: 11, color: "var(--muted)" }}>
             First reported {story.time}
           </span>
           <button
             onClick={onViewMap}
-            style={{ marginLeft: "auto", background: "transparent", border: "1px solid var(--border)", borderRadius: 3, padding: "3px 9px", fontFamily: "var(--mono)", fontSize: 8, color: "var(--muted)", cursor: "pointer", letterSpacing: 1 }}
+            style={{ marginLeft: "auto", background: "transparent", border: "1px solid var(--border)", borderRadius: 3, padding: "3px 9px", fontFamily: "var(--mono)", fontSize: 10, color: "var(--muted)", cursor: "pointer", letterSpacing: 0.3 }}
           >
             <MapPin size={9} style={{ display:'inline', verticalAlign:'middle', marginRight:4 }} /> VIEW ON MAP
           </button>
@@ -29,7 +29,7 @@ export default function StoryDetail({ story, onViewMap }) {
         <div className="detail-headline">{story.headline}</div>
   
         <div className="conf-bar">
-          <span className="conf-label">CONFIDENCE</span>
+          <span className="conf-label">Confidence</span>
           <div className="conf-track">
             <div className="conf-fill" style={{ width: `${story.confidence}%` }} />
           </div>
@@ -48,7 +48,7 @@ export default function StoryDetail({ story, onViewMap }) {
         </div>
   
         <div className="detail-summary" style={{ marginTop: 16 }}>
-          <div className="detail-summary-label"><Cpu size={10} style={{ display:'inline', verticalAlign:'middle', marginRight:5 }} />AI-SYNTHESISED SUMMARY</div>
+          <div className="detail-summary-label"><Cpu size={10} style={{ display:'inline', verticalAlign:'middle', marginRight:5 }} />Ai-synthesised summary</div>
           {story.summary}
         </div>
   

@@ -20,7 +20,7 @@ export default function Topbar({ navItem, totalEvents, regions, stories, setShow
           LIVE
         </div>
   
-        <span style={{ fontSize: 10, color: "var(--muted)", fontFamily: "var(--mono)" }}>
+        <span style={{ fontSize: 12, color: "var(--muted)", fontFamily: "var(--mono)" }}>
           {navItem === "map"
             ? `${regions.length} regions · ${totalEvents} tracked events`
             : `${stories.length} stories · ${totalSources} verified posts`}

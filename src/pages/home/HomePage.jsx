@@ -6,10 +6,10 @@ import { Cpu, Globe2, BadgeCheck, Radio, MessageSquareText, TrendingUp } from 'l
 const FEATURES = [
   { Icon: Cpu,              title: 'Intel Stories',    desc: 'Multi-source OSINT reports compiled by verified analysts. Track unfolding events with confidence scores.' },
   { Icon: Globe2,           title: 'Global Event Map', desc: 'Interactive globe showing active conflict zones, cyber incidents and geopolitical flashpoints in real time.' },
-  { Icon: BadgeCheck,       title: 'Verified Channels',desc: 'Follow verified OSINT analysts. Every analyst has a credibility score based on accuracy and peer corroboration.' },
+  { Icon: BadgeCheck,       title: 'Verified Channels',desc: 'Follow verified sources. Every verified source has a credibility score based on accuracy and peer corroboration.' },
   { Icon: Radio,            title: 'Live Broadcasts',  desc: 'Real-time live streams from the field. Go live directly from your verified channel.' },
   { Icon: MessageSquareText,title: 'Community Notes',  desc: 'Challenge or support claims with sourced notes. The community decides what holds up.' },
-  { Icon: TrendingUp,       title: 'Trending & Reels', desc: 'Short-form intel clips and trending analysis. Fast takes on fast-moving events.' },
+  { Icon: TrendingUp,       title: 'Trending', desc: 'Trending analysis. Fast takes on fast-moving events.' },
 ]
 
 const STEPS = [
@@ -36,9 +36,9 @@ export default function HomePage() {
 
   const btnBase = {
     fontFamily: 'var(--mono)',
-    fontSize: 12,
-    fontWeight: 700,
-    letterSpacing: 1,
+    fontSize: 13,
+    fontWeight: 600,
+    letterSpacing: 0.3,
     padding: '12px 28px',
     borderRadius: 4,
     cursor: 'pointer',
@@ -92,8 +92,8 @@ export default function HomePage() {
         }}>
           {/* Label */}
           <div style={{
-            fontFamily: 'var(--mono)', fontSize: 10, letterSpacing: 3,
-            color: 'var(--muted)', marginBottom: 28, textTransform: 'uppercase',
+            fontFamily: 'var(--mono)', fontSize: 12, letterSpacing: 0.3,
+            color: 'var(--muted)', marginBottom: 28,
           }}>
             Open Source Intelligence Network
           </div>
@@ -102,14 +102,14 @@ export default function HomePage() {
           <h1 style={{
             fontFamily: 'var(--mono)',
             fontSize: 'clamp(32px, 5vw, 64px)',
-            fontWeight: 700,
+            fontWeight: 600,
             color: 'var(--text)',
             lineHeight: 1.15,
             marginBottom: 28,
           }}>
             INTELLIGENCE THAT<br />
             MOVES FASTER<br />
-            THAN THE NEWS.
+            Than the news.
           </h1>
 
           {/* Subtitle */}
@@ -144,7 +144,7 @@ export default function HomePage() {
                     e.currentTarget.style.background = 'transparent'
                   }}
                 >
-                  SIGN IN
+                  Sign in
                 </button>
                 <button
                   onClick={() => navigate('/register')}
@@ -152,7 +152,7 @@ export default function HomePage() {
                   onMouseOver={e => { e.currentTarget.style.opacity = '0.85' }}
                   onMouseOut={e => { e.currentTarget.style.opacity = '1' }}
                 >
-                  CREATE ACCOUNT
+                  Create account
                 </button>
               </>
             )}
@@ -160,7 +160,7 @@ export default function HomePage() {
 
           {/* Stats strip */}
           <div style={{
-            fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: 1,
+            fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 0.3,
             color: 'var(--muted)',
           }}>
             ◉ 247 intel stories &nbsp;·&nbsp; ◆ 89 verified analysts &nbsp;·&nbsp; ⚑ 12 active events
@@ -172,9 +172,8 @@ export default function HomePage() {
       <div style={{ background: 'var(--surface)', padding: '64px 24px' }}>
         <div style={{ maxWidth: 1100, margin: '0 auto' }}>
           <div style={{
-            fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: 3,
-            color: 'var(--muted)', textAlign: 'center',
-            textTransform: 'uppercase', marginBottom: 48,
+            fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 0.3,
+            color: 'var(--muted)', textAlign: 'center', marginBottom: 48,
           }}>
             What MINT Offers
           </div>
@@ -201,9 +200,8 @@ export default function HomePage() {
                   <f.Icon size={24} />
                 </div>
                 <div style={{
-                  fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600,
-                  letterSpacing: 1, color: 'var(--text)', marginBottom: 8,
-                  textTransform: 'uppercase',
+                  fontFamily: 'var(--mono)', fontSize: 13, fontWeight: 600,
+                  letterSpacing: 0.3, color: 'var(--text)', marginBottom: 8,
                 }}>
                   {f.title}
                 </div>
@@ -223,9 +221,8 @@ export default function HomePage() {
       <div style={{ background: 'var(--bg)', padding: '64px 24px' }}>
         <div style={{ maxWidth: 800, margin: '0 auto' }}>
           <div style={{
-            fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: 3,
-            color: 'var(--muted)', textAlign: 'center',
-            textTransform: 'uppercase', marginBottom: 48,
+            fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 0.3,
+            color: 'var(--muted)', textAlign: 'center', marginBottom: 48,
           }}>
             How It Works
           </div>
@@ -236,15 +233,14 @@ export default function HomePage() {
             {STEPS.map(s => (
               <div key={s.num} style={{ flex: '1 1 200px', maxWidth: 240, textAlign: 'center' }}>
                 <div style={{
-                  fontFamily: 'var(--mono)', fontSize: 48, fontWeight: 700,
+                  fontFamily: 'var(--mono)', fontSize: 48, fontWeight: 600,
                   color: 'var(--accent)', opacity: 0.3, lineHeight: 1, marginBottom: 12,
                 }}>
                   {s.num}
                 </div>
                 <div style={{
                   fontFamily: 'var(--mono)', fontSize: 14, fontWeight: 600,
-                  color: 'var(--text)', marginBottom: 8, lineHeight: 1.4,
-                  textTransform: 'uppercase', letterSpacing: 0.5,
+                  color: 'var(--text)', marginBottom: 8, lineHeight: 1.4, letterSpacing: 0.3,
                 }}>
                   {s.title}
                 </div>
@@ -266,7 +262,7 @@ export default function HomePage() {
         padding: '24px 28px',
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         flexWrap: 'wrap', gap: 12,
-        color: 'var(--muted)', fontSize: 10, fontFamily: 'var(--mono)',
+        color: 'var(--muted)', fontSize: 12, fontFamily: 'var(--mono)',
       }}>
         <span>⬡ MINT · OPEN SOURCE INTEL NETWORK</span>
         <div style={{ display: 'flex', gap: 20 }}>
@@ -276,7 +272,7 @@ export default function HomePage() {
             onMouseOver={e => { e.currentTarget.style.color = 'var(--accent)' }}
             onMouseOut={e => { e.currentTarget.style.color = 'var(--muted)' }}
           >
-            SIGN IN
+            Sign in
           </Link>
           <Link
             to="/register"
@@ -284,7 +280,7 @@ export default function HomePage() {
             onMouseOver={e => { e.currentTarget.style.color = 'var(--accent)' }}
             onMouseOut={e => { e.currentTarget.style.color = 'var(--muted)' }}
           >
-            REGISTER
+            Register
           </Link>
         </div>
       </div>

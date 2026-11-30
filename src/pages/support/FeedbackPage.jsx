@@ -24,8 +24,8 @@ const FEATURES = [
   { id: 'confidence_score',  label: 'Confidence Score',        desc: 'Story confidence percentage based on sources' },
   { id: 'community_notes',   label: 'Community Notes',         desc: 'Challenging or supporting intel posts' },
   { id: 'claims',            label: 'Claims System',           desc: 'Auto-flagged claims when challenge weight hits threshold' },
-  { id: 'credibility',       label: 'Credibility Scores',      desc: 'OSINT analyst scoring (0-100)' },
-  { id: 'leaderboard',       label: 'Analyst Leaderboard',     desc: 'Ranked list of verified OSINT analysts' },
+  { id: 'credibility',       label: 'Credibility Scores',      desc: 'Verified source scoring (0-100)' },
+  { id: 'leaderboard',       label: 'Analyst Leaderboard',     desc: 'Ranked list of verified sources' },
   { id: 'search',            label: 'Search',                  desc: 'Searching posts, stories, and analysts' },
   { id: 'trending',          label: 'Trending',                desc: 'Trending stories sorted by source count' },
   { id: 'event_map',         label: 'Event Map',               desc: 'Interactive globe with hotspot regions' },
@@ -100,7 +100,7 @@ export default function FeedbackPage() {
         fontFamily: 'var(--mono)'
       }}>
         <ClipboardPen size={40} style={{ color: 'var(--verified)' }} />
-        <div style={{ fontSize: 14, letterSpacing: 2, color: 'var(--verified)' }}>REPORT SUBMITTED</div>
+        <div style={{ fontSize: 14, letterSpacing: 2, color: 'var(--verified)' }}>Report submitted</div>
         <div style={{ fontSize: 11, color: 'var(--muted)', maxWidth: 320, textAlign: 'center', lineHeight: 1.7 }}>
           Your feedback has been logged and will directly shape what gets built next.
         </div>
@@ -119,8 +119,8 @@ export default function FeedbackPage() {
           background: 'rgba(128,128,128,0.06)',
           border: '1px solid var(--border)',
           borderRadius: 6, fontFamily: 'var(--mono)',
-          fontSize: 10, color: 'var(--muted)',
-          lineHeight: 1.8, letterSpacing: 0.5
+          fontSize: 12, color: 'var(--muted)',
+          lineHeight: 1.8, letterSpacing: 0.3
         }}>
           <ClipboardPen size={11} style={{display:'inline',verticalAlign:'middle',marginRight:5}} />Rate each feature you've used. You don't need to rate everything — skip what you haven't tried.
           Use the field next to each rating to add specific feedback.
@@ -133,9 +133,9 @@ export default function FeedbackPage() {
           gap: 16, alignItems: 'center',
           padding: '6px 18px', marginBottom: 6
         }}>
-          <div style={{ fontFamily: 'var(--mono)', fontSize: 8, color: 'var(--muted)', letterSpacing: 2, opacity: 0.5 }}>FEATURE</div>
-          <div style={{ fontFamily: 'var(--mono)', fontSize: 8, color: 'var(--muted)', letterSpacing: 2, opacity: 0.5 }}>RATING</div>
-          <div style={{ fontFamily: 'var(--mono)', fontSize: 8, color: 'var(--muted)', letterSpacing: 2, opacity: 0.5 }}>SPECIFIC FEEDBACK</div>
+          <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)', letterSpacing: 0.3, opacity: 0.5 }}>Feature</div>
+          <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)', letterSpacing: 0.3, opacity: 0.5 }}>Rating</div>
+          <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)', letterSpacing: 0.3, opacity: 0.5 }}>Specific feedback</div>
         </div>
 
         {/* Feature rows */}
@@ -158,9 +158,9 @@ export default function FeedbackPage() {
                 {/* Feature name + desc */}
                 <div>
                   <div style={{
-                    fontFamily: 'var(--mono)', fontSize: 10,
+                    fontFamily: 'var(--mono)', fontSize: 12,
                     color: selected ? selectedRating.color : 'var(--text)',
-                    letterSpacing: 0.5, marginBottom: 3,
+                    letterSpacing: 0.3, marginBottom: 3,
                     transition: 'color 0.15s'
                   }}>
                     {feature.label}
@@ -199,9 +199,9 @@ export default function FeedbackPage() {
                           )}
                         </div>
                         <span style={{
-                          fontFamily: 'var(--mono)', fontSize: 9,
+                          fontFamily: 'var(--mono)', fontSize: 11,
                           color: isSelected ? r.color : 'var(--muted)',
-                          letterSpacing: 0.5, transition: 'color 0.15s'
+                          letterSpacing: 0.3, transition: 'color 0.15s'
                         }}>
                           {r.label}
                         </span>
@@ -239,10 +239,10 @@ export default function FeedbackPage() {
           border: '1px solid var(--border)', borderRadius: 8, padding: '20px'
         }}>
           <div style={{
-            fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: 2,
+            fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 0.3,
             color: 'var(--accent)', marginBottom: 6
           }}>
-            OVERALL COMMENTS
+            Overall comments
           </div>
           <div style={{ fontSize: 11, color: 'var(--muted)', marginBottom: 12, lineHeight: 1.5, fontFamily: 'var(--sans)' }}>
             Anything else — bugs you found, features you'd love to see, or general impressions.
@@ -265,7 +265,7 @@ export default function FeedbackPage() {
             onBlur={e => e.target.style.borderColor = 'var(--border)'}
           />
           <div style={{
-            fontFamily: 'var(--mono)', fontSize: 8, color: 'var(--muted)',
+            fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)',
             textAlign: 'right', marginTop: 4, opacity: 0.5
           }}>
             {overallComment.length}/1000
@@ -279,7 +279,7 @@ export default function FeedbackPage() {
           borderRadius: 6, display: 'flex',
           alignItems: 'center', gap: 16, flexWrap: 'wrap'
         }}>
-          <div style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--muted)', letterSpacing: 1 }}>
+          <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)', letterSpacing: 0.3 }}>
             {Object.keys(ratings).length} OF {FEATURES.length} FEATURES RATED
           </div>
           <div style={{ display: 'flex', gap: 8 }}>
@@ -303,7 +303,7 @@ export default function FeedbackPage() {
           <div style={{
             marginTop: 12, padding: '10px 14px',
             background: 'rgba(232,72,72,0.08)', border: '1px solid var(--accent2)',
-            borderRadius: 6, fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--accent2)'
+            borderRadius: 6, fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--accent2)'
           }}>
             {error}
           </div>
@@ -319,14 +319,14 @@ export default function FeedbackPage() {
             color: submitting || Object.keys(ratings).length === 0
               ? 'var(--muted)' : 'var(--bg)',
             border: 'none', borderRadius: 6, fontFamily: 'var(--mono)',
-            fontSize: 12, fontWeight: 700, letterSpacing: 1,
+            fontSize: 13, fontWeight: 600, letterSpacing: 0.3,
             cursor: submitting || Object.keys(ratings).length === 0 ? 'not-allowed' : 'pointer',
             transition: 'all 0.15s'
           }}
         >
           {submitting
-            ? <><Loader2 size={12} style={{display:'inline',verticalAlign:'middle',marginRight:5,animation:'spin 1s linear infinite'}} />SUBMITTING...</>
-            : <><Send size={12} style={{display:'inline',verticalAlign:'middle',marginRight:5}} />SUBMIT INTELLIGENCE REPORT</>
+            ? <><Loader2 size={12} style={{display:'inline',verticalAlign:'middle',marginRight:5,animation:'spin 1s linear infinite'}} />Submitting...</>
+            : <><Send size={12} style={{display:'inline',verticalAlign:'middle',marginRight:5}} />Submit intelligence report</>
           }
         </button>
 

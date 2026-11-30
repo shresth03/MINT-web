@@ -45,13 +45,13 @@ function ArticleCard({ story, onClick }) {
           }}>{story.tag}</span>
         )}
         {story.region && (
-          <span style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--muted)', letterSpacing: 1 }}>
+          <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)', letterSpacing: 0.3 }}>
             <MapPin size={9} style={{display:'inline',verticalAlign:'middle',marginRight:3}} />{story.region.toUpperCase()}
           </span>
         )}
         {story.confidence != null && (
           <span style={{
-            marginLeft: 'auto', fontFamily: 'var(--mono)', fontSize: 9,
+            marginLeft: 'auto', fontFamily: 'var(--mono)', fontSize: 11,
             color: story.confidence >= 70 ? 'var(--verified)' : story.confidence >= 40 ? 'var(--warn)' : 'var(--accent2)',
           }}>
             {story.confidence}% CONF
@@ -77,16 +77,16 @@ function ArticleCard({ story, onClick }) {
         <div style={{ display: 'flex', gap: 4 }}>
           {authors.slice(0, 3).map(a => (
             <span key={a} style={{
-              fontFamily: 'var(--mono)', fontSize: 9, padding: '2px 6px',
+              fontFamily: 'var(--mono)', fontSize: 11, padding: '2px 6px',
               background: 'var(--tl-bg)', border: '1px solid var(--border)',
               borderRadius: 3, color: 'var(--accent)',
             }}>@{a}</span>
           ))}
           {authors.length > 3 && (
-            <span style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--muted)' }}>+{authors.length - 3}</span>
+            <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)' }}>+{authors.length - 3}</span>
           )}
         </div>
-        <span style={{ marginLeft: 'auto', fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--muted)' }}>
+        <span style={{ marginLeft: 'auto', fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)' }}>
           <TimeStamp value={story.created_at} /> · {(story.story_sources || []).length} source{(story.story_sources || []).length !== 1 ? 's' : ''}
         </span>
       </div>
@@ -131,19 +131,19 @@ function ArticleDetail({ story, onClose }) {
             }}>{story.tag}</span>
           )}
           {story.region && (
-            <span style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--muted)', letterSpacing: 1 }}>
+            <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)', letterSpacing: 0.3 }}>
               <MapPin size={9} style={{display:'inline',verticalAlign:'middle',marginRight:3}} />{story.region.toUpperCase()}
             </span>
           )}
           {story.confidence != null && (
             <span style={{
-              fontFamily: 'var(--mono)', fontSize: 9,
+              fontFamily: 'var(--mono)', fontSize: 11,
               color: story.confidence >= 70 ? 'var(--verified)' : 'var(--warn)',
             }}>
               {story.confidence}% CONFIDENCE
             </span>
           )}
-          <span style={{ marginLeft: 'auto', fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--muted)' }}>
+          <span style={{ marginLeft: 'auto', fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)' }}>
             <TimeStamp value={story.created_at} dateOnly />
           </span>
         </div>
@@ -158,13 +158,13 @@ function ArticleDetail({ story, onClose }) {
 
         {/* Byline */}
         <div style={{ display: 'flex', gap: 6, alignItems: 'center', marginBottom: 24, paddingBottom: 20, borderBottom: '1px solid var(--border)' }}>
-          <span style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)' }}>By</span>
+          <span style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)' }}>By</span>
           {authors.map(a => (
             <span
               key={a}
               onClick={() => { onClose(); navigate(`/channel/${a}`) }}
               style={{
-                fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--accent)',
+                fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--accent)',
                 cursor: 'pointer',
               }}
               onMouseOver={e => e.currentTarget.style.textDecoration = 'underline'}
@@ -187,8 +187,8 @@ function ArticleDetail({ story, onClose }) {
         {(story.story_sources || []).length > 0 && (
           <div>
             <div style={{
-              fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: 2,
-              color: 'var(--muted)', marginBottom: 14, textTransform: 'uppercase',
+              fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 0.3,
+              color: 'var(--muted)', marginBottom: 14,
             }}>
               <Cpu size={11} style={{display:'inline',verticalAlign:'middle',marginRight:5}} />Intel sources ({story.story_sources.length})
             </div>
@@ -202,14 +202,14 @@ function ArticleDetail({ story, onClose }) {
                   <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
                     <span
                       onClick={() => { onClose(); navigate(`/channel/${src.posts.users?.username}`) }}
-                      style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--accent)', cursor: 'pointer' }}
+                      style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--accent)', cursor: 'pointer' }}
                       onMouseOver={e => e.currentTarget.style.textDecoration = 'underline'}
                       onMouseOut={e => e.currentTarget.style.textDecoration = 'none'}
                     >
                       @{src.posts.users?.username || 'unknown'}
                       {src.posts.users?.role === 'osint' && <BadgeCheck size={10} style={{ color: 'var(--verified)', marginLeft: 4 }} />}
                     </span>
-                    <span style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--muted)' }}>
+                    <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)' }}>
                       <TimeStamp value={src.posts.created_at} />
                     </span>
                   </div>
@@ -231,7 +231,7 @@ function ArticleComposer({ onClose, onPublished }) {
   const { user } = useAuth()
   const [headline, setHeadline] = useState('')
   const [summary, setSummary] = useState('')
-  const [tag, setTag] = useState('GEOPOLITICS')
+  const [tag, setTag] = useState('Geopolitics')
   const [regionQuery, setRegionQuery]     = useState('')
   const [regionPlace, setRegionPlace]     = useState(null)
   const [regionResults, setRegionResults] = useState([])
@@ -309,7 +309,7 @@ function ArticleComposer({ onClose, onPublished }) {
         borderRadius: 10, padding: 28, width: 520, maxWidth: '100%', maxHeight: '90vh', overflowY: 'auto',
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-          <div style={{ fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 700, letterSpacing: 1, color: 'var(--text)' }}>
+          <div style={{ fontFamily: 'var(--mono)', fontSize: 13, fontWeight: 600, letterSpacing: 0.3, color: 'var(--text)' }}>
             <PenSquare size={11} style={{display:'inline',verticalAlign:'middle',marginRight:5}} />WRITE ARTICLE
           </div>
           <button onClick={onClose} style={{ background: 'none', border: 'none', color: 'var(--muted)', cursor: 'pointer', display: 'flex', alignItems: 'center' }}><X size={16} /></button>
@@ -321,12 +321,12 @@ function ArticleComposer({ onClose, onPublished }) {
           </div>
         )}
 
-        <div style={{ fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: 1, color: 'var(--muted)', marginBottom: 4 }}>HEADLINE *</div>
+        <div style={{ fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 0.3, color: 'var(--muted)', marginBottom: 4 }}>HEADLINE *</div>
         <input value={headline} onChange={e => setHeadline(e.target.value)} placeholder="Article headline..." style={inputStyle}
           onFocus={e => e.target.style.borderColor = 'var(--accent)'}
           onBlur={e => e.target.style.borderColor = 'var(--border)'} />
 
-        <div style={{ fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: 1, color: 'var(--muted)', marginBottom: 4 }}>SUMMARY *</div>
+        <div style={{ fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 0.3, color: 'var(--muted)', marginBottom: 4 }}>SUMMARY *</div>
         <textarea value={summary} onChange={e => setSummary(e.target.value)} placeholder="Intel summary and analysis..." rows={5}
           style={{ ...inputStyle, resize: 'vertical', fontFamily: 'var(--sans)' }}
           onFocus={e => e.target.style.borderColor = 'var(--accent)'}
@@ -334,13 +334,13 @@ function ArticleComposer({ onClose, onPublished }) {
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, marginBottom: 12 }}>
           <div>
-            <div style={{ fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: 1, color: 'var(--muted)', marginBottom: 4 }}>TAG</div>
+            <div style={{ fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 0.3, color: 'var(--muted)', marginBottom: 4 }}>TAG</div>
             <select value={tag} onChange={e => setTag(e.target.value)} style={{ ...inputStyle, marginBottom: 0, cursor: 'pointer' }}>
               {TAGS.map(t => <option key={t} value={t}>{t}</option>)}
             </select>
           </div>
           <div style={{ position: 'relative' }} ref={regionDropdownRef}>
-            <div style={{ fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: 1, color: 'var(--muted)', marginBottom: 4 }}>LOCATION</div>
+            <div style={{ fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 0.3, color: 'var(--muted)', marginBottom: 4 }}>Location</div>
             {regionPlace ? (
               <div style={{ ...inputStyle, marginBottom: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
                 <MapPin size={11} style={{ color: 'var(--accent)', flexShrink: 0 }} />
@@ -379,7 +379,7 @@ function ArticleComposer({ onClose, onPublished }) {
                     <MapPin size={10} style={{ color: 'var(--muted)', flexShrink: 0 }} />
                     <div>
                       <div style={{ fontSize: 12, color: 'var(--text)', fontFamily: 'var(--sans)' }}>{r.short}</div>
-                      <div style={{ fontSize: 9, color: 'var(--muted)', fontFamily: 'var(--mono)', marginTop: 1, letterSpacing: 0.5 }}>{r.type?.toUpperCase()}</div>
+                      <div style={{ fontSize: 11, color: 'var(--muted)', fontFamily: 'var(--mono)', marginTop: 1, letterSpacing: 0.3 }}>{r.type?.toUpperCase()}</div>
                     </div>
                   </button>
                 ))}
@@ -390,8 +390,8 @@ function ArticleComposer({ onClose, onPublished }) {
 
         <div style={{ marginBottom: 16 }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
-            <div style={{ fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: 1, color: 'var(--muted)' }}>CONFIDENCE</div>
-            <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: confidence >= 70 ? 'var(--verified)' : confidence >= 40 ? 'var(--warn)' : 'var(--accent2)' }}>
+            <div style={{ fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 0.3, color: 'var(--muted)' }}>Confidence</div>
+            <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: confidence >= 70 ? 'var(--verified)' : confidence >= 40 ? 'var(--warn)' : 'var(--accent2)' }}>
               {confidence}%
             </div>
           </div>
@@ -400,15 +400,15 @@ function ArticleComposer({ onClose, onPublished }) {
         </div>
 
         <div style={{ display: 'flex', gap: 8 }}>
-          <button onClick={onClose} style={{ flex: 1, padding: '9px 0', background: 'transparent', border: '1px solid var(--border)', borderRadius: 4, fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)', cursor: 'pointer' }}>
-            CANCEL
+          <button onClick={onClose} style={{ flex: 1, padding: '9px 0', background: 'transparent', border: '1px solid var(--border)', borderRadius: 4, fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', cursor: 'pointer' }}>
+            Cancel
           </button>
           <button onClick={handlePublish} disabled={publishing || !headline.trim() || !summary.trim()} style={{
             flex: 2, padding: '9px 0', background: 'var(--accent)', color: 'var(--on-accent)',
-            border: 'none', borderRadius: 4, fontFamily: 'var(--mono)', fontSize: 10, fontWeight: 700, cursor: 'pointer',
+            border: 'none', borderRadius: 4, fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600, cursor: 'pointer',
             opacity: (!headline.trim() || !summary.trim()) ? 0.5 : 1,
           }}>
-            {publishing ? 'PUBLISHING...' : 'PUBLISH ARTICLE'}
+            {publishing ? 'Publishing...' : 'Publish article'}
           </button>
         </div>
       </div>
@@ -441,10 +441,10 @@ export default function ArticlesPage() {
         {/* Header */}
         <div style={{ display: 'flex', alignItems: 'flex-start', marginBottom: 28 }}>
           <div>
-            <div style={{ fontFamily: 'var(--mono)', fontSize: 20, fontWeight: 700, color: 'var(--text)', letterSpacing: 2, marginBottom: 6 }}>
+            <div style={{ fontFamily: 'var(--mono)', fontSize: 20, fontWeight: 600, color: 'var(--text)', letterSpacing: 0.3, marginBottom: 6 }}>
               <Newspaper size={13} style={{display:'inline',verticalAlign:'middle',marginRight:6}} />INTEL ARTICLES
             </div>
-            <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)', letterSpacing: 1 }}>
+            <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', letterSpacing: 0.3 }}>
               OSINT intelligence compiled into verified reports
             </div>
           </div>
@@ -455,8 +455,8 @@ export default function ArticlesPage() {
                 marginLeft: 'auto', padding: '9px 18px',
                 background: 'var(--accent)', color: 'var(--on-accent)',
                 border: 'none', borderRadius: 4,
-                fontFamily: 'var(--mono)', fontSize: 10, fontWeight: 700,
-                letterSpacing: 1, cursor: 'pointer',
+                fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600,
+                letterSpacing: 0.3, cursor: 'pointer',
               }}
             >
               + WRITE ARTICLE
@@ -498,12 +498,12 @@ export default function ArticlesPage() {
 
         {/* Grid */}
         {loading ? (
-          <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)', padding: 40, textAlign: 'center' }}>
-            LOADING ARTICLES...
+          <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', padding: 40, textAlign: 'center' }}>
+            Loading articles...
           </div>
         ) : filtered.length === 0 ? (
-          <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)', padding: 40, textAlign: 'center' }}>
-            No articles yet — intel stories will appear here once OSINT analysts publish.
+          <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', padding: 40, textAlign: 'center' }}>
+            No articles yet — intel stories will appear here once verified sources publish.
           </div>
         ) : (
           <div style={{

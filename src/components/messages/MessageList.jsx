@@ -4,7 +4,7 @@ import Avatar from './Avatar'
 import UserName from './UserName'
 import { dayLabel, clockTime, sameDay, startsGroup } from './messageTime'
 
-const ROLE_LABEL = { osint: 'VERIFIED OSINT', admin: 'ADMIN' }
+const ROLE_LABEL = { osint: 'Verified source', reporter: 'Organization', admin: 'Admin' }
 
 // Shown in place of messages when a conversation has none yet
 function ConversationIntro({ otherUser, isGroup, groupName }) {
@@ -18,7 +18,7 @@ function ConversationIntro({ otherUser, isGroup, groupName }) {
         <Avatar username={groupName} group size={64} fontSize={24} />
         <UserName user={{ username: groupName }} fontSize={14} fontWeight={700} style={{ marginTop: 6 }} />
         <div style={{
-          fontFamily: 'var(--mono)', fontSize: 10.5, letterSpacing: 0.5,
+          fontFamily: 'var(--mono)', fontSize: 12, letterSpacing: 0.3,
           color: 'var(--muted)', maxWidth: '36ch', marginTop: 4, lineHeight: 1.6,
         }}>
           This is the start of the group. Say hello!
@@ -42,10 +42,10 @@ function ConversationIntro({ otherUser, isGroup, groupName }) {
         color: roleColor || 'var(--muted)',
         border: `1px solid ${roleColor || 'var(--border)'}`,
       }}>
-        {ROLE_LABEL[role] || 'PUBLIC USER'}
+        {ROLE_LABEL[role] || 'Individual'}
       </span>
       <div style={{
-        fontFamily: 'var(--mono)', fontSize: 10.5, letterSpacing: 0.5,
+        fontFamily: 'var(--mono)', fontSize: 12, letterSpacing: 0.3,
         color: 'var(--muted)', maxWidth: '36ch', marginTop: 4, lineHeight: 1.6,
       }}>
         This is the start of your conversation with @{otherUser?.username || 'them'}. Say hello!
@@ -62,8 +62,7 @@ function Divider({ children, accent, marginTop }) {
       display: 'flex', alignItems: 'center', gap: 10,
       margin: `${marginTop}px 0 10px`,
       fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: 2,
-      fontWeight: accent ? 700 : undefined,
-      textTransform: 'uppercase', color: accent ? 'var(--accent)' : 'var(--muted)',
+      fontWeight: accent ? 700 : undefined, color: accent ? 'var(--accent)' : 'var(--muted)',
     }}>
       <span style={line} />
       {children}
@@ -79,7 +78,7 @@ function SystemLine({ msg, marginTop }) {
   return (
     <div style={{
       alignSelf: 'center', marginTop, marginBottom: 4,
-      fontFamily: 'var(--mono)', fontSize: 9.5, letterSpacing: 0.5,
+      fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 0.3,
       color: 'var(--muted)', textAlign: 'center',
     }}>
       {msg.body}
@@ -139,7 +138,7 @@ function MessageBubble({ msg, isSent, groupStart, groupEnd, marginTop, status, s
     }}>
       {senderName && groupStart && (
         <div style={{
-          fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--muted)',
+          fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)',
           margin: '0 0 3px 6px',
         }}>
           {senderName}
@@ -162,7 +161,7 @@ function MessageBubble({ msg, isSent, groupStart, groupEnd, marginTop, status, s
       </div>
       {groupEnd && (
         <div style={{
-          fontFamily: 'var(--mono)', fontSize: 9,
+          fontFamily: 'var(--mono)', fontSize: 11,
           color: 'var(--muted)', marginTop: 4,
         }}>
           {clockTime(msg.created_at)}

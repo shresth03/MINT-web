@@ -74,9 +74,8 @@ export default function VerifyEmail() {
         </div>
 
         <div style={{
-          fontFamily: 'var(--mono)', fontSize: 13, fontWeight: 700,
-          letterSpacing: 2, color: 'var(--text)', marginBottom: 12,
-          textTransform: 'uppercase',
+          fontFamily: 'var(--mono)', fontSize: 15, fontWeight: 600,
+          letterSpacing: 0.3, color: 'var(--text)', marginBottom: 12,
         }}>
           Verify your email
         </div>
@@ -125,17 +124,17 @@ export default function VerifyEmail() {
             background: resendLoading || cooldown > 0 ? 'transparent' : 'var(--accent)',
             color: resendLoading || cooldown > 0 ? 'var(--muted)' : 'var(--on-accent)',
             border: resendLoading || cooldown > 0 ? '1px solid var(--border)' : 'none',
-            fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 700,
-            letterSpacing: 1, borderRadius: 4,
+            fontFamily: 'var(--mono)', fontSize: 13, fontWeight: 600,
+            letterSpacing: 0.3, borderRadius: 4,
             cursor: resendLoading || cooldown > 0 ? 'not-allowed' : 'pointer',
             transition: 'all 0.15s',
           }}
         >
           {resendLoading
-            ? 'SENDING...'
+            ? 'Sending...'
             : cooldown > 0
             ? `RESEND IN ${cooldown}s`
-            : 'RESEND EMAIL'}
+            : 'Resend email'}
         </button>
 
         <div style={{ marginTop: 20, fontFamily: 'var(--sans)', fontSize: 12, color: 'var(--muted)' }}>

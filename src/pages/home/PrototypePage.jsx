@@ -28,6 +28,7 @@ import {
   Cpu, Flag, Award, Inbox, Film, X, Radio, Flame, ClipboardPen,
 } from 'lucide-react'
 import TimeStamp from '../../components/TimeStamp'
+import { roleLabel } from '../../lib/roles'
 
 const styles = `
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
@@ -95,36 +96,36 @@ const styles = `
   .logo-img { height: 38px; width: auto; transition: height 0.22s ease, transform 0.15s cubic-bezier(.34,1.56,.64,1); transform: scale(1); }
   .logo:hover .logo-img { transform: scale(1.12); }
   .sidebar.collapsed .logo-img { height: 26px; }  /* ~52px wide: fills the 68px rail with ~8px each side */
-  .logo-icon { width: 32px; height: 32px; background: var(--accent); clip-path: polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: var(--bg); font-family: var(--mono); }
-  .logo-text { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--accent); letter-spacing: 2px; }
-  .logo-sub { font-size: 9px; color: var(--muted); letter-spacing: 1px; margin-top: 1px; font-family: var(--mono); }
+  .logo-icon { width: 32px; height: 32px; background: var(--accent); clip-path: polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: var(--bg); font-family: var(--mono); }
+  .logo-text { font-family: var(--mono); font-size: 15px; font-weight: 600; color: var(--accent); letter-spacing: 0.3px; }
+  .logo-sub { font-size: 11px; color: var(--muted); letter-spacing: 0.3px; margin-top: 1px; font-family: var(--mono); }
   .nav { flex: 1; padding: 12px 0; overflow-y: auto; overflow-x: hidden; }
-  .nav-section { padding: 8px 18px 4px; font-size: 9px; letter-spacing: 2px; color: var(--muted); font-family: var(--mono); text-transform: uppercase; white-space: nowrap; overflow: hidden; max-height: 30px; transition: opacity 0.15s ease, max-height 0.22s ease, padding 0.22s ease; }
+  .nav-section { padding: 8px 18px 4px; font-size: 11px; letter-spacing: 0.3px; color: var(--muted); font-family: var(--mono); white-space: nowrap; overflow: hidden; max-height: 30px; transition: opacity 0.15s ease, max-height 0.22s ease, padding 0.22s ease; }
   .nav-item { position: relative; display: flex; align-items: center; gap: 10px; padding: 9px 18px; cursor: pointer; font-size: 13px; font-family: var(--sans); color: var(--muted); transition: all 0.15s; border-left: 2px solid transparent; background: none; border-top: none; border-right: none; border-bottom: none; width: 100%; text-align: left; }
   .nav-item:hover { background: var(--surface2); color: var(--text); }
   .nav-item.active { background: var(--active-bg); color: var(--accent); border-left-color: var(--accent); }
   .nav-icon { flex-shrink: 0; width: 16px; height: 16px; transition: width 0.22s ease, height 0.22s ease; }
   .sidebar.collapsed .nav-icon { width: 18px; height: 18px; }
   .nav-label { white-space: nowrap; overflow: hidden; opacity: 1; max-width: 160px; transition: opacity 0.15s ease, max-width 0.22s ease; }
-  .nav-badge { margin-left: auto; background: var(--accent2); color: #fff; font-size: 9px; padding: 1px 6px; border-radius: 10px; font-family: var(--mono); transition: all 0.15s ease; }
+  .nav-badge { margin-left: auto; background: var(--accent2); color: #fff; font-size: 11px; padding: 1px 6px; border-radius: 10px; font-family: var(--mono); transition: all 0.15s ease; }
   .nav-badge.green { background: var(--verified); color: #000; }
   .nav-badge.orange { background: var(--accent2); }
   .sidebar-bottom { border-top: 1px solid var(--border); padding: 12px 18px; }
   .user-card { display: flex; align-items: center; gap: 10px; cursor: pointer; background: none; border: none; width: 100%; text-align: left; font: inherit; color: inherit; }
-  .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: var(--bg); border: 1px solid var(--border); font-family: var(--mono); flex-shrink: 0; }
+  .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: var(--bg); border: 1px solid var(--border); font-family: var(--mono); flex-shrink: 0; }
   .user-info { white-space: nowrap; overflow: hidden; opacity: 1; max-width: 160px; transition: opacity 0.15s ease, max-width 0.22s ease; }
   .user-name { font-size: 12px; font-weight: 500; color: var(--text); font-family: var(--sans); }
-  .user-role { font-size: 10px; color: var(--muted); font-family: var(--mono); }
+  .user-role { font-size: 12px; color: var(--muted); font-family: var(--mono); }
   .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; min-width: 0; transition: background 0.4s ease; }
   .topbar { height: 52px; min-height: 52px; border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 20px; gap: 16px; background: var(--surface); flex-shrink: 0; transition: background 0.4s ease; position: relative; }
-  .topbar-title { font-family: var(--mono); font-size: 15px; font-weight: 700; letter-spacing: 1px; color: var(--accent); text-transform: uppercase; white-space: nowrap; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
-  .live-indicator { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 10px; color: var(--accent2); white-space: nowrap; }
+  .topbar-title { font-family: var(--mono); font-size: 15px; font-weight: 600; letter-spacing: 0.3px; color: var(--accent); white-space: nowrap; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+  .live-indicator { display: flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 12px; color: var(--accent2); white-space: nowrap; }
   .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent2); animation: blink 1.4s ease-in-out infinite; }
   @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
   @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
   @keyframes flashTag { 0%,100%{opacity:1} 50%{opacity:0.6} }
   .ml-auto { margin-left: auto; }
-  .topbar-btn { padding: 6px 14px; border-radius: 4px; cursor: pointer; font-size: 11px; font-family: var(--mono); letter-spacing: 0.5px; border: 1px solid var(--accent); color: var(--accent); background: transparent; transition: all 0.15s; white-space: nowrap; }
+  .topbar-btn { padding: 6px 14px; border-radius: 4px; cursor: pointer; font-size: 12px; font-family: var(--mono); letter-spacing: 0.3px; border: 1px solid var(--accent); color: var(--accent); background: transparent; transition: all 0.15s; white-space: nowrap; }
   .topbar-btn:hover { background: var(--topbar-hover); }
   .topbar-btn.primary { background: var(--accent); color: var(--bg); font-weight: 600; }
   .feed-layout { flex: 1; display: flex; overflow: hidden; min-height: 0; }
@@ -143,8 +144,8 @@ const styles = `
   }
 
   .section-header { position: sticky; top: 0; z-index: 10; background: var(--section-bg); backdrop-filter: blur(8px); padding: 10px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 8px; }
-  .section-label { font-family: var(--mono); font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); font-weight: 600; }
-  .count-badge { font-family: var(--mono); font-size: 9px; color: var(--muted); margin-left: auto; }
+  .section-label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.3px; color: var(--accent); font-weight: 600; }
+  .count-badge { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-left: auto; }
   .post-fab { position: absolute; right: 16px; bottom: 16px; z-index: 20; display: flex; align-items: center; gap: 8px; height: 44px; max-width: 44px; padding: 0 13px; overflow: hidden; border: none; border-radius: 22px; background: var(--accent); color: var(--bg); cursor: pointer; font-family: var(--mono); transition: max-width 0.2s ease, padding 0.2s ease, filter 0.15s; }
   .post-fab svg { flex-shrink: 0; }
   .post-fab-label { font-size: 11px; font-weight: 700; letter-spacing: 1px; white-space: nowrap; opacity: 0; transition: opacity 0.15s; }
@@ -160,23 +161,23 @@ const styles = `
   .story-card.active::before { background: var(--accent); }
   .story-card.breaking::before { background: var(--accent2); }
   .story-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-  .breaking-tag { font-family:var(--mono); font-size:8px; letter-spacing:1.5px; padding:2px 6px; border-radius:2px; background:var(--accent2); color:#fff; font-weight:600; animation:flashTag 2s ease-in-out infinite; }
-  .story-tag { font-family:var(--mono); font-size:8px; letter-spacing:1px; padding:2px 6px; border-radius:2px; border:1px solid var(--border); color:var(--muted); }
-  .story-time { font-family:var(--mono); font-size:9px; color:var(--muted); margin-left:auto; }
+  .breaking-tag { font-family:var(--mono); font-size: 10px; letter-spacing: 0.3px; padding:2px 6px; border-radius:2px; background:var(--accent2); color:#fff; font-weight:600; animation:flashTag 2s ease-in-out infinite; }
+  .story-tag { font-family:var(--mono); font-size: 10px; letter-spacing: 0.3px; padding:2px 6px; border-radius:2px; border:1px solid var(--border); color:var(--muted); }
+  .story-time { font-family:var(--mono); font-size: 11px; color:var(--muted); margin-left:auto; }
   .story-headline { font-size:13px; font-weight:500; line-height:1.5; color:var(--text); margin-bottom:8px; font-family:var(--sans); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
   .story-sources { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
-  .source-chip { display:flex; align-items:center; gap:4px; padding:2px 7px; border-radius:3px; background:var(--surface2); border:1px solid var(--border); font-size:9px; color:var(--muted); font-family:var(--mono); }
+  .source-chip { display:flex; align-items:center; gap:4px; padding:2px 7px; border-radius:3px; background:var(--surface2); border:1px solid var(--border); font-size: 11px; color:var(--muted); font-family:var(--mono); }
   .vdot { width:5px; height:5px; border-radius:50%; background:var(--verified); }
   .post-card { padding:14px 16px; border-bottom:1px solid var(--border); }
   .post-card:hover { background:var(--post-hover); }
   .post-header { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
-  .post-avatar { width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; color:var(--bg); border:1px solid var(--border); flex-shrink:0; background:var(--accent); font-family:var(--mono); }
+  .post-avatar { width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size: 12px; font-weight:600; color:var(--bg); border:1px solid var(--border); flex-shrink:0; background:var(--accent); font-family:var(--mono); }
   .post-author { font-size:12px; font-weight:500; color:var(--text); font-family:var(--sans); }
-  .post-handle { font-size:10px; color:var(--muted); font-family:var(--mono); }
-  .post-time { font-size:10px; color:var(--muted); margin-left:auto; font-family:var(--mono); }
+  .post-handle { font-size: 12px; color:var(--muted); font-family:var(--mono); }
+  .post-time { font-size: 12px; color:var(--muted); margin-left:auto; font-family:var(--mono); }
   .post-body { font-size:12px; line-height:1.6; color:var(--muted); font-family:var(--sans); }
   .post-actions { display:flex; gap:16px; margin-top:10px; }
-  .post-action { font-size:10px; color:var(--muted); cursor:pointer; font-family:var(--mono); transition:color 0.15s, transform 160ms ease-out; background:none; border:none; padding:0; }
+  .post-action { font-size: 12px; color:var(--muted); cursor:pointer; font-family:var(--mono); transition:color 0.15s, transform 160ms ease-out; background:none; border:none; padding:0; }
   .post-action:hover { color:var(--accent); }
   .post-action:active { transform:scale(0.85); }
   @media (prefers-reduced-motion:reduce) { .post-action { transition:color 0.15s; } .post-action:active { transform:none; } }
@@ -188,29 +189,29 @@ const styles = `
   .detail-panel::-webkit-scrollbar-thumb { background:var(--border); }
   .detail-headline { font-size:20px; font-weight:600; line-height:1.4; color:var(--text); margin-bottom:8px; font-family:var(--sans); animation:headline-enter 200ms ease-out both; animation-delay:50ms; }
   .detail-summary { font-size:13px; line-height:1.7; color:var(--muted); padding:14px 16px; background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:0 4px 4px 0; margin-bottom:20px; font-family:var(--sans); }
-  .detail-summary-label { font-family:var(--mono); font-size:9px; letter-spacing:2px; color:var(--accent); margin-bottom:6px; }
-  .src-title { font-family:var(--mono); font-size:10px; letter-spacing:2px; color:var(--muted); text-transform:uppercase; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+  .detail-summary-label { font-family:var(--mono); font-size: 11px; letter-spacing: 0.3px; color:var(--accent); margin-bottom:6px; }
+  .src-title { font-family:var(--mono); font-size: 12px; letter-spacing: 0.3px; color:var(--muted); margin-bottom:12px; display:flex; align-items:center; gap:8px; }
   .src-title::after { content:''; flex:1; height:1px; background:var(--border); }
   .source-post { background:var(--surface); border:1px solid var(--border); border-radius:4px; padding:18px; margin-bottom:14px; transition:border-color 0.15s; }
   .source-post:hover { border-color:var(--accent); }
   .source-post-hd { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
   .source-name { font-size:13px; font-weight:600; color:var(--text); font-family:var(--sans); }
-  .source-handle { font-size:10px; color:var(--muted); font-family:var(--mono); margin-top:2px; }
-  .score-badge { margin-left:auto; display:flex; align-items:center; gap:4px; font-family:var(--mono); font-size:9px; padding:4px 10px; border-radius:4px; border:1px solid var(--verified); color:var(--verified); white-space:nowrap; }
+  .source-handle { font-size: 12px; color:var(--muted); font-family:var(--mono); margin-top:2px; }
+  .score-badge { margin-left:auto; display:flex; align-items:center; gap:4px; font-family:var(--mono); font-size: 11px; padding:4px 10px; border-radius:4px; border:1px solid var(--verified); color:var(--verified); white-space:nowrap; }
   .source-post-body { font-size:13px; line-height:1.7; color:var(--text); font-family:var(--sans); }
-  .source-post-time { margin-top:12px; padding-top:10px; border-top:1px solid var(--border); font-family:var(--mono); font-size:9px; color:var(--muted); display:flex; align-items:center; gap:12px; }
+  .source-post-time { margin-top:12px; padding-top:10px; border-top:1px solid var(--border); font-family:var(--mono); font-size: 11px; color:var(--muted); display:flex; align-items:center; gap:12px; }
   .first-report { color:var(--accent2); }
   .conf-bar { display:flex; align-items:center; gap:8px; margin-bottom:14px; }
-  .conf-label { font-family:var(--mono); font-size:9px; color:var(--muted); white-space:nowrap; }
+  .conf-label { font-family:var(--mono); font-size: 11px; color:var(--muted); white-space:nowrap; }
   .conf-track { position:relative; flex:1; height:3px; background:var(--border); border-radius:2px; overflow:visible; }
   .conf-fill { height:100%; border-radius:2px; background:linear-gradient(90deg,var(--accent2),var(--accent)); transform-origin:left center; animation:conf-fill-enter 700ms cubic-bezier(0.23,1,0.32,1) both; }
   @keyframes conf-fill-enter { from { transform:scaleX(0); } to { transform:scaleX(1); } }
   .conf-sparkle { position:absolute; top:50%; width:6px; height:6px; border-radius:50%; background:#fff; box-shadow:0 0 6px 3px var(--accent),0 0 2px 1px var(--accent2); transform:translate(-50%,-50%) scale(0); animation:conf-sparkle-enter 380ms ease-out both; animation-delay:660ms; pointer-events:none; }
   @keyframes conf-sparkle-enter { 0%{opacity:0;transform:translate(-50%,-50%) scale(0)} 55%{opacity:1;transform:translate(-50%,-50%) scale(1.5)} 100%{opacity:0;transform:translate(-50%,-50%) scale(0.4)} }
   @media (prefers-reduced-motion:reduce) { .conf-fill,.conf-sparkle { animation-duration:0ms; animation-delay:0ms; } }
-  .conf-val { font-family:var(--mono); font-size:9px; color:var(--accent); }
+  .conf-val { font-family:var(--mono); font-size: 11px; color:var(--accent); }
   .tl-bar { display:flex; align-items:center; gap:6px; padding:8px 16px; border-bottom:1px solid var(--border); background:var(--tl-bg); overflow-x:auto; flex-shrink:0; }
-  .tl-event { flex-shrink:0; font-size:9px; font-family:var(--mono); color:var(--muted); padding:3px 8px; border-radius:3px; border:1px solid var(--border); white-space:nowrap; }
+  .tl-event { flex-shrink:0; font-size: 11px; font-family:var(--mono); color:var(--muted); padding:3px 8px; border-radius:3px; border:1px solid var(--border); white-space:nowrap; }
   .tl-event.first { border-color:var(--accent2); color:var(--accent2); }
   .tl-arrow { color:var(--border); font-size:10px; flex-shrink:0; }
   /* Two-way switch (Intel/General, Feed/Map): an accent block slides to the chosen side */
@@ -218,7 +219,7 @@ const styles = `
   .switch-track { position:relative; display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--border); border-radius:4px; padding:2px; background:var(--surface); }
   .switch-thumb { position:absolute; top:2px; bottom:2px; left:2px; width:calc(50% - 2px); border-radius:3px; background:var(--accent); transition:transform 0.22s cubic-bezier(.2,.7,.3,1); }
   .switch-track.second .switch-thumb { transform:translateX(100%); }
-  .switch-btn { position:relative; z-index:1; display:flex; align-items:center; justify-content:center; gap:7px; padding:6px 12px; font-size:10px; font-weight:600; letter-spacing:1px; text-transform:uppercase; font-family:var(--mono); border:none; background:none; color:var(--muted); cursor:pointer; transition:color 0.22s; white-space:nowrap; }
+  .switch-btn { position:relative; z-index:1; display:flex; align-items:center; justify-content:center; gap:7px; padding:6px 12px; font-size: 12px; font-weight:600; letter-spacing: 0.3px; font-family:var(--mono); border:none; background:none; color:var(--muted); cursor:pointer; transition:color 0.22s; white-space:nowrap; }
   .switch-btn:hover { color:var(--text); }
   .switch-btn.active, .switch-btn.active:hover { color:var(--on-accent); }
   .switch-btn:focus-visible { outline:2px solid var(--accent); outline-offset:2px; border-radius:3px; }
@@ -234,17 +235,17 @@ const styles = `
   @keyframes modal-overlay-enter { from { opacity:0; } to { opacity:1; } }
   @keyframes modal-card-enter { from { opacity:0; transform:scale(0.97); } to { opacity:1; transform:scale(1); } }
   @media (prefers-reduced-motion:reduce) { .modal-overlay, .modal { animation-duration:0ms; } }
-  .modal-title { font-family:var(--mono); font-size:14px; font-weight:600; color:var(--accent); margin-bottom:4px; }
+  .modal-title { font-family:var(--mono); font-size: 14px; font-weight:600; color:var(--accent); margin-bottom:4px; }
   .modal-sub { font-size:11px; color:var(--muted); margin-bottom:20px; line-height:1.5; font-family:var(--sans); }
   .form-group { margin-bottom:16px; }
-  .form-label { font-family:var(--mono); font-size:10px; letter-spacing:1px; color:var(--muted); margin-bottom:6px; display:block; }
+  .form-label { font-family:var(--mono); font-size: 12px; letter-spacing: 0.3px; color:var(--muted); margin-bottom:6px; display:block; }
   .form-input { width:100%; background:var(--bg); border:1px solid var(--border); border-radius:4px; padding:9px 12px; color:var(--text); font-family:var(--sans); font-size:12px; outline:none; transition:border-color 0.15s; }
   .form-input:focus-visible { border-color:var(--accent); }
   .form-ta { resize:vertical; min-height:70px; }
   .crit-list { background:var(--bg); border:1px solid var(--border); border-radius:4px; padding:12px; margin-bottom:20px; }
   .crit-item { display:flex; align-items:flex-start; gap:8px; margin-bottom:8px; font-size:11px; color:var(--muted); line-height:1.5; font-family:var(--sans); }
   .modal-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:4px; }
-  .btn { padding:8px 18px; border-radius:4px; cursor:pointer; font-size:11px; font-family:var(--mono); border:1px solid var(--border); color:var(--muted); background:transparent; transition:all 0.15s; }
+  .btn { padding:8px 18px; border-radius:4px; cursor:pointer; font-size: 12px; font-family:var(--mono); border:1px solid var(--border); color:var(--muted); background:transparent; transition:all 0.15s; }
   .btn:hover { color:var(--text); }
   .btn.primary { background:var(--accent); color:var(--bg); font-weight:600; border-color:var(--accent); }
 
@@ -259,38 +260,38 @@ const styles = `
   .map-page { flex:1; display:flex; overflow:hidden; }
   .map-globe-col { flex:1; display:flex; flex-direction:column; overflow:hidden; min-width:0; }
   .map-filters { padding:8px 16px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:8px; flex-wrap:wrap; background:var(--surface); flex-shrink:0; overflow-x:auto; }
-  .mf-btn { padding:3px 10px; border-radius:3px; font-family:var(--mono); font-size:9px; letter-spacing:1px; border:1px solid var(--border); color:var(--muted); background:transparent; cursor:pointer; transition:all 0.15s; white-space:nowrap; }
+  .mf-btn { padding:3px 10px; border-radius:3px; font-family:var(--mono); font-size: 11px; letter-spacing: 0.3px; border:1px solid var(--border); color:var(--muted); background:transparent; cursor:pointer; transition:all 0.15s; white-space:nowrap; }
   .mf-btn.on { border-color:var(--accent); color:var(--accent); background:var(--mf-active-bg); }
   .map-body { flex:1; position:relative; overflow:hidden; }
   .map-svg { width:100%; height:100%; display:block; }
   .map-intel-col { width:244px; flex-shrink:0; border-left:1px solid var(--border); display:flex; flex-direction:column; overflow-y:auto; background:var(--surface); }
   .map-intel-hd { padding:11px 14px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:8px; flex-shrink:0; min-height:40px; }
-  .map-intel-hd-title { font-family:var(--mono); font-size:9px; letter-spacing:2px; color:var(--accent); }
-  .map-intel-back { background:none; border:none; font-family:var(--mono); font-size:9px; color:var(--muted); cursor:pointer; letter-spacing:1px; padding:0; display:flex; align-items:center; gap:4px; transition:color 0.12s; }
+  .map-intel-hd-title { font-family:var(--mono); font-size: 11px; letter-spacing: 0.3px; color:var(--accent); }
+  .map-intel-back { background:none; border:none; font-family:var(--mono); font-size: 11px; color:var(--muted); cursor:pointer; letter-spacing: 0.3px; padding:0; display:flex; align-items:center; gap:4px; transition:color 0.12s; }
   .map-intel-back:hover { color:var(--accent); }
   .mil-stat { padding:12px 14px; border-bottom:1px solid var(--border); }
-  .mil-label { font-family:var(--mono); font-size:8px; letter-spacing:2px; color:var(--muted); text-transform:uppercase; margin-bottom:4px; }
-  .mil-val { font-family:var(--mono); font-size:22px; font-weight:700; }
+  .mil-label { font-family:var(--mono); font-size: 10px; letter-spacing: 0.3px; color:var(--muted); margin-bottom:4px; }
+  .mil-val { font-family:var(--mono); font-size: 22px; font-weight: 600; }
   .mil-sub { font-size:9px; color:var(--muted); font-family:var(--sans); margin-top:2px; }
   .mil-row { display:flex; padding:10px 12px; gap:6px; border-bottom:1px solid var(--border); }
   .mil-row-stat { flex:1; display:flex; flex-direction:column; gap:3px; min-width:0; }
   .mil-row-top { display:flex; align-items:center; gap:4px; }
-  .mil-row-label { font-family:var(--mono); font-size:7px; letter-spacing:1px; color:var(--muted); text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .mil-row-val { font-family:var(--mono); font-size:15px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .mil-section { padding:10px 14px 4px; font-family:var(--mono); font-size:8px; letter-spacing:2px; color:var(--muted); text-transform:uppercase; }
+  .mil-row-label { font-family:var(--mono); font-size: 10px; letter-spacing: 0.3px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .mil-row-val { font-family:var(--mono); font-size: 15px; font-weight: 600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .mil-section { padding:10px 14px 4px; font-family:var(--mono); font-size: 10px; letter-spacing: 0.3px; color:var(--muted); }
   .mil-tags { padding:10px 14px 12px; display:flex; gap:4px; flex-wrap:wrap; border-bottom:1px solid var(--border); }
   .mil-story { border:none; border-bottom:1px solid var(--border); background:none; width:100%; text-align:left; font:inherit; color:inherit; display:block; padding:10px 14px; cursor:pointer; transition:background 0.12s; }
   .mil-story:hover { background:var(--surface2); }
   .mil-story-hl { font-size:11px; line-height:1.4; color:var(--text); margin-bottom:4px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-  .mil-story-meta { font-family:var(--mono); font-size:8px; color:var(--muted); }
-  .mil-empty { padding:20px 14px; font-family:var(--mono); font-size:9px; color:var(--muted); line-height:1.6; }
+  .mil-story-meta { font-family:var(--mono); font-size: 10px; color:var(--muted); }
+  .mil-empty { padding:20px 14px; font-family:var(--mono); font-size: 11px; color:var(--muted); line-height:1.6; }
   .map-region-sheet { display:none; }
   .tooltip-box { position:fixed; pointer-events:none; background:var(--tooltip-bg); border:1px solid var(--border); border-radius:4px; padding:9px 13px; min-width:180px; max-width:260px; font-size:11px; z-index:999; }
-  .tt-region { font-family:var(--mono); font-size:9px; color:var(--accent); margin-bottom:3px; letter-spacing:1px; }
-  .tt-count { font-size:20px; font-weight:700; color:var(--text); margin-bottom:4px; font-family:var(--mono); }
+  .tt-region { font-family:var(--mono); font-size: 11px; color:var(--accent); margin-bottom:3px; letter-spacing: 0.3px; }
+  .tt-count { font-size: 20px; font-weight: 600; color:var(--text); margin-bottom:4px; font-family:var(--mono); }
   .tt-tags { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:4px; }
-  .tt-tag { padding:1px 5px; border-radius:2px; border:1px solid var(--border); font-family:var(--mono); font-size:8px; color:var(--muted); }
-  .tt-hint { font-size:9px; color:var(--muted); font-family:var(--mono); margin-top:4px; }
+  .tt-tag { padding:1px 5px; border-radius:2px; border:1px solid var(--border); font-family:var(--mono); font-size: 10px; color:var(--muted); }
+  .tt-hint { font-size: 11px; color:var(--muted); font-family:var(--mono); margin-top:4px; }
 
   /* BOTTOM NAV */
   .bottom-nav { display:none; position:fixed; bottom:0; left:0; right:0; height:56px; background:var(--surface); border-top:1px solid var(--border); z-index:997; align-items:center; justify-content:space-around; padding:0 4px; }
@@ -301,10 +302,10 @@ const styles = `
     .map-region-sheet { display:block; position:fixed; left:0; right:0; bottom:56px; background:var(--surface); border-top:1px solid var(--border); border-radius:10px 10px 0 0; padding:14px; z-index:100; max-height:50vh; overflow-y:auto; animation:sheet-up 200ms cubic-bezier(0.23,1,0.32,1) both; }
     @keyframes sheet-up { from { transform:translateY(100%); opacity:0; } to { transform:translateY(0); opacity:1; } }
   }
-  .bn-item { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; flex:1; padding:6px 0; cursor:pointer; font-family:var(--mono); font-size:8px; color:var(--muted); border:none; background:none; transition:color 0.15s; position:relative; }
+  .bn-item { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; flex:1; padding:6px 0; cursor:pointer; font-family:var(--mono); font-size: 10px; color:var(--muted); border:none; background:none; transition:color 0.15s; position:relative; }
   .bn-item.active { color:var(--accent); }
   .bn-item-icon { font-size:16px; line-height:1; }
-  .bn-badge { position:absolute; top:4px; right:calc(50% - 14px); background:var(--accent2); color:var(--bg); font-size:8px; font-family:var(--mono); padding:1px 4px; border-radius:10px; min-width:14px; text-align:center; }
+  .bn-badge { position:absolute; top:4px; right:calc(50% - 14px); background:var(--accent2); color:var(--bg); font-size: 10px; font-family:var(--mono); padding:1px 4px; border-radius:10px; min-width:14px; text-align:center; }
 
   /* HAMBURGER */
   .hamburger { display:none; background:none; border:none; cursor:pointer; padding:6px; color:var(--muted); font-size:18px; line-height:1; flex-shrink:0; }
@@ -645,7 +646,7 @@ export default function App() {
               <div className="avatar">{(profile?.username || user?.email)?.[0]?.toUpperCase() || 'U'}</div>
               <div className="user-info">
                 <div className="user-name" style={{fontSize:11, maxWidth:130, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap'}}>{profile?.username || user?.email || 'User'}</div>
-                <div className="user-role">{profile?.role?.toUpperCase() || 'PUBLIC'}</div>
+                <div className="user-role">{roleLabel(profile?.role)}</div>
               </div>
             </button>
           </div>
@@ -662,7 +663,7 @@ export default function App() {
               {nav==="map"?"Event Map":nav==="trending"?"Trending":""}
             </span>
             <div className="live-indicator"><div className="live-dot" />LIVE</div>
-            <span className="topbar-stats" style={{fontSize:10,color:"var(--muted)",fontFamily:"var(--mono)"}}>
+            <span className="topbar-stats" style={{fontSize: 12,color:"var(--muted)",fontFamily:"var(--mono)"}}>
               {nav==="map"
                 ? `${dbRegions.length} regions · ${totalEv} events`
                 : `${dbStories.length} stories`}
@@ -677,25 +678,25 @@ export default function App() {
                     background: 'none', border: '1px solid var(--border)',
                     borderRadius: 4, padding: '5px 8px', cursor: 'pointer',
                     color: 'var(--muted)', display: 'flex', alignItems: 'center',
-                    fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: 1,
+                    fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 0.3,
                   }}
                 >
                   {theme === 'dark' ? '☀' : '☾'}
                 </button>
               )}
               {profile?.role === 'public' && !hasApplied && !isMobile && (
-                <button onClick={() => setShowApply(true)} style={{display:'flex',alignItems:'center',gap:6,padding:'6px 14px',background:'transparent',border:'1px solid var(--verified)',borderRadius:4,fontFamily:'var(--mono)',fontSize:10,color:'var(--verified)',cursor:'pointer',letterSpacing:1}}>
+                <button onClick={() => setShowApply(true)} style={{display:'flex',alignItems:'center',gap:6,padding:'6px 14px',background:'transparent',border:'1px solid var(--verified)',borderRadius:4,fontFamily:'var(--mono)',fontSize: 12,color:'var(--verified)',cursor:'pointer',letterSpacing: 0.3}}>
                   <BadgeCheck size={13} /> APPLY AS ANALYST
                 </button>
               )}
               {profile?.role === 'public' && hasApplied && !isMobile && (
-                <div style={{display:'flex',alignItems:'center',gap:6,padding:'6px 14px',background:'var(--surface2)',border:'1px solid var(--border)',borderRadius:4,fontFamily:'var(--mono)',fontSize:10,color:'var(--muted)',letterSpacing:1}}>
+                <div style={{display:'flex',alignItems:'center',gap:6,padding:'6px 14px',background:'var(--surface2)',border:'1px solid var(--border)',borderRadius:4,fontFamily:'var(--mono)',fontSize: 12,color:'var(--muted)',letterSpacing: 0.3}}>
                   <Clock size={13} /> PENDING
                 </div>
               )}
               {profile?.role === 'osint' && (
-                <div style={{display:'flex',alignItems:'center',gap:6,padding:'6px 14px',background:'var(--active-bg)',border:'1px solid var(--verified)',borderRadius:4,fontFamily:'var(--mono)',fontSize:isMobile?9:10,color:'var(--verified)',letterSpacing:1}}>
-                  <BadgeCheck size={13} /> {isMobile ? 'ANALYST' : 'VERIFIED ANALYST'}
+                <div style={{display:'flex',alignItems:'center',gap:6,padding:'6px 14px',background:'var(--active-bg)',border:'1px solid var(--verified)',borderRadius:4,fontFamily:'var(--mono)',fontSize:isMobile?9:10,color:'var(--verified)',letterSpacing: 0.3}}>
+                  <BadgeCheck size={13} /> {isMobile ? 'Verified' : 'Verified source'}
                 </div>
               )}
             </div>
@@ -709,15 +710,15 @@ export default function App() {
               {/* Globe column */}
               <div className="map-globe-col">
                 <div className="map-filters">
-                  <span style={{fontFamily:"var(--mono)",fontSize:8,color:"var(--muted)",letterSpacing:2,whiteSpace:"nowrap"}}>FILTER:</span>
+                  <span style={{fontFamily:"var(--mono)",fontSize: 10,color:"var(--muted)",letterSpacing: 0.3,whiteSpace:"nowrap"}}>FILTER:</span>
                   {MAP_FILTERS.map(f => (
                     <button key={f} className={`mf-btn ${mf===f?"on":""}`} onClick={() => { setMf(f); setSelRegion(null); }}>{f}</button>
                   ))}
                 </div>
                 {!regionsLoaded ? (
-                  <div style={{flex:1,display:"flex",alignItems:"center",justifyContent:"center",flexDirection:"column",gap:12,fontFamily:"var(--mono)",fontSize:11,color:"var(--muted)"}}>
+                  <div style={{flex:1,display:"flex",alignItems:"center",justifyContent:"center",flexDirection:"column",gap:12,fontFamily:"var(--mono)",fontSize: 12,color:"var(--muted)"}}>
                     <Globe2 size={24} style={{animation:"pulse 1.5s ease-in-out infinite"}} />
-                    <div style={{letterSpacing:2}}>LOADING MAP DATA...</div>
+                    <div style={{letterSpacing:2}}>Loading map data...</div>
                   </div>
                 ) : selRegion ? (
                   <RegionMap region={selRegion} />
@@ -735,7 +736,7 @@ export default function App() {
                       {selRegion.breaking && <span className="breaking-tag" style={{marginLeft:"auto",fontSize:7}}>BREAKING</span>}
                     </>
                   ) : (
-                    <span className="map-intel-hd-title">GLOBAL INTELLIGENCE</span>
+                    <span className="map-intel-hd-title">Global intelligence</span>
                   )}
                 </div>
 
@@ -790,16 +791,16 @@ export default function App() {
                 <div className="map-region-sheet">
                   <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:10}}>
                     {selRegion.breaking && <span className="breaking-tag">BREAKING</span>}
-                    <span style={{fontFamily:"var(--mono)",fontSize:11,color:selRegion.color,fontWeight:600}}>{selRegion.name.toUpperCase()}</span>
+                    <span style={{fontFamily:"var(--mono)",fontSize: 12,color:selRegion.color,fontWeight:600}}>{selRegion.name.toUpperCase()}</span>
                     <button aria-label="Close region panel" onClick={() => setSelRegion(null)} style={{marginLeft:"auto",background:"none",border:"none",color:"var(--muted)",cursor:"pointer",fontSize:18,lineHeight:1}}>×</button>
                   </div>
                   <div style={{display:"flex",gap:8,marginBottom:10}}>
                     <div style={{flex:1,background:"var(--surface2)",borderRadius:4,padding:"8px 10px",border:"1px solid var(--border)"}}>
-                      <div style={{fontFamily:"var(--mono)",fontSize:8,color:"var(--muted)",letterSpacing:1,marginBottom:2}}>EVENTS</div>
-                      <div style={{fontFamily:"var(--mono)",fontSize:22,fontWeight:700,color:selRegion.color}}>{selRegion.count}</div>
+                      <div style={{fontFamily:"var(--mono)",fontSize: 10,color:"var(--muted)",letterSpacing: 0.3,marginBottom:2}}>Events</div>
+                      <div style={{fontFamily:"var(--mono)",fontSize: 22,fontWeight: 600,color:selRegion.color}}>{selRegion.count}</div>
                     </div>
                     <div style={{flex:2,background:"var(--surface2)",borderRadius:4,padding:"8px 10px",border:"1px solid var(--border)"}}>
-                      <div style={{fontFamily:"var(--mono)",fontSize:8,color:"var(--muted)",letterSpacing:1,marginBottom:5}}>CATEGORIES</div>
+                      <div style={{fontFamily:"var(--mono)",fontSize: 10,color:"var(--muted)",letterSpacing: 0.3,marginBottom:5}}>Categories</div>
                       <div style={{display:"flex",gap:4,flexWrap:"wrap"}}>
                         {selRegion.tags.map(t => <span key={t} className="story-tag">{t}</span>)}
                       </div>
@@ -807,21 +808,21 @@ export default function App() {
                   </div>
                   {dbStories.filter(s => s.region === selRegion.id).length > 0 ? (
                     <>
-                      <div style={{fontFamily:"var(--mono)",fontSize:8,letterSpacing:2,color:"var(--muted)",marginBottom:6}}>LINKED INTEL STORIES</div>
+                      <div style={{fontFamily:"var(--mono)",fontSize: 10,letterSpacing: 0.3,color:"var(--muted)",marginBottom:6}}>Linked intel stories</div>
                       {dbStories.filter(s => s.region === selRegion.id).map(s => (
                         <button type="button" key={s.id}
                           style={{padding:"8px 10px",background:"var(--surface2)",border:"1px solid var(--border)",borderRadius:4,marginBottom:6,cursor:"pointer",fontSize:11,lineHeight:1.4,color:"var(--text)",width:"100%",textAlign:"left",font:"inherit"}}
                           onClick={() => { setStory(s); setNav("feed"); setMobileDetail(true) }}>
                           {(s.breaking||s.is_breaking) && <span className="breaking-tag" style={{fontSize:7,marginRight:5}}>BREAKING</span>}
                           {s.headline}
-                          <div style={{fontFamily:"var(--mono)",fontSize:8,color:"var(--muted)",marginTop:4}}>
+                          <div style={{fontFamily:"var(--mono)",fontSize: 10,color:"var(--muted)",marginTop:4}}>
                             {(s.story_sources||[]).length} source{(s.story_sources||[]).length!==1?"s":""} · <TimeStamp value={s.created_at} />
                           </div>
                         </button>
                       ))}
                     </>
                   ) : (
-                    <div style={{fontSize:10,color:"var(--muted)",fontFamily:"var(--mono)",padding:"8px 0"}}>
+                    <div style={{fontSize: 12,color:"var(--muted)",fontFamily:"var(--mono)",padding:"8px 0"}}>
                       No linked intel stories for this region yet.
                     </div>
                   )}
@@ -844,7 +845,7 @@ export default function App() {
                   <button key={w.id} type="button" onClick={() => setWindowId(w.id)} style={{
                     flex:1, padding:"8px 4px", background:"none",
                     border:"none", borderBottom: windowId===w.id ? "2px solid var(--accent)" : "2px solid transparent",
-                    fontFamily:"var(--mono)", fontSize:9, letterSpacing:1,
+                    fontFamily:"var(--mono)", fontSize: 11, letterSpacing: 0.3,
                     color: windowId===w.id ? "var(--accent)" : "var(--muted)",
                     cursor:"pointer", transition:"all 0.15s"
                   }}>{w.label.toUpperCase()}</button>
@@ -853,14 +854,14 @@ export default function App() {
 
               <div style={{overflow:"auto", flex:1}}>
                 {trending.length === 0 ? (
-                  <div style={{display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", height:200, gap:8, fontFamily:"var(--mono)", fontSize:10, color:"var(--muted)", letterSpacing:1}}>
+                  <div style={{display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center", height:200, gap:8, fontFamily:"var(--mono)", fontSize: 12, color:"var(--muted)", letterSpacing: 0.3}}>
                     <TrendingUp size={20} style={{opacity:0.3}} />
-                    NO STORIES IN THIS WINDOW
+                    No stories in this window
                   </div>
                 ) : trending.map((s, i) => (
                   <button key={s.id} type="button" className="story-card" onClick={() => { handleSelectStory(s); setNav("feed") }}
                     style={{display:"flex", alignItems:"flex-start", gap:12}}>
-                    <div style={{fontFamily:"var(--mono)", fontSize:20, fontWeight:700, color: i===0?"var(--accent2)": i===1?"var(--muted)": i===2?"var(--border)":"var(--border)", minWidth:28, paddingTop:2}}>
+                    <div style={{fontFamily:"var(--mono)", fontSize: 20, fontWeight: 600, color: i===0?"var(--accent2)": i===1?"var(--muted)": i===2?"var(--border)":"var(--border)", minWidth:28, paddingTop:2}}>
                       {i+1}
                     </div>
                     <div style={{flex:1}}>
@@ -871,16 +872,16 @@ export default function App() {
                       </div>
                       <div className="story-headline">{s.headline}</div>
                       <div style={{display:"flex", alignItems:"center", gap:8, marginTop:6}}>
-                        <span style={{fontFamily:"var(--mono)", fontSize:9, color:"var(--accent)", display:'flex', alignItems:'center', gap:3}}>
+                        <span style={{fontFamily:"var(--mono)", fontSize: 11, color:"var(--accent)", display:'flex', alignItems:'center', gap:3}}>
                           <BadgeCheck size={9} />{(s.story_sources||[]).length} sources
                         </span>
                         {s.confidence != null && (
-                          <span style={{fontFamily:"var(--mono)", fontSize:9, color:"var(--muted)"}}>
+                          <span style={{fontFamily:"var(--mono)", fontSize: 11, color:"var(--muted)"}}>
                             {s.confidence}% conf
                           </span>
                         )}
                         {s.updated_at && s.updated_at !== s.created_at && (
-                          <span style={{fontFamily:"var(--mono)", fontSize:9, color:"var(--muted)", marginLeft:"auto"}}>
+                          <span style={{fontFamily:"var(--mono)", fontSize: 11, color:"var(--muted)", marginLeft:"auto"}}>
                             ↑ Updated <TimeStamp value={s.updated_at} compact />
                           </span>
                         )}
@@ -906,41 +907,41 @@ export default function App() {
                     {/* 2nd place */}
                     <button type="button" style={{flex:1, background:"var(--surface)", border:"1px solid var(--border)", borderRadius:4, padding:"12px", textAlign:"center", cursor:"pointer", font:"inherit", color:"inherit"}}
                       onClick={() => navigate(`/channel/${analysts[1].username}`)}>
-                      <div style={{fontFamily:"var(--mono)", fontSize:20, color:"var(--muted)", marginBottom:4}}>②</div>
+                      <div style={{fontFamily:"var(--mono)", fontSize: 20, color:"var(--muted)", marginBottom:4}}>②</div>
                       <div style={{width:36, height:36, borderRadius:"50%", background:"var(--accent)", display:"flex", alignItems:"center", justifyContent:"center", fontSize:14, fontWeight:700, color:"var(--bg)", margin:"0 auto 8px"}}>
                         {analysts[1].username?.[0]?.toUpperCase()}
                       </div>
-                      <div style={{fontFamily:"var(--mono)", fontSize:10, color:"var(--verified)", marginBottom:4, display:'flex', alignItems:'center', gap:3}}>{analysts[1].username} <BadgeCheck size={9} /></div>
-                      <div style={{fontFamily:"var(--mono)", fontSize:18, fontWeight:700, color:"var(--muted)"}}>{analysts[1].score}</div>
+                      <div style={{fontFamily:"var(--mono)", fontSize: 12, color:"var(--verified)", marginBottom:4, display:'flex', alignItems:'center', gap:3}}>{analysts[1].username} <BadgeCheck size={9} /></div>
+                      <div style={{fontFamily:"var(--mono)", fontSize: 18, fontWeight: 600, color:"var(--muted)"}}>{analysts[1].score}</div>
                     </button>
                     {/* 1st place */}
                     <button type="button" style={{flex:1, background:"var(--active-bg)", border:"1px solid var(--warn)", borderRadius:4, padding:"14px", textAlign:"center", cursor:"pointer", font:"inherit", color:"inherit"}}
                       onClick={() => navigate(`/channel/${analysts[0].username}`)}>
-                      <div style={{fontFamily:"var(--mono)", fontSize:22, color:"var(--warn)", marginBottom:4}}>①</div>
+                      <div style={{fontFamily:"var(--mono)", fontSize: 22, color:"var(--warn)", marginBottom:4}}>①</div>
                       <div style={{width:42, height:42, borderRadius:"50%", background:"var(--warn)", display:"flex", alignItems:"center", justifyContent:"center", fontSize:16, fontWeight:700, color:"var(--bg)", margin:"0 auto 8px", border:"2px solid var(--warn)"}}>
                         {analysts[0].username?.[0]?.toUpperCase()}
                       </div>
-                      <div style={{fontFamily:"var(--mono)", fontSize:11, color:"var(--warn)", marginBottom:4, display:'flex', alignItems:'center', gap:3}}>{analysts[0].username} <BadgeCheck size={9} /></div>
-                      <div style={{fontFamily:"var(--mono)", fontSize:22, fontWeight:700, color:"var(--warn)"}}>{analysts[0].score}</div>
-                      <div style={{fontFamily:"var(--mono)", fontSize:8, color:"var(--warn)", letterSpacing:1, marginTop:2}}>TOP ANALYST</div>
+                      <div style={{fontFamily:"var(--mono)", fontSize: 12, color:"var(--warn)", marginBottom:4, display:'flex', alignItems:'center', gap:3}}>{analysts[0].username} <BadgeCheck size={9} /></div>
+                      <div style={{fontFamily:"var(--mono)", fontSize: 22, fontWeight: 600, color:"var(--warn)"}}>{analysts[0].score}</div>
+                      <div style={{fontFamily:"var(--mono)", fontSize: 10, color:"var(--warn)", letterSpacing: 0.3, marginTop:2}}>Top analyst</div>
                     </button>
                     {/* 3rd place */}
                     <button type="button" style={{flex:1, background:"var(--surface)", border:"1px solid var(--border)", borderRadius:4, padding:"12px", textAlign:"center", cursor:"pointer", font:"inherit", color:"inherit"}}
                       onClick={() => navigate(`/channel/${analysts[2].username}`)}>
-                      <div style={{fontFamily:"var(--mono)", fontSize:20, color:"var(--border)", marginBottom:4}}>③</div>
+                      <div style={{fontFamily:"var(--mono)", fontSize: 20, color:"var(--border)", marginBottom:4}}>③</div>
                       <div style={{width:36, height:36, borderRadius:"50%", background:"var(--accent)", display:"flex", alignItems:"center", justifyContent:"center", fontSize:14, fontWeight:700, color:"var(--bg)", margin:"0 auto 8px"}}>
                         {analysts[2].username?.[0]?.toUpperCase()}
                       </div>
-                      <div style={{fontFamily:"var(--mono)", fontSize:10, color:"var(--verified)", marginBottom:4}}>{analysts[2].username} ◆</div>
-                      <div style={{fontFamily:"var(--mono)", fontSize:18, fontWeight:700, color:"var(--border)"}}>{analysts[2].score}</div>
+                      <div style={{fontFamily:"var(--mono)", fontSize: 12, color:"var(--verified)", marginBottom:4}}>{analysts[2].username} ◆</div>
+                      <div style={{fontFamily:"var(--mono)", fontSize: 18, fontWeight: 600, color:"var(--border)"}}>{analysts[2].score}</div>
                     </button>
                   </div>
                 )}
 
                 {/* Full ranked list */}
-                <div style={{fontFamily:"var(--mono)", fontSize:9, letterSpacing:2, color:"var(--muted)", marginBottom:10}}>FULL RANKINGS</div>
+                <div style={{fontFamily:"var(--mono)", fontSize: 11, letterSpacing: 0.3, color:"var(--muted)", marginBottom:10}}>Full rankings</div>
                 {analysts.length === 0 ? (
-                  <div style={{textAlign:"center", padding:40, fontFamily:"var(--mono)", fontSize:11, color:"var(--muted)"}}>No verified analysts yet</div>
+                  <div style={{textAlign:"center", padding:40, fontFamily:"var(--mono)", fontSize: 12, color:"var(--muted)"}}>No verified analysts yet</div>
                 ) : analysts.map((ch, i) => {
                   const scoreColor = ch.score >= 75 ? 'var(--verified)' : ch.score >= 50 ? 'var(--accent)' : ch.score >= 0 ? 'var(--warn)' : 'var(--accent2)'
                   return (
@@ -949,7 +950,7 @@ export default function App() {
                       onMouseOver={e => e.currentTarget.style.borderColor='var(--accent)'}
                       onMouseOut={e => e.currentTarget.style.borderColor='var(--border)'}>
                       {/* Rank */}
-                      <div style={{fontFamily:"var(--mono)", fontSize:16, fontWeight:700, minWidth:28, textAlign:"center",
+                      <div style={{fontFamily:"var(--mono)", fontSize: 16, fontWeight: 600, minWidth:28, textAlign:"center",
                         color: i===0 ? 'var(--warn)' : i===1 ? 'var(--muted)' : i===2 ? 'var(--border)' : 'var(--muted)'}}>
                         {i + 1}
                       </div>
@@ -963,13 +964,13 @@ export default function App() {
                           <span style={{fontSize:13, fontWeight:600, color:"var(--text)"}}>{ch.username}</span>
                           <BadgeCheck size={10} style={{color:"var(--verified)"}} />
                         </div>
-                        <div style={{fontFamily:"var(--mono)", fontSize:9, color:"var(--muted)", marginTop:2}}>
+                        <div style={{fontFamily:"var(--mono)", fontSize: 11, color:"var(--muted)", marginTop:2}}>
                           @{ch.username}
                         </div>
                       </div>
                       {/* Score bar */}
                       <div style={{display:"flex", flexDirection:"column", alignItems:"flex-end", gap:4, minWidth:80}}>
-                        <div style={{fontFamily:"var(--mono)", fontSize:13, fontWeight:700, color:scoreColor}}>
+                        <div style={{fontFamily:"var(--mono)", fontSize: 15, fontWeight: 600, color:scoreColor}}>
                           {ch.score ?? '—'}<span style={{fontSize:9, color:"var(--muted)"}}>/100</span>
                         </div>
                         <div style={{width:80, height:3, background:"var(--border)", borderRadius:2, overflow:"hidden"}}>
@@ -983,7 +984,7 @@ export default function App() {
                 {/* Suggested to Follow */}
                 {suggestions.length > 0 && (
                   <div style={{marginTop:24, paddingTop:16, borderTop:'1px solid var(--border)'}}>
-                    <div style={{fontFamily:'var(--mono)', fontSize:9, letterSpacing:2, color:'var(--muted)', marginBottom:12}}>SUGGESTED TO FOLLOW</div>
+                    <div style={{fontFamily:'var(--mono)', fontSize: 11, letterSpacing: 0.3, color:'var(--muted)', marginBottom:12}}>Suggested to follow</div>
                     <div style={{display:'flex', gap:10}}>
                       {suggestions.map(s => (
                         <button key={s.id} type="button" onClick={() => navigate(`/channel/${s.username}`)}
@@ -993,10 +994,10 @@ export default function App() {
                           <div style={{width:36, height:36, borderRadius:'50%', background:'var(--accent)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:14, fontWeight:700, color:'var(--on-accent)', margin:'0 auto 8px'}}>
                             {s.username?.[0]?.toUpperCase()}
                           </div>
-                          <div style={{fontFamily:'var(--mono)', fontSize:10, color:'var(--verified)', display:'flex', alignItems:'center', justifyContent:'center', gap:3, marginBottom:2}}>
+                          <div style={{fontFamily:'var(--mono)', fontSize: 12, color:'var(--verified)', display:'flex', alignItems:'center', justifyContent:'center', gap:3, marginBottom:2}}>
                             {s.username} <BadgeCheck size={9} />
                           </div>
-                          <div style={{fontFamily:'var(--mono)', fontSize:9, color:'var(--muted)'}}>{s.score}/100</div>
+                          <div style={{fontFamily:'var(--mono)', fontSize: 11, color:'var(--muted)'}}>{s.score}/100</div>
                         </button>
                       ))}
                     </div>
@@ -1028,7 +1029,7 @@ export default function App() {
                   </div>
                   <div role="tablist" style={{display:'flex', borderBottom:'1px solid var(--border)', background:'var(--surface)'}}>
                     {['all','following'].map(t => (
-                      <button key={t} role="tab" aria-selected={feedTab===t} onClick={() => setFeedTab(t)} style={{flex:1,padding:'10px 0',background:'none',border:'none',borderBottom: feedTab===t ? '2px solid var(--accent)' : '2px solid transparent',fontFamily:'var(--mono)',fontSize:10,letterSpacing:1,color: feedTab===t ? 'var(--accent)' : 'var(--muted)',cursor:'pointer',transition:'all 0.15s',textTransform:'uppercase'}}>
+                      <button key={t} role="tab" aria-selected={feedTab===t} onClick={() => setFeedTab(t)} style={{flex:1,padding:'10px 0',background:'none',border:'none',borderBottom: feedTab===t ? '2px solid var(--accent)' : '2px solid transparent',fontFamily:'var(--mono)',fontSize: 12,letterSpacing: 0.3,color: feedTab===t ? 'var(--accent)' : 'var(--muted)',cursor:'pointer',transition:'all 0.15s',}}>
                         {t === 'all' ? 'All Intel' : 'Following'}
                       </button>
                     ))}
@@ -1051,7 +1052,7 @@ export default function App() {
               {tab === "intel" && (profile?.role === 'osint' || profile?.role === 'admin') && (
                 <button className="post-fab" onClick={() => setShowComposer(true)} aria-label="Post story">
                   <Plus size={18} />
-                  <span className="post-fab-label">POST</span>
+                  <span className="post-fab-label">Post</span>
                 </button>
               )}
               </div>
@@ -1069,11 +1070,11 @@ export default function App() {
                     <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:14,flexWrap:"wrap"}}>
                       {(story.breaking || story.is_breaking) && <span className="breaking-tag">BREAKING</span>}
                       <span className="story-tag">{story.tag}</span>
-                      <span style={{fontFamily:"var(--mono)",fontSize:9,color:"var(--muted)"}}>First reported <TimeStamp value={story.created_at} /></span>
+                      <span style={{fontFamily:"var(--mono)",fontSize: 11,color:"var(--muted)"}}>First reported <TimeStamp value={story.created_at} /></span>
                     </div>
                     <div className="detail-headline">{story.headline}</div>
                     <div className="conf-bar">
-                      <span className="conf-label">CONFIDENCE</span>
+                      <span className="conf-label">Confidence</span>
                       <div className="conf-track">
                         <div className="conf-fill" style={{width:`${story.confidence}%`}} />
                         <div className="conf-sparkle" style={{left:`${story.confidence}%`}} />
@@ -1092,7 +1093,7 @@ export default function App() {
                       ))}
                     </div>
                     <div className="detail-summary" style={{marginTop:16}}>
-                      <div className="detail-summary-label"><Cpu size={10} style={{display:'inline',verticalAlign:'middle',marginRight:5}} />AI-SYNTHESISED SUMMARY</div>
+                      <div className="detail-summary-label"><Cpu size={10} style={{display:'inline',verticalAlign:'middle',marginRight:5}} />AI-synthesised summary</div>
                       {story.summary}
                     </div>
                     <div className="src-title">
@@ -1128,7 +1129,7 @@ export default function App() {
               {!isMobile && !story && (
                 <div style={{flex:1,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",color:"var(--muted)",gap:12}}>
                   <Cpu size={40} style={{opacity:0.25}} />
-                  <div style={{fontFamily:"var(--mono)",fontSize:11,letterSpacing:1}}>Select a story</div>
+                  <div style={{fontFamily:"var(--mono)",fontSize: 12,letterSpacing: 0.3}}>Select a story</div>
                 </div>
               )}
             </div>
@@ -1179,13 +1180,13 @@ export default function App() {
             {applied ? (
               <div style={{textAlign:"center",padding:"24px 0"}}>
                 <BadgeCheck size={40} style={{marginBottom:12,color:"var(--verified)"}} />
-                <div style={{fontFamily:"var(--mono)",color:"var(--verified)",fontSize:14,marginBottom:8}}>APPLICATION SUBMITTED</div>
+                <div style={{fontFamily:"var(--mono)",color:"var(--verified)",fontSize: 14,marginBottom:8}}>Application submitted</div>
                 <div style={{fontSize:12,color:"var(--muted)"}}>Your application is under review. You'll be notified within 72 hours.</div>
               </div>
             ) : <>
               <div id="apply-modal-title" className="modal-title"><BadgeCheck size={13} style={{display:'inline',verticalAlign:'middle',marginRight:6}} />Apply for OSINT Channel Status</div>
-              <div className="modal-sub">Verified OSINT channels gain exclusive access to post in the Intel Stories section. Applications are evaluated on a rolling basis.</div>
-              <div style={{fontFamily:"var(--mono)",fontSize:9,color:"var(--accent)",letterSpacing:2,marginBottom:8}}>EVALUATION CRITERIA</div>
+              <div className="modal-sub">Verified sources gain exclusive access to post in the Intel Stories section. Applications are evaluated on a rolling basis.</div>
+              <div style={{fontFamily:"var(--mono)",fontSize: 11,color:"var(--accent)",letterSpacing: 0.3,marginBottom:8}}>Evaluation criteria</div>
               <div className="crit-list">
                 {[[Award,"Accuracy Score","Historical post accuracy, weighted by severity"],[Flag,"Breaking Speed","Time-to-first-report vs other sources"],[Globe2,"Source Quality","Evidence grade: satellite, AIS, intercepts, human OSINT"],[BadgeCheck,"Track Record","90+ days active, 50+ verified posts minimum"]].map(([,lbl,txt],i)=>(
                   <div key={i} className="crit-item">
@@ -1207,7 +1208,7 @@ export default function App() {
                 </div>
               ))}
               {applyError && (
-                <div role="alert" style={{ padding: '8px 12px', borderRadius: 6, background: 'rgba(192,64,74,0.1)', border: '1px solid var(--accent2)', fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--accent2)', marginBottom: 8 }}>
+                <div role="alert" style={{ padding: '8px 12px', borderRadius: 6, background: 'rgba(192,64,74,0.1)', border: '1px solid var(--accent2)', fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--accent2)', marginBottom: 8 }}>
                   {applyError}
                 </div>
               )}
