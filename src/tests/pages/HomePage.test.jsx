@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import HomePage from '../../pages/home/HomePage'
 
@@ -14,122 +14,125 @@ vi.mock('../../hooks/core/useTheme', () => ({
   useTheme: () => ({ theme: 'dark', toggleTheme: vi.fn() }),
 }))
 
-// Unauthenticated by default; overridden per-test when needed
-const mockUseAuth = vi.fn(() => ({ user: null }))
+const mockSignIn = vi.fn()
+// Signed out by default; overridden per test when needed
+const mockUseAuth = vi.fn(() => ({ user: null, signIn: mockSignIn }))
 vi.mock('../../hooks/core/useAuth', () => ({
   useAuth: () => mockUseAuth(),
 }))
 
 const renderPage = () => render(<MemoryRouter><HomePage /></MemoryRouter>)
 
-// Helper — footer has an anchor "SIGN IN"; scope to <button> elements only
-const getSignInBtn  = () => screen.getAllByRole('button', { name: /^Sign in$/ })
-const getCrAcctBtn  = () => screen.getAllByRole('button', { name: /^Create account$/ })
-
-describe('HomePage — unauthenticated', () => {
+describe('HomePage: signed out', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    mockUseAuth.mockReturnValue({ user: null })
+    mockUseAuth.mockReturnValue({ user: null, signIn: mockSignIn })
   })
 
-  it('renders MINT branding', () => {
+  it('shows the MINT logo', () => {
     renderPage()
-    expect(screen.getByRole('img', { name: 'MINT' })).toBeInTheDocument()
+    expect(screen.getAllByRole('img', { name: 'MINT' }).length).toBeGreaterThan(0)
   })
 
-  it('renders the hero headline', () => {
+  it('shows the sign-in form with email and password', () => {
     renderPage()
-    expect(screen.getByText(/INTELLIGENCE THAT/i)).toBeInTheDocument()
-    expect(screen.getByText(/MOVES FASTER/i)).toBeInTheDocument()
-    expect(screen.getByText(/THAN THE NEWS/i)).toBeInTheDocument()
+    expect(screen.getByLabelText('Email')).toBeInTheDocument()
+    expect(screen.getByLabelText('Password')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Sign in' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Create new account' })).toBeInTheDocument()
   })
 
-  it('renders the subtitle', () => {
+  it('asks for both fields before signing in', () => {
     renderPage()
-    expect(screen.getByText(/Verified OSINT. Real-time analysis/i)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
+    expect(screen.getByRole('alert')).toHaveTextContent('Enter your email and password')
+    expect(mockSignIn).not.toHaveBeenCalled()
   })
 
-  it('shows SIGN IN and CREATE ACCOUNT buttons when not logged in', () => {
+  it('signs in and goes to the feed', async () => {
+    mockSignIn.mockResolvedValue({ data: { session: { id: 's' } }, error: null })
     renderPage()
-    expect(getSignInBtn().length).toBeGreaterThan(0)
-    expect(getCrAcctBtn().length).toBeGreaterThan(0)
+    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'alice@test.com' } })
+    fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'secret123' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
+    await waitFor(() => expect(mockNavigate).toHaveBeenCalledWith('/feed'))
+    expect(mockSignIn).toHaveBeenCalledWith('alice@test.com', 'secret123')
   })
 
-  it('does NOT show ENTER FEED when not logged in', () => {
+  it('shows the error when sign-in fails', async () => {
+    mockSignIn.mockResolvedValue({ data: null, error: { message: 'Invalid login credentials' } })
     renderPage()
-    expect(screen.queryByRole('button', { name: /ENTER FEED/i })).not.toBeInTheDocument()
+    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'alice@test.com' } })
+    fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'wrong' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('Invalid login credentials')
+    expect(mockNavigate).not.toHaveBeenCalled()
   })
 
-  it('SIGN IN button navigates to /login', () => {
+  it('Show reveals the password', () => {
     renderPage()
-    fireEvent.click(getSignInBtn()[0])
-    expect(mockNavigate).toHaveBeenCalledWith('/login')
+    const pw = screen.getByLabelText('Password')
+    expect(pw).toHaveAttribute('type', 'password')
+    fireEvent.click(screen.getByRole('button', { name: 'Show password' }))
+    expect(pw).toHaveAttribute('type', 'text')
   })
 
-  it('CREATE ACCOUNT button navigates to /register', () => {
+  it('Create new account goes to /register', () => {
     renderPage()
-    fireEvent.click(getCrAcctBtn()[0])
+    fireEvent.click(screen.getByRole('button', { name: 'Create new account' }))
     expect(mockNavigate).toHaveBeenCalledWith('/register')
   })
 
-  it('renders all 6 feature card titles', () => {
+  it('Forgot password goes to /login', () => {
     renderPage()
-    expect(screen.getByText('Intel Stories')).toBeInTheDocument()
-    expect(screen.getByText('Global Event Map')).toBeInTheDocument()
-    expect(screen.getByText('Verified Channels')).toBeInTheDocument()
-    expect(screen.getByText('Live Broadcasts')).toBeInTheDocument()
-    expect(screen.getByText('Community Notes')).toBeInTheDocument()
-    expect(screen.getByText('Trending')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Forgot password?' }))
+    expect(mockNavigate).toHaveBeenCalledWith('/login')
   })
 
-  it('renders how-it-works step numbers', () => {
+  it('shows the intro and the section headings', () => {
     renderPage()
-    expect(screen.getByText('01')).toBeInTheDocument()
-    expect(screen.getByText('02')).toBeInTheDocument()
-    expect(screen.getByText('03')).toBeInTheDocument()
+    expect(screen.getByText(/Social media meets verified news\. Share your moments/)).toBeInTheDocument()
+    expect(screen.getByText('A social app first')).toBeInTheDocument()
+    expect(screen.getByText('And a news app too')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Intelligence that moves faster than the news.' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Not just another social app.' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Up and running in a minute.' })).toBeInTheDocument()
   })
 
-  it('renders how-it-works step titles', () => {
+  it('names every feature', () => {
     renderPage()
-    expect(screen.getByText(/Create or follow a verified channel/i)).toBeInTheDocument()
-    expect(screen.getByText(/Monitor breaking intel stories/i)).toBeInTheDocument()
-    expect(screen.getByText(/Add community notes/i)).toBeInTheDocument()
+    for (const name of ['Community notes', 'Verified sources with a score', 'Reactions that mean something', 'Your compass', 'Private messages', "Intel: the map of what's happening", 'One-tap repost']) {
+      expect(screen.getByRole('heading', { name })).toBeInTheDocument()
+    }
   })
 
-  it('renders the stats strip', () => {
+  it('reaction chips can be switched', () => {
     renderPage()
-    expect(screen.getByText(/247 intel stories/i)).toBeInTheDocument()
-    expect(screen.getByText(/89 verified analysts/i)).toBeInTheDocument()
+    const breaking = screen.getByRole('button', { name: /^Breaking/ })
+    expect(breaking).toHaveAttribute('aria-pressed', 'false')
+    fireEvent.click(breaking)
+    expect(breaking).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: /^Verified/ })).toHaveAttribute('aria-pressed', 'false')
   })
 
-  it('logo click navigates to /', () => {
+  it('footer links point at real pages', () => {
     renderPage()
-    const logo = screen.getByRole('img', { name: 'MINT' }).closest('div')
-    fireEvent.click(logo)
-    expect(mockNavigate).toHaveBeenCalledWith('/')
+    expect(screen.getByRole('link', { name: 'Send feedback' })).toHaveAttribute('href', '/feedback')
+    expect(screen.getByRole('link', { name: 'Feed' })).toHaveAttribute('href', '/feed')
   })
 })
 
-describe('HomePage — authenticated', () => {
+describe('HomePage: signed in', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    mockUseAuth.mockReturnValue({ user: { id: 'user-1', email: 'alice@test.com' } })
+    mockUseAuth.mockReturnValue({ user: { id: 'user-1', email: 'alice@test.com' }, signIn: mockSignIn })
   })
 
-  it('shows ENTER FEED button when logged in', () => {
+  it('offers the feed instead of the sign-in form', () => {
     renderPage()
-    expect(screen.getByRole('button', { name: /ENTER FEED/i })).toBeInTheDocument()
-  })
-
-  it('does NOT show SIGN IN or CREATE ACCOUNT buttons when logged in', () => {
-    renderPage()
-    expect(screen.queryAllByRole('button', { name: /^Sign in$/ })).toHaveLength(0)
-    expect(screen.queryAllByRole('button', { name: /^Create account$/ })).toHaveLength(0)
-  })
-
-  it('ENTER FEED navigates to /feed', () => {
-    renderPage()
-    fireEvent.click(screen.getByRole('button', { name: /ENTER FEED/i }))
+    expect(screen.queryByLabelText('Email')).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Create new account' })).not.toBeInTheDocument()
+    fireEvent.click(screen.getAllByRole('button', { name: 'Go to your feed' })[0])
     expect(mockNavigate).toHaveBeenCalledWith('/feed')
   })
 })
