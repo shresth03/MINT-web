@@ -19,177 +19,156 @@ vi.mock('../../hooks/core/useTheme', () => ({
   useTheme: () => ({ theme: 'dark', toggleTheme: vi.fn() }),
 }))
 
-const renderRegister = () =>
-  render(<MemoryRouter><Register /></MemoryRouter>)
+const renderRegister = () => render(<MemoryRouter><Register /></MemoryRouter>)
 
-describe('Register page', () => {
+const fillStep1 = ({ username = 'alice', email = 'alice@test.com', password = 'password123' } = {}) => {
+  fireEvent.change(screen.getByLabelText('Username'), { target: { value: username } })
+  fireEvent.change(screen.getByLabelText(/^(Work )?email$/i), { target: { value: email } })
+  fireEvent.change(screen.getByLabelText('Password (min 6 characters)'), { target: { value: password } })
+  fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+}
+
+const fillIndividual = () => {
+  fireEvent.change(screen.getByLabelText('Full name'), { target: { value: 'Alice Smith' } })
+  fireEvent.change(screen.getByLabelText('Phone number'), { target: { value: '98765 43210' } })
+  fireEvent.change(screen.getByLabelText('Country / region'), { target: { value: 'IN' } })
+  fireEvent.change(screen.getByLabelText('Date of birth'), { target: { value: '1998-04-02' } })
+}
+
+describe('Create account: step 1', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     mockSignUp.mockResolvedValue({ data: {}, error: null })
   })
 
-  it('renders account type selector with Public and Reporter options', () => {
-    renderRegister()
-    expect(screen.getByText(/Individual/i)).toBeInTheDocument()
-    expect(screen.getByText(/Organization/i)).toBeInTheDocument()
-  })
-
-  it('defaults to public account type — public button has active background', () => {
-    renderRegister()
-    const publicBtn = screen.getByText(/Individual/i).closest('button')
-    // Active state sets a non-transparent rgba background
-    expect(publicBtn.style.background).not.toBe('transparent')
-    expect(publicBtn.style.background).not.toBe('')
-  })
-
-  it('switches to reporter when clicked — reporter button gets active background', () => {
-    renderRegister()
-    const reporterBtn = screen.getByText(/Organization/i).closest('button')
-    fireEvent.click(reporterBtn)
-    expect(reporterBtn.style.background).not.toBe('transparent')
-    expect(reporterBtn.style.background).not.toBe('')
-  })
-
-  it('shows validation error when fields are empty', async () => {
-    renderRegister()
-    fireEvent.click(screen.getByText('Create account'))
-    await waitFor(() => {
-      expect(screen.getByText(/fill in all fields/i)).toBeInTheDocument()
-    })
-  })
-
-  it('shows error when password too short', async () => {
-    renderRegister()
-    fireEvent.change(screen.getByPlaceholderText('Username'), { target: { value: 'alice' } })
-    fireEvent.change(screen.getByPlaceholderText('Email address'), { target: { value: 'alice@test.com' } })
-    fireEvent.change(screen.getByPlaceholderText(/Password/i), { target: { value: '123' } })
-    fireEvent.click(screen.getByText('Create account'))
-    await waitFor(() => {
-      expect(screen.getByText(/at least 6 characters/i)).toBeInTheDocument()
-    })
-  })
-
-  it('calls signUp with public role by default', async () => {
-    renderRegister()
-    fireEvent.change(screen.getByPlaceholderText('Username'), { target: { value: 'alice' } })
-    fireEvent.change(screen.getByPlaceholderText('Email address'), { target: { value: 'alice@test.com' } })
-    fireEvent.change(screen.getByPlaceholderText(/Password/i), { target: { value: 'password123' } })
-    fireEvent.click(screen.getByText('Create account'))
-    await waitFor(() => {
-      expect(mockSignUp).toHaveBeenCalledWith('alice@test.com', 'password123', 'alice', 'public')
-    })
-  })
-
-  it('calls signUp with reporter role when reporter is selected', async () => {
-    renderRegister()
-    fireEvent.click(screen.getByText(/Organization/i).closest('button'))
-    fireEvent.change(screen.getByPlaceholderText('Username'), { target: { value: 'bob' } })
-    fireEvent.change(screen.getByPlaceholderText('Email address'), { target: { value: 'bob@test.com' } })
-    fireEvent.change(screen.getByPlaceholderText(/Password/i), { target: { value: 'password123' } })
-    fireEvent.click(screen.getByText('Create account'))
-    await waitFor(() => {
-      expect(mockSignUp).toHaveBeenCalledWith('bob@test.com', 'password123', 'bob', 'reporter')
-    })
-  })
-
-  it('navigates to /feed when email confirmation is not required', async () => {
-    mockSignUp.mockResolvedValue({ data: {}, error: null, needsEmailConfirmation: false })
-    renderRegister()
-    fireEvent.change(screen.getByPlaceholderText('Username'), { target: { value: 'alice' } })
-    fireEvent.change(screen.getByPlaceholderText('Email address'), { target: { value: 'alice@test.com' } })
-    fireEvent.change(screen.getByPlaceholderText(/Password/i), { target: { value: 'password123' } })
-    fireEvent.click(screen.getByText('Create account'))
-    await waitFor(() => {
-      expect(mockNavigate).toHaveBeenCalledWith('/feed')
-    })
-  })
-
-  it('navigates to /verify-email when email confirmation is required', async () => {
-    mockSignUp.mockResolvedValue({ data: {}, error: null, needsEmailConfirmation: true })
-    renderRegister()
-    fireEvent.change(screen.getByPlaceholderText('Username'), { target: { value: 'alice' } })
-    fireEvent.change(screen.getByPlaceholderText('Email address'), { target: { value: 'alice@test.com' } })
-    fireEvent.change(screen.getByPlaceholderText(/Password/i), { target: { value: 'password123' } })
-    fireEvent.click(screen.getByText('Create account'))
-    await waitFor(() => {
-      expect(mockNavigate).toHaveBeenCalledWith('/verify-email?email=alice%40test.com')
-    })
-  })
-
-  it('shows API error message on failure', async () => {
-    mockSignUp.mockResolvedValue({ error: { message: 'Email already in use' } })
-    renderRegister()
-    fireEvent.change(screen.getByPlaceholderText('Username'), { target: { value: 'alice' } })
-    fireEvent.change(screen.getByPlaceholderText('Email address'), { target: { value: 'alice@test.com' } })
-    fireEvent.change(screen.getByPlaceholderText(/Password/i), { target: { value: 'password123' } })
-    fireEvent.click(screen.getByText('Create account'))
-    await waitFor(() => {
-      expect(screen.getByText('Email already in use')).toBeInTheDocument()
-    })
-  })
-
-  // ── Logo (#23) ──────────────────────────────────────────────────────────
-
-  it('renders MINT logo as <img>', () => {
+  it('shows the MINT logo and both account types, Individual selected', () => {
     renderRegister()
     expect(screen.getByRole('img', { name: 'MINT' })).toBeInTheDocument()
+    expect(screen.getByRole('radio', { name: /Individual/ })).toHaveAttribute('aria-checked', 'true')
+    expect(screen.getByRole('radio', { name: /Organization/ })).toHaveAttribute('aria-checked', 'false')
   })
 
-  it('logo src is the MINT logo SVG', () => {
+  it('Organization asks for a work email', () => {
     renderRegister()
-    expect(screen.getByRole('img', { name: 'MINT' }).getAttribute('src')).toContain('mint-logo.svg')
+    fireEvent.click(screen.getByRole('radio', { name: /Organization/ }))
+    expect(screen.getByRole('radio', { name: /Organization/ })).toHaveAttribute('aria-checked', 'true')
+    expect(screen.getByLabelText('Work email')).toBeInTheDocument()
   })
 
-  // ── Account type selector CSS var (#21) ─────────────────────────────────
-
-  it('active account type button background uses CSS variable, not hardcoded hex', () => {
+  it('asks for every field', () => {
     renderRegister()
-    const publicBtn = screen.getByText(/Individual/i).closest('button')
-    // CSS variable value should be var(--active-bg), not a raw rgba/hex
-    expect(publicBtn.style.background).toBe('var(--active-bg)')
+    fireEvent.click(screen.getByRole('button', { name: 'Continue' }))
+    expect(screen.getByRole('alert')).toHaveTextContent(/fill in all fields/i)
   })
 
-  it('inactive account type button has transparent background', () => {
+  it('checks the username shape', () => {
     renderRegister()
-    const reporterBtn = screen.getByText(/Organization/i).closest('button')
-    expect(reporterBtn.style.background).toBe('transparent')
+    fillStep1({ username: 'a b' })
+    expect(screen.getByRole('alert')).toHaveTextContent(/3–20 letters/)
   })
 
-  // ── Enter key on all fields (#29) ────────────────────────────────────────
-
-  it('pressing Enter on username field submits the form', async () => {
+  it('checks the password length', () => {
     renderRegister()
-    fireEvent.change(screen.getByPlaceholderText('Username'), { target: { value: 'alice' } })
-    fireEvent.change(screen.getByPlaceholderText('Email address'), { target: { value: 'alice@test.com' } })
-    fireEvent.change(screen.getByPlaceholderText(/Password/i), { target: { value: 'password123' } })
-    fireEvent.keyDown(screen.getByPlaceholderText('Username'), { key: 'Enter' })
-    await waitFor(() => {
-      expect(mockSignUp).toHaveBeenCalledWith('alice@test.com', 'password123', 'alice', 'public')
-    })
+    fillStep1({ password: '123' })
+    expect(screen.getByRole('alert')).toHaveTextContent(/at least 6 characters/i)
   })
 
-  it('pressing Enter on email field submits the form', async () => {
+  it('Continue opens step 2 without signing up yet', () => {
     renderRegister()
-    fireEvent.change(screen.getByPlaceholderText('Username'), { target: { value: 'alice' } })
-    fireEvent.change(screen.getByPlaceholderText('Email address'), { target: { value: 'alice@test.com' } })
-    fireEvent.change(screen.getByPlaceholderText(/Password/i), { target: { value: 'password123' } })
-    fireEvent.keyDown(screen.getByPlaceholderText('Email address'), { key: 'Enter' })
-    await waitFor(() => {
-      expect(mockSignUp).toHaveBeenCalledWith('alice@test.com', 'password123', 'alice', 'public')
-    })
+    fillStep1()
+    expect(screen.getByRole('heading', { name: 'About you' })).toBeInTheDocument()
+    expect(mockSignUp).not.toHaveBeenCalled()
+  })
+})
+
+describe('Create account: step 2, Individual', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    mockSignUp.mockResolvedValue({ data: {}, error: null, needsEmailConfirmation: true })
   })
 
-  // ── Users table insert error propagation (#28) ───────────────────────────
-
-  it('shows error when username is already taken (users table insert error)', async () => {
-    mockSignUp.mockResolvedValue({ error: { message: 'Username already taken' } })
+  it('needs every detail, including date of birth', () => {
     renderRegister()
-    fireEvent.change(screen.getByPlaceholderText('Username'), { target: { value: 'taken_name' } })
-    fireEvent.change(screen.getByPlaceholderText('Email address'), { target: { value: 'new@test.com' } })
-    fireEvent.change(screen.getByPlaceholderText(/Password/i), { target: { value: 'password123' } })
-    fireEvent.click(screen.getByText('Create account'))
-    await waitFor(() => {
-      expect(screen.getByText('Username already taken')).toBeInTheDocument()
-    })
+    fillStep1()
+    fireEvent.click(screen.getByRole('button', { name: 'Join as individual' }))
+    expect(screen.getByText('Enter your full name')).toBeInTheDocument()
+    expect(screen.getByText('Enter a valid phone number')).toBeInTheDocument()
+    expect(screen.getByText('Choose a country')).toBeInTheDocument()
+    expect(screen.getByText('Choose your date of birth')).toBeInTheDocument()
+    expect(mockSignUp).not.toHaveBeenCalled()
+  })
+
+  it('signs up with the details in the app’s format', async () => {
+    renderRegister()
+    fillStep1()
+    fillIndividual()
+    fireEvent.click(screen.getByRole('button', { name: 'Join as individual' }))
+    await waitFor(() => expect(mockSignUp).toHaveBeenCalledWith('alice@test.com', 'password123', 'alice', 'public', {
+      full_name: 'Alice Smith', phone: '+919876543210', country: 'IN', birth_date: '1998-04-02',
+    }))
+    expect(mockNavigate).toHaveBeenCalledWith('/verify-email?email=alice%40test.com')
+  })
+
+  it('goes straight to the feed when no email check is needed', async () => {
+    mockSignUp.mockResolvedValue({ data: {}, error: null, needsEmailConfirmation: false })
+    renderRegister()
+    fillStep1()
+    fillIndividual()
+    fireEvent.click(screen.getByRole('button', { name: 'Join as individual' }))
+    await waitFor(() => expect(mockNavigate).toHaveBeenCalledWith('/feed'))
+  })
+
+  it('Back returns to step 1 with the answers kept', () => {
+    renderRegister()
+    fillStep1()
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }))
+    expect(screen.queryByRole('heading', { name: 'About you' })).not.toBeInTheDocument()
+    expect(screen.getByLabelText('Username')).toHaveValue('alice')
+  })
+
+  it('shows a sign-up error back on step 1', async () => {
+    mockSignUp.mockResolvedValue({ error: { message: 'That username is already taken.' } })
+    renderRegister()
+    fillStep1()
+    fillIndividual()
+    fireEvent.click(screen.getByRole('button', { name: 'Join as individual' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('That username is already taken.')
+    expect(screen.getByRole('button', { name: 'Continue' })).toBeInTheDocument()
+  })
+})
+
+describe('Create account: step 2, Organization', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    mockSignUp.mockResolvedValue({ data: {}, error: null, needsEmailConfirmation: true })
+  })
+
+  it('asks for the organization details and sends them', async () => {
+    renderRegister()
+    fireEvent.click(screen.getByRole('radio', { name: /Organization/ }))
+    fillStep1({ username: 'bob', email: 'bob@news.org' })
+    expect(screen.getByRole('heading', { name: 'About your organization' })).toBeInTheDocument()
+    expect(screen.getByText('You can use MINT as an individual while we review it.')).toBeInTheDocument()
+
+    fireEvent.change(screen.getByLabelText('Organization name'), { target: { value: 'City News' } })
+    fireEvent.change(screen.getByLabelText('Organization type'), { target: { value: 'News outlet' } })
+    fireEvent.change(screen.getByLabelText('Website'), { target: { value: 'citynews.org' } })
+    fireEvent.change(screen.getByLabelText('Country / region'), { target: { value: 'GB' } })
+    fireEvent.change(screen.getByLabelText('Your name'), { target: { value: 'Bob Lee' } })
+    fireEvent.change(screen.getByLabelText('Your role (e.g. Editor)'), { target: { value: 'Editor' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Request organization access' }))
+
+    await waitFor(() => expect(mockSignUp).toHaveBeenCalledWith('bob@news.org', 'password123', 'bob', 'reporter', {
+      org_name: 'City News', org_type: 'News outlet', website: 'citynews.org', country: 'GB', contact_name: 'Bob Lee', contact_role: 'Editor',
+    }))
+  })
+
+  it('checks the website looks like a website', () => {
+    renderRegister()
+    fireEvent.click(screen.getByRole('radio', { name: /Organization/ }))
+    fillStep1({ username: 'bob', email: 'bob@news.org' })
+    fireEvent.change(screen.getByLabelText('Website'), { target: { value: 'not a site' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Request organization access' }))
+    expect(screen.getByText('Enter the website, e.g. example.org')).toBeInTheDocument()
   })
 })

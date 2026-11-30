@@ -126,6 +126,24 @@ describe('useAuth', () => {
     )
   })
 
+  it('sends the Create account details with the sign-up, trimmed, blanks and unknown keys dropped', async () => {
+    mockAuthSignUp.mockResolvedValue({ data: { user: { id: 'u1' } }, error: null })
+
+    const { result } = await setup()
+    await act(async () => {
+      await result.current.signUp('a@b.com', 'pass', 'alice', 'public', {
+        full_name: '  Alice Smith ', phone: '+919876543210', country: 'IN', birth_date: '1998-04-02',
+        website: '   ', role: 'admin', username: 'someone-else',
+      })
+    })
+
+    const data = mockAuthSignUp.mock.calls[0][0].options.data
+    expect(data).toEqual({
+      full_name: 'Alice Smith', phone: '+919876543210', country: 'IN', birth_date: '1998-04-02',
+      username: 'alice', role: 'public',
+    })
+  })
+
   // ── username check ───────────────────────────────────────────────────────
 
   it('checks the trimmed username before creating the account', async () => {
