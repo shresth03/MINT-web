@@ -12,7 +12,7 @@ function UnreadBadge({ count }) {
       style={{
         flexShrink: 0, minWidth: 18, height: 18, padding: '0 6px', borderRadius: 9,
         background: 'var(--accent)', color: 'var(--on-accent)',
-        fontFamily: 'var(--mono)', fontSize: 9, fontWeight: 700,
+        fontFamily: 'var(--mono)', fontSize: 11, fontWeight: 600,
         display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
       }}
     >
@@ -67,7 +67,7 @@ function ConversationRow({ conv, isActive, currentUserId, listOpenedAt, onOpen }
             ? <UserName user={{ username: name }} fontWeight={unread ? 700 : 600} />
             : <UserName user={other} fontWeight={unread ? 700 : 600} />}
           <div style={{
-            fontFamily: 'var(--mono)', fontSize: 9, whiteSpace: 'nowrap',
+            fontFamily: 'var(--mono)', fontSize: 11, whiteSpace: 'nowrap',
             color: unread ? 'var(--accent)' : 'var(--muted)', fontWeight: unread ? 700 : 400,
           }}>
             <TimeStamp value={conv.last_message_at} compact />
@@ -163,10 +163,10 @@ export default function ConversationList({ conversations, loading, activeConvId,
       <style>{ARRIVED_CSS}</style>
       <div style={{
         padding: 16, borderBottom: '1px solid var(--border)',
-        fontFamily: 'var(--mono)', fontSize: 10,
-        letterSpacing: 2, color: 'var(--muted)', flexShrink: 0,
+        fontFamily: 'var(--mono)', fontSize: 12,
+        letterSpacing: 0.3, color: 'var(--muted)', flexShrink: 0,
       }}>
-        CONVERSATIONS
+        Conversations
         {listUnread > 0 && (
           <> · <span style={{ color: 'var(--accent)', fontWeight: 700 }}>{listUnread} UNREAD</span></>
         )}
@@ -174,15 +174,15 @@ export default function ConversationList({ conversations, loading, activeConvId,
       {conversations.length > 0 && <ConversationSearch value={query} onChange={setQuery} />}
       <div style={{ flex: 1, overflowY: 'auto' }}>
         {loading ? (
-          <div style={{ padding: 20, fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)' }}>
-            LOADING...
+          <div style={{ padding: 20, fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)' }}>
+            Loading...
           </div>
         ) : conversations.length === 0 ? (
-          <div style={{ padding: 20, fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)', lineHeight: 2 }}>
+          <div style={{ padding: 20, fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', lineHeight: 2 }}>
             No conversations yet.<br />Visit a channel profile and click Message.
           </div>
         ) : shown.length === 0 ? (
-          <div style={{ padding: 20, fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)', lineHeight: 2 }}>
+          <div style={{ padding: 20, fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', lineHeight: 2 }}>
             No conversations match “{query.trim()}”.
           </div>
         ) : shown.map(conv => (

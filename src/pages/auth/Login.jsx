@@ -88,9 +88,9 @@ export default function Login() {
         {!showReset ? (
           <>
             <div style={{
-              fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 2,
+              fontFamily: 'var(--mono)', fontSize: 12, letterSpacing: 0.3,
               color: 'var(--muted)', textAlign: 'center',
-              marginBottom: 28, textTransform: 'uppercase',
+              marginBottom: 28,
             }}>
               Sign in to your account
             </div>
@@ -123,13 +123,13 @@ export default function Login() {
                 width: '100%', padding: 11, marginTop: 4,
                 background: loading ? 'var(--border)' : 'var(--accent)',
                 color: loading ? 'var(--muted)' : 'var(--on-accent)',
-                fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 700,
-                letterSpacing: 1, border: 'none', borderRadius: 4,
+                fontFamily: 'var(--mono)', fontSize: 13, fontWeight: 600,
+                letterSpacing: 0.3, border: 'none', borderRadius: 4,
                 cursor: loading ? 'not-allowed' : 'pointer',
                 transition: 'background 0.15s',
               }}
             >
-              {loading ? 'SIGNING IN...' : 'SIGN IN'}
+              {loading ? 'Signing in...' : 'Sign in'}
             </button>
 
             <div style={{ textAlign: 'center', marginTop: 16 }}>
@@ -137,8 +137,8 @@ export default function Login() {
                 onClick={() => { setShowReset(true); setError('') }}
                 style={{
                   background: 'none', border: 'none', color: 'var(--muted)',
-                  fontFamily: 'var(--mono)', fontSize: 10, cursor: 'pointer',
-                  letterSpacing: 1, textDecoration: 'underline',
+                  fontFamily: 'var(--mono)', fontSize: 12, cursor: 'pointer',
+                  letterSpacing: 0.3, textDecoration: 'underline',
                 }}
               >
                 Forgot password?
@@ -155,9 +155,9 @@ export default function Login() {
         ) : (
           <>
             <div style={{
-              fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 2,
+              fontFamily: 'var(--mono)', fontSize: 12, letterSpacing: 0.3,
               color: 'var(--muted)', textAlign: 'center',
-              marginBottom: 24, textTransform: 'uppercase',
+              marginBottom: 24,
             }}>
               Reset your password
             </div>
@@ -192,12 +192,12 @@ export default function Login() {
                     width: '100%', padding: 11,
                     background: resetLoading ? 'var(--border)' : 'var(--accent)',
                     color: resetLoading ? 'var(--muted)' : 'var(--on-accent)',
-                    fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 700,
-                    letterSpacing: 1, border: 'none', borderRadius: 4,
+                    fontFamily: 'var(--mono)', fontSize: 13, fontWeight: 600,
+                    letterSpacing: 0.3, border: 'none', borderRadius: 4,
                     cursor: resetLoading ? 'not-allowed' : 'pointer',
                   }}
                 >
-                  {resetLoading ? 'SENDING...' : 'SEND RESET LINK'}
+                  {resetLoading ? 'Sending...' : 'Send reset link'}
                 </button>
               </>
             )}
@@ -207,8 +207,8 @@ export default function Login() {
                 onClick={() => { setShowReset(false); setResetSent(false); setError('') }}
                 style={{
                   background: 'none', border: 'none', color: 'var(--muted)',
-                  fontFamily: 'var(--mono)', fontSize: 10, cursor: 'pointer',
-                  letterSpacing: 1, textDecoration: 'underline',
+                  fontFamily: 'var(--mono)', fontSize: 12, cursor: 'pointer',
+                  letterSpacing: 0.3, textDecoration: 'underline',
                 }}
               >
                 ← Back to sign in

@@ -76,7 +76,7 @@ export default function PostPoll({ poll, onVote }) {
             }} />
             <span style={{ position: 'relative', flex: 1 }}>{o.label}</span>
             {mine && <Check size={14} style={{ position: 'relative', color: 'var(--accent)' }} />}
-            <span style={{ position: 'relative', fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)' }}>
+            <span style={{ position: 'relative', fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)' }}>
               {pct}%
             </span>
           </div>
@@ -84,9 +84,9 @@ export default function PostPoll({ poll, onVote }) {
       })}
 
       {error && (
-        <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--accent2)' }}>⚠ {error}</div>
+        <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--accent2)' }}>⚠ {error}</div>
       )}
-      <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)' }}>
+      <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)' }}>
         {total} {total === 1 ? 'vote' : 'votes'} · {closed ? 'Final results' : left}
       </div>
     </div>

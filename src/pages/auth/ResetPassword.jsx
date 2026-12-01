@@ -111,9 +111,9 @@ const handleSubmit = async () => {
     if (ready === false) return (
       <>
         <div style={{
-          fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 700,
-          letterSpacing: 2, color: 'var(--text)', textAlign: 'center',
-          marginBottom: 12, textTransform: 'uppercase',
+          fontFamily: 'var(--mono)', fontSize: 13, fontWeight: 600,
+          letterSpacing: 0.3, color: 'var(--text)', textAlign: 'center',
+          marginBottom: 12,
         }}>
           Link expired or invalid
         </div>
@@ -126,8 +126,8 @@ const handleSubmit = async () => {
         </div>
         <Link to="/login" style={{
           display: 'block', textAlign: 'center',
-          fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--accent)',
-          textDecoration: 'none', letterSpacing: 1,
+          fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--accent)',
+          textDecoration: 'none', letterSpacing: 0.3,
         }}>
           ← Back to sign in
         </Link>
@@ -170,9 +170,9 @@ const handleSubmit = async () => {
           <CheckCircle size={24} style={{ color: 'var(--verified)' }} />
         </div>
         <div className="rp-success-text" style={{
-          fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 700,
-          letterSpacing: 2, color: 'var(--text)', textAlign: 'center',
-          marginBottom: 10, textTransform: 'uppercase',
+          fontFamily: 'var(--mono)', fontSize: 13, fontWeight: 600,
+          letterSpacing: 0.3, color: 'var(--text)', textAlign: 'center',
+          marginBottom: 10,
         }}>
           Password updated
         </div>
@@ -195,9 +195,9 @@ const handleSubmit = async () => {
         </div>
 
         <div style={{
-          fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 2,
+          fontFamily: 'var(--mono)', fontSize: 12, letterSpacing: 0.3,
           color: 'var(--muted)', textAlign: 'center',
-          marginBottom: 24, textTransform: 'uppercase',
+          marginBottom: 24,
         }}>
           Set a new password
         </div>
@@ -241,19 +241,19 @@ const handleSubmit = async () => {
             width: '100%', padding: 11,
             background: loading ? 'var(--border)' : 'var(--accent)',
             color: loading ? 'var(--muted)' : 'var(--on-accent)',
-            fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 700,
-            letterSpacing: 1, border: 'none', borderRadius: 4,
+            fontFamily: 'var(--mono)', fontSize: 13, fontWeight: 600,
+            letterSpacing: 0.3, border: 'none', borderRadius: 4,
             cursor: loading ? 'not-allowed' : 'pointer',
             transition: 'background 0.15s',
           }}
         >
-          {loading ? 'UPDATING...' : 'UPDATE PASSWORD'}
+          {loading ? 'Updating...' : 'Update password'}
         </button>
 
         <div style={{ textAlign: 'center', marginTop: 16 }}>
           <Link to="/login" style={{
-            fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)',
-            textDecoration: 'underline', letterSpacing: 1,
+            fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)',
+            textDecoration: 'underline', letterSpacing: 0.3,
           }}>
             ← Back to sign in
           </Link>

@@ -21,22 +21,22 @@ export default function ChannelPage() {
   const { getOrCreateConversation } = useMessages()
 
   if (loading) return (
-    <PageShell title="CHANNEL">
+    <PageShell title="Channel">
       <div style={{
         padding: 40, textAlign: 'center',
-        fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)'
+        fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)'
       }}>
-        LOADING CHANNEL...
+        Loading channel...
       </div>
     </PageShell>
   )
 
   if (!channel) return (
-    <PageShell title="CHANNEL">
+    <PageShell title="Channel">
       <div style={{ textAlign: 'center', padding: '80px 24px' }}>
         <Inbox size={32} style={{ marginBottom: 16, color: 'var(--border)' }} />
-        <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', letterSpacing: 2 }}>
-          CHANNEL NOT FOUND
+        <div style={{ fontFamily: 'var(--mono)', fontSize: 13, color: 'var(--muted)', letterSpacing: 0.3 }}>
+          Channel not found
         </div>
         <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 8, fontFamily: 'var(--sans)' }}>
           @{username} does not exist
@@ -49,7 +49,7 @@ export default function ChannelPage() {
   const score = channel.score || 0
 
   return (
-    <PageShell title="CHANNEL">
+    <PageShell title="Channel">
       <div style={{ maxWidth: 800, margin: '0 auto', padding: '32px 24px' }}>
 
         {/* Header Card */}
@@ -63,7 +63,7 @@ export default function ChannelPage() {
               width: 72, height: 72, borderRadius: '50%',
               background: 'var(--accent)', display: 'flex',
               alignItems: 'center', justifyContent: 'center',
-              fontSize: 28, fontWeight: 700, color: 'var(--on-accent)',
+              fontSize: 28, fontWeight: 600, color: 'var(--on-accent)',
               border: '2px solid var(--border)', flexShrink: 0,
               fontFamily: 'var(--mono)'
             }}>
@@ -76,7 +76,7 @@ export default function ChannelPage() {
                   <BadgeCheck size={18} style={{ color: 'var(--verified)', marginLeft: 8 }} />
                 )}
               </div>
-              <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)', marginBottom: 8 }}>
+              <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', marginBottom: 8 }}>
                 @{channel.username}
               </div>
               <span style={{
@@ -94,10 +94,10 @@ export default function ChannelPage() {
                   : 'var(--border)'}`
               }}>
                 {channel.role === 'osint'
-                  ? <><BadgeCheck size={11} style={{display:'inline',verticalAlign:'middle',marginRight:4}} />VERIFIED OSINT</>
+                  ? <><BadgeCheck size={11} style={{display:'inline',verticalAlign:'middle',marginRight:4}} />Verified source</>
                   : channel.role === 'admin'
                   ? <><ShieldAlert size={11} style={{display:'inline',verticalAlign:'middle',marginRight:4}} />ADMIN</>
-                  : <><CircleDot size={11} style={{display:'inline',verticalAlign:'middle',marginRight:4}} />PUBLIC USER</>
+                  : <><CircleDot size={11} style={{display:'inline',verticalAlign:'middle',marginRight:4}} />{channel.role === 'reporter' ? 'Organization' : 'Individual'}</>
                 }
               </span>
             </div>
@@ -110,16 +110,16 @@ export default function ChannelPage() {
                 onClick={toggleFollow}
                 style={{
                   padding: '8px 24px', borderRadius: 6,
-                  fontFamily: 'var(--mono)', fontSize: 11, fontWeight: 700,
-                  letterSpacing: 1, cursor: 'pointer', transition: 'all 0.15s',
+                  fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600,
+                  letterSpacing: 0.3, cursor: 'pointer', transition: 'all 0.15s',
                   border: '1px solid var(--accent)',
                   background: following ? 'var(--accent)' : 'transparent',
                   color: following ? 'var(--on-accent)' : 'var(--accent)',
                 }}
               >
                 {following
-                  ? <><UserCheck size={12} style={{display:'inline',verticalAlign:'middle',marginRight:4}} />FOLLOWING</>
-                  : <><UserPlus size={12} style={{display:'inline',verticalAlign:'middle',marginRight:4}} />FOLLOW</>
+                  ? <><UserCheck size={12} style={{display:'inline',verticalAlign:'middle',marginRight:4}} />Following</>
+                  : <><UserPlus size={12} style={{display:'inline',verticalAlign:'middle',marginRight:4}} />Follow</>
                 }
               </button>
               <button
@@ -129,8 +129,8 @@ export default function ChannelPage() {
                 }}
                 style={{
                   padding: '8px 24px', borderRadius: 6,
-                  fontFamily: 'var(--mono)', fontSize: 11, fontWeight: 700,
-                  letterSpacing: 1, cursor: 'pointer', transition: 'all 0.15s',
+                  fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600,
+                  letterSpacing: 0.3, cursor: 'pointer', transition: 'all 0.15s',
                   border: '1px solid var(--border)',
                   background: 'transparent', color: 'var(--muted)',
                 }}
@@ -145,13 +145,13 @@ export default function ChannelPage() {
                 onClick={() => navigate('/profile')}
                 style={{
                   padding: '8px 24px', borderRadius: 6,
-                  fontFamily: 'var(--mono)', fontSize: 11, fontWeight: 700,
-                  letterSpacing: 1, cursor: 'pointer', transition: 'all 0.15s',
+                  fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600,
+                  letterSpacing: 0.3, cursor: 'pointer', transition: 'all 0.15s',
                   border: '1px solid var(--accent)',
                   background: 'transparent', color: 'var(--accent)',
                 }}
               >
-                EDIT PROFILE
+                Edit profile
               </button>
             </div>
           )}
@@ -178,10 +178,10 @@ export default function ChannelPage() {
                   background: 'var(--surface2)', border: '1px solid var(--border)',
                   borderRadius: 8, padding: 14, textAlign: 'center'
                 }}>
-                  <div style={{ fontFamily: 'var(--mono)', fontSize: 22, fontWeight: 700, color: 'var(--accent)' }}>
+                  <div style={{ fontFamily: 'var(--mono)', fontSize: 22, fontWeight: 600, color: 'var(--accent)' }}>
                     {s.num}
                   </div>
-                  <div style={{ fontSize: 10, color: 'var(--muted)', marginTop: 4, fontFamily: 'var(--mono)', letterSpacing: 1 }}>
+                  <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 4, fontFamily: 'var(--mono)', letterSpacing: 0.3 }}>
                     {s.lbl}
                   </div>
                 </div>
@@ -192,11 +192,11 @@ export default function ChannelPage() {
           {/* Credibility breakdown */}
           {channel.role === 'osint' && (
             <div style={{ marginTop: 20 }}>
-              <div style={{ fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: 2, color: 'var(--muted)', marginBottom: 12 }}>
-                CREDIBILITY BREAKDOWN
+              <div style={{ fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 0.3, color: 'var(--muted)', marginBottom: 12 }}>
+                Credibility breakdown
               </div>
               {credLoading ? (
-                <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)' }}>LOADING...</div>
+                <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)' }}>Loading...</div>
               ) : breakdown ? (
                 <>
                   {[
@@ -237,7 +237,7 @@ export default function ChannelPage() {
                     },
                   ].map(s => (
                     <div key={s.label} style={{ marginBottom: 10 }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)', marginBottom: 4 }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', marginBottom: 4 }}>
                         <span>{s.label}</span>
                         <span style={{ color: s.color }}>{s.display}</span>
                       </div>
@@ -247,18 +247,18 @@ export default function ChannelPage() {
                     </div>
                   ))}
                   {(breakdown.falseClaims ?? 0) > 0 && (
-                    <div style={{ marginTop: 8, padding: '6px 10px', background: 'rgba(232,72,72,0.08)', border: '1px solid rgba(232,72,72,0.2)', borderRadius: 4, fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--accent2)' }}>
+                    <div style={{ marginTop: 8, padding: '6px 10px', background: 'rgba(232,72,72,0.08)', border: '1px solid rgba(232,72,72,0.2)', borderRadius: 4, fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--accent2)' }}>
                       ⚠ {breakdown.falseClaims} false claim{breakdown.falseClaims !== 1 ? 's' : ''} on record
                     </div>
                   )}
                   {(breakdown.positiveReactions ?? 0) > 0 && (
-                    <div style={{ marginTop: 6, padding: '6px 10px', background: 'rgba(48,216,128,0.06)', border: '1px solid rgba(48,216,128,0.2)', borderRadius: 4, fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--verified)' }}>
+                    <div style={{ marginTop: 6, padding: '6px 10px', background: 'rgba(48,216,128,0.06)', border: '1px solid rgba(48,216,128,0.2)', borderRadius: 4, fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--verified)' }}>
                       <Check size={10} style={{display:'inline',verticalAlign:'middle',marginRight:4}} />{breakdown.positiveReactions} verified/confirmed reaction{breakdown.positiveReactions !== 1 ? 's' : ''}
                     </div>
                   )}
                 </>
               ) : (
-                <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)' }}>
+                <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)' }}>
                   No credibility data yet — score builds as claims are resolved.
                 </div>
               )}
@@ -292,7 +292,7 @@ export default function ChannelPage() {
         {/* Posts tab */}
         {tab === 'posts' && (
           posts.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: 32, fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)' }}>
+            <div style={{ textAlign: 'center', padding: 32, fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)' }}>
               No posts yet.
             </div>
           ) : posts.map(post => (
@@ -307,13 +307,13 @@ export default function ChannelPage() {
               <div style={{ fontSize: 13, lineHeight: 1.6, marginBottom: 10, color: 'var(--text)', fontFamily: 'var(--sans)' }}>
                 {post.body}
               </div>
-              <div style={{ display: 'flex', gap: 12, fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)' }}>
+              <div style={{ display: 'flex', gap: 12, fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)' }}>
                 <span><TimeStamp value={post.created_at} /></span>
                 <span style={{display:'flex',alignItems:'center',gap:3}}><Heart size={11} /> {post.likes || 0}</span>
                 <span style={{display:'flex',alignItems:'center',gap:3}}><MessageCircle size={11} /> {post.reply_count || 0}</span>
                 <span style={{display:'flex',alignItems:'center',gap:3}}><Repeat2 size={11} /> {post.repost_count || 0}</span>
                 {post.tag && (
-                  <span style={{ fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: 1, padding: '2px 8px', borderRadius: 10, border: '1px solid var(--border)', color: 'var(--muted)' }}>
+                  <span style={{ fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 0.3, padding: '2px 8px', borderRadius: 10, border: '1px solid var(--border)', color: 'var(--muted)' }}>
                     {post.tag}
                   </span>
                 )}
@@ -325,7 +325,7 @@ export default function ChannelPage() {
         {/* Stories tab */}
         {tab === 'stories' && (
           stories.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: 32, fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)' }}>
+            <div style={{ textAlign: 'center', padding: 32, fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)' }}>
               No intel stories contributed yet.
             </div>
           ) : stories.map(story => (
@@ -342,24 +342,24 @@ export default function ChannelPage() {
             >
               <div style={{ display: 'flex', gap: 8, marginBottom: 8, flexWrap: 'wrap' }}>
                 {story.is_breaking && (
-                  <span style={{ fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: 1, padding: '2px 8px', borderRadius: 10, border: '1px solid var(--accent2)', color: 'var(--accent2)' }}>
+                  <span style={{ fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 0.3, padding: '2px 8px', borderRadius: 10, border: '1px solid var(--accent2)', color: 'var(--accent2)' }}>
                     BREAKING
                   </span>
                 )}
-                <span style={{ fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: 1, padding: '2px 8px', borderRadius: 10, border: '1px solid var(--border)', color: 'var(--muted)' }}>
+                <span style={{ fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 0.3, padding: '2px 8px', borderRadius: 10, border: '1px solid var(--border)', color: 'var(--muted)' }}>
                   {story.tag}
                 </span>
-                <span style={{ fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: 1, padding: '2px 8px', borderRadius: 10, border: '1px solid var(--border)', color: 'var(--muted)' }}>
+                <span style={{ fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 0.3, padding: '2px 8px', borderRadius: 10, border: '1px solid var(--border)', color: 'var(--muted)' }}>
                   {story.region}
                 </span>
-                <span style={{ marginLeft: 'auto', fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--accent)' }}>
+                <span style={{ marginLeft: 'auto', fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--accent)' }}>
                   {story.confidence}% confidence
                 </span>
               </div>
               <div style={{ fontSize: 14, fontWeight: 600, lineHeight: 1.4, color: 'var(--text)', fontFamily: 'var(--sans)' }}>
                 {story.headline}
               </div>
-              <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)', marginTop: 8 }}>
+              <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', marginTop: 8 }}>
                 <TimeStamp value={story.created_at} />
               </div>
             </div>

@@ -14,7 +14,7 @@ function LiveBadge() {
       display: 'inline-flex', alignItems: 'center', gap: 4,
       padding: '3px 8px', borderRadius: 3,
       background: 'rgba(232,72,72,0.15)', border: '1px solid rgba(232,72,72,0.5)',
-      fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: 1, color: '#e84848',
+      fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 0.3, color: '#e84848',
     }}>
       <span style={{
         width: 6, height: 6, borderRadius: '50%', background: '#e84848',
@@ -48,17 +48,17 @@ function StreamRoom({ stream, onEnd, isHost }) {
             }}>
               {stream.users?.username?.[0]?.toUpperCase() || '?'}
             </div>
-            <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)' }}>
+            <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)' }}>
               Live broadcast in progress
             </div>
-            <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)', opacity: 0.5 }}>
+            <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', opacity: 0.5 }}>
               Video streaming coming soon
             </div>
           </>
         ) : (
           <>
             <div style={{ fontSize: 32, color: 'var(--muted)' }}>◷</div>
-            <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)' }}>
+            <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)' }}>
               Scheduled — not yet live
             </div>
           </>
@@ -70,7 +70,7 @@ function StreamRoom({ stream, onEnd, isHost }) {
         </div>
         <div style={{ position: 'absolute', top: 10, right: 10 }}>
           <span style={{
-            fontFamily: 'var(--mono)', fontSize: 9, padding: '3px 8px',
+            fontFamily: 'var(--mono)', fontSize: 11, padding: '3px 8px',
             background: 'rgba(0,0,0,0.6)', border: '1px solid var(--border)',
             borderRadius: 3, color: 'var(--text)',
           }}>
@@ -90,13 +90,13 @@ function StreamRoom({ stream, onEnd, isHost }) {
           </div>
         )}
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <span style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--accent)' }}>
+          <span style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--accent)' }}>
             @{stream.users?.username}
           </span>
           {stream.users?.role === 'osint' && <span style={{ color: 'var(--verified)', fontSize: 10, display:'flex', alignItems:'center', gap:3 }}><BadgeCheck size={10} /> OSINT</span>}
           {stream.users?.role === 'reporter' && <span style={{ color: 'var(--accent)', fontSize: 10, display:'flex', alignItems:'center', gap:3 }}><PenLine size={10} /> REPORTER</span>}
           {stream.started_at && (
-            <span style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--muted)', marginLeft: 'auto' }}>
+            <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)', marginLeft: 'auto' }}>
               Started <TimeStamp value={stream.started_at} />
             </span>
           )}
@@ -110,7 +110,7 @@ function StreamRoom({ stream, onEnd, isHost }) {
                 style={{
                   padding: '7px 16px', background: '#e84848', color: '#fff',
                   border: 'none', borderRadius: 4, fontFamily: 'var(--mono)',
-                  fontSize: 10, fontWeight: 700, letterSpacing: 1, cursor: 'pointer',
+                  fontSize: 12, fontWeight: 600, letterSpacing: 0.3, cursor: 'pointer',
                 }}
               >
                 <Play size={11} style={{display:'inline',verticalAlign:'middle',marginRight:5}} /> GO LIVE
@@ -122,7 +122,7 @@ function StreamRoom({ stream, onEnd, isHost }) {
                 style={{
                   padding: '7px 16px', background: 'var(--surface2)',
                   color: 'var(--muted)', border: '1px solid var(--border)',
-                  borderRadius: 4, fontFamily: 'var(--mono)', fontSize: 10, cursor: 'pointer',
+                  borderRadius: 4, fontFamily: 'var(--mono)', fontSize: 12, cursor: 'pointer',
                 }}
               >
                 ■ END STREAM
@@ -157,7 +157,7 @@ function CreateStreamModal({ onClose, onCreate }) {
         background: 'var(--surface)', border: '1px solid var(--border)',
         borderRadius: 10, padding: 28, width: 420, maxWidth: '92vw',
       }}>
-        <div style={{ fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 700, letterSpacing: 1, color: 'var(--text)', marginBottom: 20 }}>
+        <div style={{ fontFamily: 'var(--mono)', fontSize: 13, fontWeight: 600, letterSpacing: 0.3, color: 'var(--text)', marginBottom: 20 }}>
           <Play size={11} style={{display:'inline',verticalAlign:'middle',marginRight:5}} /> CREATE BROADCAST
         </div>
         <input
@@ -192,15 +192,15 @@ function CreateStreamModal({ onClose, onCreate }) {
           <button onClick={onClose} style={{
             flex: 1, padding: '9px 0', background: 'transparent',
             border: '1px solid var(--border)', borderRadius: 4,
-            fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)', cursor: 'pointer',
-          }}>CANCEL</button>
+            fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', cursor: 'pointer',
+          }}>Cancel</button>
           <button onClick={handleCreate} disabled={!title.trim() || creating} style={{
             flex: 2, padding: '9px 0', background: 'var(--accent)', color: 'var(--on-accent)',
             border: 'none', borderRadius: 4, fontFamily: 'var(--mono)',
-            fontSize: 10, fontWeight: 700, cursor: !title.trim() ? 'not-allowed' : 'pointer',
+            fontSize: 12, fontWeight: 600, cursor: !title.trim() ? 'not-allowed' : 'pointer',
             opacity: !title.trim() ? 0.5 : 1,
           }}>
-            {creating ? 'CREATING...' : 'CREATE BROADCAST'}
+            {creating ? 'Creating...' : 'Create broadcast'}
           </button>
         </div>
       </div>
@@ -233,16 +233,16 @@ function StreamCard({ stream }) {
         <div style={{ position: 'absolute', top: 8, left: 8 }}>
           {stream.status === 'live' ? <LiveBadge /> : (
             <span style={{
-              fontFamily: 'var(--mono)', fontSize: 9, padding: '2px 8px',
+              fontFamily: 'var(--mono)', fontSize: 11, padding: '2px 8px',
               background: 'rgba(0,0,0,0.6)', border: '1px solid var(--border)',
               borderRadius: 3, color: 'var(--muted)',
-            }}>SCHEDULED</span>
+            }}>Scheduled</span>
           )}
         </div>
         {stream.viewer_count > 0 && (
           <div style={{ position: 'absolute', top: 8, right: 8 }}>
             <span style={{
-              fontFamily: 'var(--mono)', fontSize: 9, padding: '2px 8px',
+              fontFamily: 'var(--mono)', fontSize: 11, padding: '2px 8px',
               background: 'rgba(0,0,0,0.6)', border: '1px solid var(--border)',
               borderRadius: 3, color: 'var(--text)',
             }}>👁 {stream.viewer_count}</span>
@@ -253,7 +253,7 @@ function StreamCard({ stream }) {
         <div style={{ fontFamily: 'var(--sans)', fontSize: 13, fontWeight: 600, color: 'var(--text)', marginBottom: 4 }}>
           {stream.title}
         </div>
-        <div style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--accent)' }}>
+        <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--accent)' }}>
           @{stream.users?.username}
           {stream.users?.role === 'osint' && <BadgeCheck size={11} style={{ color: 'var(--verified)', marginLeft: 4 }} />}
         </div>
@@ -293,11 +293,11 @@ export default function LivePage() {
         {/* Header */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 28 }}>
           <div>
-            <div style={{ fontFamily: 'var(--mono)', fontSize: 20, fontWeight: 700, color: 'var(--text)', letterSpacing: 2, marginBottom: 4 }}>
+            <div style={{ fontFamily: 'var(--mono)', fontSize: 20, fontWeight: 600, color: 'var(--text)', letterSpacing: 0.3, marginBottom: 4 }}>
               <Radio size={12} style={{display:'inline',verticalAlign:'middle',marginRight:5}} /> LIVE BROADCASTS
             </div>
-            <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)', letterSpacing: 1 }}>
-              Real-time intel briefings from OSINT analysts and reporters
+            <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', letterSpacing: 0.3 }}>
+              Real-time intel briefings from verified sources and organizations
             </div>
           </div>
           {canBroadcast && (
@@ -307,8 +307,8 @@ export default function LivePage() {
                 marginLeft: 'auto', padding: '9px 18px',
                 background: '#e84848', color: '#fff',
                 border: 'none', borderRadius: 4,
-                fontFamily: 'var(--mono)', fontSize: 10, fontWeight: 700,
-                letterSpacing: 1, cursor: 'pointer',
+                fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600,
+                letterSpacing: 0.3, cursor: 'pointer',
               }}
             >
               ▶ GO LIVE
@@ -333,22 +333,22 @@ export default function LivePage() {
         {!activeStream && (
           <>
             {loading ? (
-              <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)', padding: 40, textAlign: 'center' }}>
-                LOADING STREAMS...
+              <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', padding: 40, textAlign: 'center' }}>
+                Loading streams...
               </div>
             ) : streams.length === 0 ? (
               <div style={{ textAlign: 'center', padding: '60px 0' }}>
                 <Radio size={32} style={{ marginBottom: 16 }} />
-                <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', marginBottom: 8 }}>
+                <div style={{ fontFamily: 'var(--mono)', fontSize: 13, color: 'var(--muted)', marginBottom: 8 }}>
                   No live broadcasts right now
                 </div>
                 {canBroadcast && (
                   <button onClick={() => setShowCreate(true)} style={{
                     marginTop: 12, padding: '9px 20px', background: 'var(--accent)',
                     color: 'var(--on-accent)', border: 'none', borderRadius: 4,
-                    fontFamily: 'var(--mono)', fontSize: 10, fontWeight: 700, cursor: 'pointer',
+                    fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600, cursor: 'pointer',
                   }}>
-                    START THE FIRST BROADCAST
+                    Start the first broadcast
                   </button>
                 )}
               </div>
@@ -356,7 +356,7 @@ export default function LivePage() {
               <>
                 {liveStreams.length > 0 && (
                   <div style={{ marginBottom: 28 }}>
-                    <div style={{ fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: 2, color: '#e84848', marginBottom: 12 }}>
+                    <div style={{ fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 0.3, color: '#e84848', marginBottom: 12 }}>
                       <span style={{display:'inline-block',width:7,height:7,borderRadius:'50%',background:'currentColor',marginRight:5,verticalAlign:'middle'}} />LIVE NOW
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 14 }}>
@@ -371,8 +371,8 @@ export default function LivePage() {
 
                 {scheduledStreams.length > 0 && (
                   <div>
-                    <div style={{ fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: 2, color: 'var(--muted)', marginBottom: 12 }}>
-                      ◷ SCHEDULED
+                    <div style={{ fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 0.3, color: 'var(--muted)', marginBottom: 12 }}>
+                      ◷ Scheduled
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 14 }}>
                       {scheduledStreams.map(s => (

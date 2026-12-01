@@ -14,7 +14,6 @@ import MessagesPage from './pages/social/MessagesPage'
 import FeedbackPage from './pages/support/FeedbackPage'
 import ArticlesPage from './pages/feed/ArticlesPage'
 import LivePage from './pages/feed/LivePage'
-import ReelsPage from './pages/feed/ReelsPage'
 import HomePage from './pages/home/HomePage'
 import SettingsPage from './pages/account/SettingsPage'
 
@@ -64,7 +63,6 @@ export default function App() {
       <Route path="/feedback" element={<FeedbackPage />} />
       <Route path="/articles" element={<ProtectedRoute><ArticlesPage /></ProtectedRoute>} />
       <Route path="/live" element={<ProtectedRoute><LivePage /></ProtectedRoute>} />
-      <Route path="/reels" element={<ProtectedRoute><ReelsPage /></ProtectedRoute>} />
       <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
     </Routes>
   )

@@ -58,7 +58,7 @@ export default function PostAttachments({ attachments }) {
           return (
             <div key={a.id} style={{ ...frame, padding: '8px 10px', background: 'var(--surface2)' }}>
               {a.file_name && (
-                <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)', marginBottom: 6 }}>
+                <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', marginBottom: 6 }}>
                   {a.file_name}
                 </div>
               )}
@@ -83,7 +83,7 @@ export default function PostAttachments({ attachments }) {
             <span style={{ fontSize: 13, fontFamily: 'var(--sans)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', flex: 1 }}>
               {a.file_name || 'File'}
             </span>
-            <span style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)', flexShrink: 0 }}>
+            <span style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', flexShrink: 0 }}>
               {formatBytes(a.size_bytes)}
             </span>
           </a>

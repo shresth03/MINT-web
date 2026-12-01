@@ -10,6 +10,19 @@ const ACTIVITY_EVENTS = ['mousemove', 'mousedown', 'keydown', 'scroll', 'touchst
 const ACTIVITY_WRITE_EVERY_MS = 5 * 1000
 const IDLE_CHECK_EVERY_MS = 30 * 1000
 
+
+const DETAIL_KEYS = ['full_name', 'phone', 'country', 'birth_date', 'org_name', 'org_type', 'website', 'contact_name', 'contact_role']
+
+/** Trimmed, known keys only, blanks dropped. */
+function cleanDetails(details) {
+  const out = {}
+  for (const k of DETAIL_KEYS) {
+    const v = typeof details?.[k] === 'string' ? details[k].trim() : ''
+    if (v) out[k] = v
+  }
+  return out
+}
+
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -82,7 +95,10 @@ export function AuthProvider({ children }) {
     }
   }, [user])
 
-  const signUp = async (email, password, username, role = 'public') => {
+  // `details` are the step 2 answers from Create account (full_name, phone,
+  // country, birth_date, org_name, org_type, website, contact_name,
+  // contact_role). They ride along in the auth metadata, same keys as the app.
+  const signUp = async (email, password, username, role = 'public', details = {}) => {
     const normalizedUsername = username.trim()
 
     // A taken username makes the profile trigger fail, which surfaces as a
@@ -105,6 +121,7 @@ export function AuthProvider({ children }) {
         emailRedirectTo: `${window.location.origin}/`,
         // Pass the extra data here so the trigger can read it!
         data: {
+          ...cleanDetails(details),
           username: normalizedUsername,
           role: ['public', 'reporter'].includes(role) ? role : 'public'
         }

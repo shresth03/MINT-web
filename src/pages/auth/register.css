@@ -1,0 +1,57 @@
+/* Create account, in two steps like the app. Uses the homepage's card, field
+   and button styles (home.css); this file adds the account cards, selects and
+   the step 2 panel that slides up inside the card. */
+
+.mr-page { min-height: 100vh; display: grid; place-items: center; padding: 32px max(16px, env(safe-area-inset-left)); box-sizing: border-box; }
+.mr-card { position: relative; width: 100%; max-width: 460px; min-height: 640px; overflow: hidden; justify-self: center; }
+.mr-card .mh-logo { width: 150px; margin: 0 auto 22px; }
+.mr-title { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 18px; text-align: center; }
+
+.mr-step1 { transition: opacity 0.3s, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.mr-card.s2 .mr-step1 { opacity: 0.25; transform: scale(0.97); pointer-events: none; }
+
+.mr-roles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.mr-role { all: unset; box-sizing: border-box; cursor: pointer; border: 1px solid var(--border); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 4px; transition: all 0.15s; }
+.mr-role b { font-size: 15px; }
+.mr-role span { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+.mr-role.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--active-bg); }
+.mr-role.on b { color: var(--accent); }
+.mr-role:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.mr-card .mh-fld input { padding-right: 16px; }
+.mr-card .mh-fld.pw input { padding-right: 64px; }
+.mr-card .mh-fld select {
+  width: 100%; box-sizing: border-box; font: 500 16px var(--sans); color: var(--text);
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 14px;
+  padding: 26px 40px 10px 16px; outline: none; appearance: none; cursor: pointer;
+}
+.mr-card .mh-fld select:focus { border-color: var(--accent); background: var(--bg); }
+.mr-card .mh-fld.sel::after { content: ''; position: absolute; right: 18px; top: 50%; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+/* Selects and dates always show their label small at the top. */
+.mr-card .mh-fld.sel span, .mr-card .mh-fld.date span { top: 8px; font-size: 12px; font-weight: 600; }
+.mr-card .mh-fld.date input { padding-right: 16px; min-height: 58px; }
+.mr-row { display: grid; grid-template-columns: 124px 1fr; gap: 10px; }
+.mr-err { margin: -6px 0 0 4px; font-size: 12.5px; color: var(--accent); }
+.mr-foot { text-align: center; font-size: 14px; color: var(--muted); margin-top: 16px; }
+.mr-foot a { color: var(--accent); font-weight: 600; text-decoration: none; }
+
+.mr-step2 {
+  position: absolute; inset: 0; background: var(--bg); padding: 22px 32px 28px; overflow-y: auto;
+  transform: translateY(100%); transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); visibility: hidden;
+}
+.mr-card.s2 .mr-step2 { transform: none; visibility: visible; }
+.mr-grab { width: 40px; height: 5px; border-radius: 3px; background: var(--border); margin: 0 auto 14px; }
+.mr-back { all: unset; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; font-size: 14px; font-weight: 600; color: var(--muted); margin-bottom: 10px; }
+.mr-back:hover { color: var(--text); }
+.mr-back:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.mr-step2 h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 4px; }
+.mr-sub { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+.mr-note { font-size: 13px; color: var(--muted); text-align: center; margin: 2px 0 0; line-height: 1.45; }
+
+@media (max-width: 480px) {
+  .mr-card { padding: 28px 20px 24px; }
+  .mr-step2 { padding: 18px 20px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mr-step1, .mr-step2 { transition: none; }
+}

@@ -50,7 +50,7 @@ describe('ResetPassword', () => {
     renderPage()
     expect(screen.getByPlaceholderText('New password')).toBeInTheDocument()
     expect(screen.getByPlaceholderText('Confirm new password')).toBeInTheDocument()
-    expect(screen.getByText('UPDATE PASSWORD')).toBeInTheDocument()
+    expect(screen.getByText('Update password')).toBeInTheDocument()
   })
 
   it('shows expired state after 1500ms timeout with no recovery flag', async () => {
@@ -85,7 +85,7 @@ describe('ResetPassword', () => {
   it('validates empty password', () => {
     sessionStorage.setItem('mint_recovery', '1')
     renderPage()
-    fireEvent.click(screen.getByText('UPDATE PASSWORD'))
+    fireEvent.click(screen.getByText('Update password'))
     expect(screen.getByText('Enter a new password')).toBeInTheDocument()
   })
 
@@ -93,7 +93,7 @@ describe('ResetPassword', () => {
     sessionStorage.setItem('mint_recovery', '1')
     renderPage()
     fireEvent.change(screen.getByPlaceholderText('New password'), { target: { value: 'abc' } })
-    fireEvent.click(screen.getByText('UPDATE PASSWORD'))
+    fireEvent.click(screen.getByText('Update password'))
     expect(screen.getByText(/at least 6 characters/i)).toBeInTheDocument()
   })
 
@@ -102,7 +102,7 @@ describe('ResetPassword', () => {
     renderPage()
     fireEvent.change(screen.getByPlaceholderText('New password'), { target: { value: 'password123' } })
     fireEvent.change(screen.getByPlaceholderText('Confirm new password'), { target: { value: 'different' } })
-    fireEvent.click(screen.getByText('UPDATE PASSWORD'))
+    fireEvent.click(screen.getByText('Update password'))
     expect(screen.getByText(/Passwords do not match/i)).toBeInTheDocument()
   })
 
@@ -113,7 +113,7 @@ describe('ResetPassword', () => {
     renderPage()
     fireEvent.change(screen.getByPlaceholderText('New password'), { target: { value: 'newPass123' } })
     fireEvent.change(screen.getByPlaceholderText('Confirm new password'), { target: { value: 'newPass123' } })
-    fireEvent.click(screen.getByText('UPDATE PASSWORD'))
+    fireEvent.click(screen.getByText('Update password'))
     await waitFor(() => {
       expect(mockUpdatePassword).toHaveBeenCalledWith('newPass123')
     })
@@ -124,7 +124,7 @@ describe('ResetPassword', () => {
     renderPage()
     fireEvent.change(screen.getByPlaceholderText('New password'), { target: { value: 'newPass123' } })
     fireEvent.change(screen.getByPlaceholderText('Confirm new password'), { target: { value: 'newPass123' } })
-    fireEvent.click(screen.getByText('UPDATE PASSWORD'))
+    fireEvent.click(screen.getByText('Update password'))
     await waitFor(() => {
       expect(screen.getByText(/Password updated/i)).toBeInTheDocument()
     })
@@ -135,7 +135,7 @@ describe('ResetPassword', () => {
     renderPage()
     fireEvent.change(screen.getByPlaceholderText('New password'), { target: { value: 'newPass123' } })
     fireEvent.change(screen.getByPlaceholderText('Confirm new password'), { target: { value: 'newPass123' } })
-    fireEvent.click(screen.getByText('UPDATE PASSWORD'))
+    fireEvent.click(screen.getByText('Update password'))
     await waitFor(() => {
       expect(screen.getByText(/Password updated/i)).toBeInTheDocument()
     })
@@ -148,7 +148,7 @@ describe('ResetPassword', () => {
     renderPage()
     fireEvent.change(screen.getByPlaceholderText('New password'), { target: { value: 'newPass123' } })
     fireEvent.change(screen.getByPlaceholderText('Confirm new password'), { target: { value: 'newPass123' } })
-    fireEvent.click(screen.getByText('UPDATE PASSWORD'))
+    fireEvent.click(screen.getByText('Update password'))
     await waitFor(() => {
       expect(screen.getByText('Auth session expired')).toBeInTheDocument()
     })

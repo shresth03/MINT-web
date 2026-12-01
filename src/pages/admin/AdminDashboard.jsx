@@ -24,11 +24,11 @@ const FEATURES_META = {
 
 
 const CLAIM_LABELS = {
-  open:       { label: 'OPEN',       color: '#ff9f43' },
+  open:       { label: 'Open',       color: '#ff9f43' },
   verified:   { label: 'VERIFIED',   color: 'var(--verified)' },
-  false:      { label: 'FALSE',      color: '#ff4757' },
-  developing: { label: 'DEVELOPING', color: 'var(--accent)' },
-  reversed:   { label: 'REVERSED',   color: 'var(--warn)' },
+  false:      { label: 'False',      color: '#ff4757' },
+  developing: { label: 'Developing', color: 'var(--accent)' },
+  reversed:   { label: 'Reversed',   color: 'var(--warn)' },
 }
 
 function scoreColor(score) {
@@ -76,7 +76,7 @@ function StartingScoreChip({ userId }) {
 
   if (score === null) {
     return (
-      <span style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)' }}>
+      <span style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)' }}>
         computing…
       </span>
     )
@@ -86,11 +86,11 @@ function StartingScoreChip({ userId }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 2 }}>
       <span style={{
-        fontFamily: 'var(--mono)', fontSize: 16, fontWeight: 700, color,
+        fontFamily: 'var(--mono)', fontSize: 16, fontWeight: 600, color,
       }}>
         {score}
       </span>
-      <span style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--muted)', letterSpacing: 1 }}>
+      <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)', letterSpacing: 0.3 }}>
         {postCount} NEWS POST{postCount !== 1 ? 'S' : ''}
       </span>
     </div>
@@ -249,11 +249,11 @@ export default function AdminDashboard() {
 
   // shared styles
   const card = { background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 8, padding: '18px 20px', marginBottom: 12, transition: 'border-color 0.15s' }
-  const fieldLabel = { fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: 1, color: 'var(--muted)', textTransform: 'uppercase', marginBottom: 3 }
+  const fieldLabel = { fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 0.3, color: 'var(--muted)', marginBottom: 3 }
   const fieldValue = { fontSize: 12, color: 'var(--muted)', lineHeight: 1.5, fontFamily: 'var(--sans)' }
-  const sectionTitle = { fontFamily: 'var(--mono)', fontSize: 10, letterSpacing: 2, color: 'var(--muted)', textTransform: 'uppercase', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }
-  const emptyState = { textAlign: 'center', padding: 40, fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)', letterSpacing: 1 }
-  const avatarStyle = { width: 38, height: 38, borderRadius: '50%', background: 'var(--accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 700, color: 'var(--on-accent)', flexShrink: 0, fontFamily: 'var(--mono)' }
+  const sectionTitle = { fontFamily: 'var(--mono)', fontSize: 12, letterSpacing: 0.3, color: 'var(--muted)', marginBottom: 16, display: 'flex', alignItems: 'center', gap: 8 }
+  const emptyState = { textAlign: 'center', padding: 40, fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', letterSpacing: 0.3 }
+  const avatarStyle = { width: 38, height: 38, borderRadius: '50%', background: 'var(--accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 600, color: 'var(--on-accent)', flexShrink: 0, fontFamily: 'var(--mono)' }
 
   function actionBtn(variant) {
     const map = {
@@ -276,7 +276,7 @@ export default function AdminDashboard() {
   if (!userRole) return null
 
   return (
-    <PageShell title="ADMIN DASHBOARD">
+    <PageShell title="Admin dashboard">
 
       {/* Sticky tab bar */}
       <div style={{
@@ -288,7 +288,7 @@ export default function AdminDashboard() {
           { id: 'applications', label: `Applications (${pending.length})` },
           { id: 'claims',       label: `Claims (${openClaims.length} open)` },
           { id: 'scores',       label: 'Score Override' },
-          { id: 'reporters',    label: 'Reporters' },
+          { id: 'reporters',    label: 'Organizations' },
           { id: 'feedback',     label: `Feedback (${feedback.length})` },
         ].map(t => (
           <div
@@ -296,7 +296,7 @@ export default function AdminDashboard() {
             onClick={() => setActiveTab(t.id)}
             style={{
               padding: '12px 20px', fontFamily: 'var(--mono)', fontSize: 10,
-              letterSpacing: 1, textTransform: 'uppercase', cursor: 'pointer',
+              letterSpacing: 1, cursor: 'pointer',
               color: activeTab === t.id ? 'var(--accent)' : 'var(--muted)',
               borderBottom: `2px solid ${activeTab === t.id ? 'var(--accent)' : 'transparent'}`,
               transition: 'all 0.15s',
@@ -321,15 +321,15 @@ export default function AdminDashboard() {
                 { label: 'Rejected', val: applications.filter(a => a.status === 'rejected').length, color: 'var(--accent2)' },
               ].map(s => (
                 <div key={s.label} style={{ flex: 1, minWidth: 120, background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 8, padding: '14px 18px' }}>
-                  <div style={{ fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: 2, color: 'var(--muted)', marginBottom: 6 }}>{s.label}</div>
-                  <div style={{ fontFamily: 'var(--mono)', fontSize: 26, fontWeight: 700, color: s.color }}>{s.val}</div>
+                  <div style={{ fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 0.3, color: 'var(--muted)', marginBottom: 6 }}>{s.label}</div>
+                  <div style={{ fontFamily: 'var(--mono)', fontSize: 26, fontWeight: 600, color: s.color }}>{s.val}</div>
                 </div>
               ))}
             </div>
 
             <div style={sectionTitle}>⚑ Pending Review ({pending.length})<span style={{ flex: 1, height: 1, background: 'var(--border)' }} /></div>
 
-            {loading ? <div style={emptyState}>LOADING...</div>
+            {loading ? <div style={emptyState}>Loading...</div>
               : pending.length === 0 ? <div style={emptyState}>No pending applications</div>
               : pending.map(app => (
                 <div key={app.id} style={card}
@@ -340,23 +340,23 @@ export default function AdminDashboard() {
                     <div style={avatarStyle}>{app.channel_name?.[0]?.toUpperCase() || 'C'}</div>
                     <div>
                       <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)', fontFamily: 'var(--sans)' }}>{app.channel_name}</div>
-                      <div style={{ fontSize: 11, color: 'var(--muted)', fontFamily: 'var(--mono)' }}>{app.handle}</div>
+                      <div style={{ fontSize: 12, color: 'var(--muted)', fontFamily: 'var(--mono)' }}>{app.handle}</div>
                     </div>
                     <StatusBadge status="pending" />
-                    <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)' }}><TimeStamp value={app.created_at} /></div>
+                    <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)' }}><TimeStamp value={app.created_at} /></div>
                     <div style={{ marginLeft: 'auto', textAlign: 'right' }}>
-                      <div style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--muted)', letterSpacing: 1, marginBottom: 2 }}>STARTING SCORE</div>
+                      <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)', letterSpacing: 0.3, marginBottom: 2 }}>Starting score</div>
                       <StartingScoreChip userId={app.user_id} />
                     </div>
                   </div>
                   {app.portfolio && <div style={{ marginBottom: 8 }}><div style={fieldLabel}>Portfolio</div><div style={fieldValue}>{app.portfolio}</div></div>}
                   {app.why && <div style={{ marginBottom: 8 }}><div style={fieldLabel}>Why they should be approved</div><div style={fieldValue}>{app.why}</div></div>}
-                  <div style={{ marginBottom: 8 }}><div style={fieldLabel}>User ID</div><div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)' }}>{app.user_id}</div></div>
+                  <div style={{ marginBottom: 8 }}><div style={fieldLabel}>User ID</div><div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)' }}>{app.user_id}</div></div>
                   <div style={{ display: 'flex', gap: 10, marginTop: 14 }}>
                     <button style={actionBtn('approve')} disabled={processing === app.id} onClick={() => handleApprove(app)}>
-                      {processing === app.id ? 'PROCESSING...' : <><Check size={10} style={{display:'inline',verticalAlign:'middle',marginRight:4}} />APPROVE</>}
+                      {processing === app.id ? 'Processing...' : <><Check size={10} style={{display:'inline',verticalAlign:'middle',marginRight:4}} />Approve</>}
                     </button>
-                    <button style={actionBtn('reject')} disabled={processing === app.id} onClick={() => handleReject(app)}><X size={10} style={{display:'inline',verticalAlign:'middle',marginRight:4}} />REJECT</button>
+                    <button style={actionBtn('reject')} disabled={processing === app.id} onClick={() => handleReject(app)}><X size={10} style={{display:'inline',verticalAlign:'middle',marginRight:4}} />Reject</button>
                   </div>
                 </div>
               ))
@@ -371,10 +371,10 @@ export default function AdminDashboard() {
                       <div style={avatarStyle}>{app.channel_name?.[0]?.toUpperCase() || 'C'}</div>
                       <div>
                         <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)', fontFamily: 'var(--sans)' }}>{app.channel_name}</div>
-                        <div style={{ fontSize: 11, color: 'var(--muted)', fontFamily: 'var(--mono)' }}>{app.handle}</div>
+                        <div style={{ fontSize: 12, color: 'var(--muted)', fontFamily: 'var(--mono)' }}>{app.handle}</div>
                       </div>
                       <StatusBadge status={app.status} />
-                      <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)', marginLeft: 'auto' }}><TimeStamp value={app.created_at} /></div>
+                      <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', marginLeft: 'auto' }}><TimeStamp value={app.created_at} /></div>
                     </div>
                   </div>
                 ))}
@@ -395,31 +395,31 @@ export default function AdminDashboard() {
                 { label: 'Reversed',   val: claims.filter(c => c.status === 'reversed').length,   color: 'var(--warn)' },
               ].map(s => (
                 <div key={s.label} style={{ flex: 1, minWidth: 100, background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 8, padding: '14px 18px' }}>
-                  <div style={{ fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: 2, color: 'var(--muted)', marginBottom: 6 }}>{s.label}</div>
-                  <div style={{ fontFamily: 'var(--mono)', fontSize: 20, fontWeight: 700, color: s.color }}>{s.val}</div>
+                  <div style={{ fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 0.3, color: 'var(--muted)', marginBottom: 6 }}>{s.label}</div>
+                  <div style={{ fontFamily: 'var(--mono)', fontSize: 20, fontWeight: 600, color: s.color }}>{s.val}</div>
                 </div>
               ))}
             </div>
 
             <div style={sectionTitle}>⚑ Open Claims ({openClaims.length})<span style={{ flex: 1, height: 1, background: 'var(--border)' }} /></div>
 
-            {loading ? <div style={emptyState}>LOADING...</div>
+            {loading ? <div style={emptyState}>Loading...</div>
               : openClaims.length === 0 ? <div style={emptyState}>No open claims — all clear</div>
               : openClaims.map(claim => (
                 <div key={claim.id} style={card}>
                   <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12, marginBottom: 12 }}>
                     <div style={{ ...avatarStyle, background: 'rgba(232,72,72,0.2)', fontSize: 16 }}>⚑</div>
                     <div style={{ flex: 1 }}>
-                      <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)', marginBottom: 4 }}>
+                      <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', marginBottom: 4 }}>
                         POST BY <span style={{ color: 'var(--verified)' }}>{claim.posts?.users?.username || 'Unknown'}</span>
-                        {' · '}<span>Score: {claim.posts?.users?.score ?? 'N/A'}</span>
+                        {' · '}<span>Score: {claim.posts?.users?.score ?? 'N/a'}</span>
                       </div>
                       <div style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.5, fontFamily: 'var(--sans)' }}>
                         {(claim.posts?.body || '').slice(0, 200)}{(claim.posts?.body || '').length > 200 ? '…' : ''}
                       </div>
                     </div>
                     <StatusBadge status="open" />
-                    <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)' }}><TimeStamp value={claim.created_at} /></div>
+                    <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)' }}><TimeStamp value={claim.created_at} /></div>
                   </div>
 
                   <div style={{ marginBottom: 12 }}>
@@ -439,19 +439,19 @@ export default function AdminDashboard() {
                       <button key={status} style={actionBtn(status)} disabled={processing === claim.id} onClick={() => handleResolveClaim(claim.id, status)}>
                         {processing === claim.id ? '...' : {
                           verified:   <><Check size={9} style={{display:'inline',verticalAlign:'middle',marginRight:3}} />VERIFIED</>,
-                          false:      <><X size={9} style={{display:'inline',verticalAlign:'middle',marginRight:3}} />FALSE</>,
-                          developing: <><Clock size={9} style={{display:'inline',verticalAlign:'middle',marginRight:3}} />DEVELOPING</>,
-                          reversed:   <><RefreshCw size={9} style={{display:'inline',verticalAlign:'middle',marginRight:3}} />REVERSED</>,
+                          false:      <><X size={9} style={{display:'inline',verticalAlign:'middle',marginRight:3}} />False</>,
+                          developing: <><Clock size={9} style={{display:'inline',verticalAlign:'middle',marginRight:3}} />Developing</>,
+                          reversed:   <><RefreshCw size={9} style={{display:'inline',verticalAlign:'middle',marginRight:3}} />Reversed</>,
                         }[status]}
                       </button>
                     ))}
                     <button
                       onClick={() => loadClaimNotes(claim.id, claim.post_id)}
-                      style={{ marginLeft: 'auto', padding: '7px 14px', background: 'transparent', border: '1px solid var(--border)', color: 'var(--muted)', borderRadius: 4, fontFamily: 'var(--mono)', fontSize: 10, cursor: 'pointer' }}
+                      style={{ marginLeft: 'auto', padding: '7px 14px', background: 'transparent', border: '1px solid var(--border)', color: 'var(--muted)', borderRadius: 4, fontFamily: 'var(--mono)', fontSize: 12, cursor: 'pointer' }}
                     >
                       {expandedClaim === claim.id
-                        ? <><ChevronUp size={10} style={{display:'inline',verticalAlign:'middle',marginRight:3}} />HIDE NOTES</>
-                        : <><ChevronDown size={10} style={{display:'inline',verticalAlign:'middle',marginRight:3}} />VIEW NOTES</>
+                        ? <><ChevronUp size={10} style={{display:'inline',verticalAlign:'middle',marginRight:3}} />Hide notes</>
+                        : <><ChevronDown size={10} style={{display:'inline',verticalAlign:'middle',marginRight:3}} />View notes</>
                       }
                     </button>
                   </div>
@@ -460,11 +460,11 @@ export default function AdminDashboard() {
                     <div style={{ marginTop: 16, borderTop: '1px solid var(--border)', paddingTop: 14 }}>
                       <div style={{ ...fieldLabel, marginBottom: 10 }}>Community Notes ({claimNotes[claim.id].length})</div>
                       {claimNotes[claim.id].length === 0 ? (
-                        <div style={{ fontSize: 11, color: 'var(--muted)', fontFamily: 'var(--mono)' }}>No notes yet</div>
+                        <div style={{ fontSize: 12, color: 'var(--muted)', fontFamily: 'var(--mono)' }}>No notes yet</div>
                       ) : claimNotes[claim.id].map(note => (
                         <div key={note.id} style={{ background: 'var(--bg)', border: '1px solid var(--border)', borderRadius: 6, padding: '12px 14px', marginBottom: 8 }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8, flexWrap: 'wrap' }}>
-                            <span style={{ fontFamily: 'var(--mono)', fontSize: 11, fontWeight: 600, color: note.users?.role === 'osint' ? 'var(--verified)' : 'var(--text)' }}>
+                            <span style={{ fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600, color: note.users?.role === 'osint' ? 'var(--verified)' : 'var(--text)' }}>
                               {note.users?.username || 'Unknown'}
                               {note.users?.role === 'osint' && <BadgeCheck size={10} style={{ marginLeft: 4, display:'inline', verticalAlign:'middle' }} />}
                             </span>
@@ -475,27 +475,27 @@ export default function AdminDashboard() {
                               border: `1px solid ${note.stance === 'challenges' ? '#ff475733' : 'rgba(48,216,128,0.2)'}`,
                             }}>
                               {note.stance === 'challenges'
-                                ? <><Flag size={9} style={{display:'inline',verticalAlign:'middle',marginRight:3}} />CHALLENGES</>
-                                : <><Check size={9} style={{display:'inline',verticalAlign:'middle',marginRight:3}} />SUPPORTS</>
+                                ? <><Flag size={9} style={{display:'inline',verticalAlign:'middle',marginRight:3}} />Challenges</>
+                                : <><Check size={9} style={{display:'inline',verticalAlign:'middle',marginRight:3}} />Supports</>
                               }
                             </span>
-                            <span style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--muted)' }}>wt:{note.weight}</span>
+                            <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)' }}>wt:{note.weight}</span>
                             {note.accuracy_rating && (
                               <span style={{
-                                padding: '2px 8px', borderRadius: 3, fontFamily: 'var(--mono)', fontSize: 9,
+                                padding: '2px 8px', borderRadius: 3, fontFamily: 'var(--mono)', fontSize: 11,
                                 background: note.accuracy_rating === 'accurate' ? 'rgba(48,216,128,0.1)' : 'rgba(255,71,87,0.12)',
                                 color: note.accuracy_rating === 'accurate' ? 'var(--verified)' : '#ff4757',
                               }}>
                                 {note.accuracy_rating === 'accurate'
-                                  ? <><Check size={9} style={{display:'inline',verticalAlign:'middle',marginRight:3}} />ACCURATE</>
-                                  : <><X size={9} style={{display:'inline',verticalAlign:'middle',marginRight:3}} />INACCURATE</>
+                                  ? <><Check size={9} style={{display:'inline',verticalAlign:'middle',marginRight:3}} />Accurate</>
+                                  : <><X size={9} style={{display:'inline',verticalAlign:'middle',marginRight:3}} />Inaccurate</>
                                 }
                               </span>
                             )}
                             <div style={{ marginLeft: 'auto', display: 'flex', gap: 6 }}>
                               {[
-                                { rating: 'accurate',   label: 'ACCURATE',   color: 'var(--verified)' },
-                                { rating: 'inaccurate', label: 'INACCURATE', color: '#ff4757' },
+                                { rating: 'accurate',   label: 'Accurate',   color: 'var(--verified)' },
+                                { rating: 'inaccurate', label: 'Inaccurate', color: '#ff4757' },
                               ].map(r => (
                                 <button key={r.rating}
                                   disabled={processing === `note-${note.id}` || note.accuracy_rating === r.rating}
@@ -532,14 +532,14 @@ export default function AdminDashboard() {
                     <div key={claim.id} style={{ ...card, opacity: 0.65 }}>
                       <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
                         <div style={{ flex: 1 }}>
-                          <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)', marginBottom: 4 }}>
+                          <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', marginBottom: 4 }}>
                             POST BY <span style={{ color: 'var(--muted)' }}>{claim.posts?.users?.username || 'Unknown'}</span>
                           </div>
                           <div style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.5, fontFamily: 'var(--sans)' }}>
                             {(claim.posts?.body || '').slice(0, 120)}{(claim.posts?.body || '').length > 120 ? '…' : ''}
                           </div>
                           {claim.resolution_note && (
-                            <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)', marginTop: 6 }}>
+                            <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', marginTop: 6 }}>
                               Note: {claim.resolution_note}
                             </div>
                           )}
@@ -547,7 +547,7 @@ export default function AdminDashboard() {
                         <span style={{ fontFamily: 'var(--mono)', fontSize: 9, fontWeight: 600, letterSpacing: 1, color: cs.color, padding: '3px 10px', borderRadius: 10, border: `1px solid ${cs.color}44`, background: `${cs.color}18` }}>
                           {cs.label || claim.status.toUpperCase()}
                         </span>
-                        <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)' }}><TimeStamp value={claim.created_at} /></div>
+                        <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)' }}><TimeStamp value={claim.created_at} /></div>
                       </div>
                     </div>
                   )
@@ -561,19 +561,19 @@ export default function AdminDashboard() {
         {activeTab === 'scores' && (
           <>
             <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 8, padding: '14px 18px', marginBottom: 24 }}>
-              <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: '#ff9f43', marginBottom: 6, letterSpacing: 1 }}>⚠ MANUAL OVERRIDE</div>
+              <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: '#ff9f43', marginBottom: 6, letterSpacing: 0.3 }}>⚠ MANUAL OVERRIDE</div>
               <div style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.6, fontFamily: 'var(--sans)' }}>
                 Manually setting a score bypasses the credibility formula. Use only when the algorithm produces an incorrect result. All overrides are logged and visible to the affected user.
               </div>
             </div>
 
-            <div style={sectionTitle}><BadgeCheck size={12} style={{display:'inline',verticalAlign:'middle',marginRight:6}} />OSINT Analysts ({osintUsers.length})<span style={{ flex: 1, height: 1, background: 'var(--border)' }} /></div>
+            <div style={sectionTitle}><BadgeCheck size={12} style={{display:'inline',verticalAlign:'middle',marginRight:6}} />Verified sources ({osintUsers.length})<span style={{ flex: 1, height: 1, background: 'var(--border)' }} /></div>
 
-            {loading ? <div style={emptyState}>LOADING...</div>
-              : osintUsers.length === 0 ? <div style={emptyState}>No OSINT analysts yet</div>
+            {loading ? <div style={emptyState}>Loading...</div>
+              : osintUsers.length === 0 ? <div style={emptyState}>No verified sources yet</div>
               : osintUsers.map((u, i) => (
                 <div key={u.id} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 8, padding: '14px 18px', marginBottom: 10, display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-                  <div style={{ fontFamily: 'var(--mono)', fontSize: 18, fontWeight: 700, minWidth: 28, textAlign: 'center', color: i === 0 ? '#ff9f43' : i === 1 ? 'var(--muted)' : i === 2 ? '#8a6a2a' : 'var(--border)' }}>
+                  <div style={{ fontFamily: 'var(--mono)', fontSize: 18, fontWeight: 600, minWidth: 28, textAlign: 'center', color: i === 0 ? '#ff9f43' : i === 1 ? 'var(--muted)' : i === 2 ? '#8a6a2a' : 'var(--border)' }}>
                     {i + 1}
                   </div>
                   <div style={{ ...avatarStyle, width: 36, height: 36, fontSize: 13 }}>
@@ -581,10 +581,10 @@ export default function AdminDashboard() {
                   </div>
                   <div style={{ flex: 1, minWidth: 120 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                      <span style={{ fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600, color: 'var(--verified)' }}>{u.username}</span>
+                      <span style={{ fontFamily: 'var(--mono)', fontSize: 13, fontWeight: 600, color: 'var(--verified)' }}>{u.username}</span>
                       <BadgeCheck size={10} style={{ color: 'var(--verified)' }} />
                     </div>
-                    <div style={{ fontFamily: 'var(--mono)', fontSize: 20, fontWeight: 700, color: scoreColor(u.score), marginTop: 2 }}>
+                    <div style={{ fontFamily: 'var(--mono)', fontSize: 20, fontWeight: 600, color: scoreColor(u.score), marginTop: 2 }}>
                       {u.score ?? '—'}<span style={{ fontSize: 11, color: 'var(--muted)' }}>/100</span>
                     </div>
                   </div>
@@ -612,7 +612,7 @@ export default function AdminDashboard() {
                         opacity: processing === `score-${u.id}` ? 0.5 : 1,
                       }}
                     >
-                      {processing === `score-${u.id}` ? '...' : 'SET SCORE'}
+                      {processing === `score-${u.id}` ? '...' : 'Set score'}
                     </button>
                   </div>
                 </div>
@@ -623,18 +623,18 @@ export default function AdminDashboard() {
         {/* ══ REPORTERS ══ */}
         {activeTab === 'reporters' && (
           <>
-            <div style={sectionTitle}><Cpu size={12} style={{display:'inline',verticalAlign:'middle',marginRight:6}} />Active Reporters ({reporters.length})<span style={{ flex: 1, height: 1, background: 'var(--border)' }} /></div>
+            <div style={sectionTitle}><Cpu size={12} style={{display:'inline',verticalAlign:'middle',marginRight:6}} />Active organizations ({reporters.length})<span style={{ flex: 1, height: 1, background: 'var(--border)' }} /></div>
             {reporters.length === 0
-              ? <div style={emptyState}>No reporters yet</div>
+              ? <div style={emptyState}>No organizations yet</div>
               : reporters.map(u => (
                 <div key={u.id} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 8, padding: '12px 16px', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 12 }}>
                   <div style={{ ...avatarStyle, width: 32, height: 32, fontSize: 12 }}>{u.username?.[0]?.toUpperCase()}</div>
                   <div style={{ flex: 1 }}>
-                    <span style={{ fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600, color: 'var(--accent)' }}>{u.username}</span>
-                    <span style={{ marginLeft: 6, fontSize: 9, color: 'var(--accent)', display:'flex', alignItems:'center', gap:3 }}><Cpu size={9} />REPORTER</span>
+                    <span style={{ fontFamily: 'var(--mono)', fontSize: 13, fontWeight: 600, color: 'var(--accent)' }}>{u.username}</span>
+                    <span style={{ marginLeft: 6, fontSize: 9, color: 'var(--accent)', display:'flex', alignItems:'center', gap:3 }}><Cpu size={9} />Organization</span>
                   </div>
-                  <button onClick={() => assignRole(u.id, 'public')} disabled={processing === u.id} style={{ padding: '5px 12px', background: 'transparent', border: '1px solid var(--accent2)', borderRadius: 4, fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--accent2)', cursor: 'pointer' }}>
-                    REVOKE
+                  <button onClick={() => assignRole(u.id, 'public')} disabled={processing === u.id} style={{ padding: '5px 12px', background: 'transparent', border: '1px solid var(--accent2)', borderRadius: 4, fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--accent2)', cursor: 'pointer' }}>
+                    Revoke
                   </button>
                 </div>
               ))
@@ -647,10 +647,10 @@ export default function AdminDashboard() {
                 <div key={u.id} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 8, padding: '12px 16px', marginBottom: 8, display: 'flex', alignItems: 'center', gap: 12 }}>
                   <div style={{ ...avatarStyle, width: 32, height: 32, fontSize: 12, background: 'var(--surface2)' }}>{u.username?.[0]?.toUpperCase()}</div>
                   <div style={{ flex: 1 }}>
-                    <span style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--text)' }}>{u.username}</span>
+                    <span style={{ fontFamily: 'var(--mono)', fontSize: 13, color: 'var(--text)' }}>{u.username}</span>
                   </div>
-                  <button onClick={() => assignRole(u.id, 'reporter')} disabled={processing === u.id} style={{ padding: '5px 12px', background: 'var(--mf-active-bg)', border: '1px solid var(--accent)', borderRadius: 4, fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--accent)', cursor: 'pointer' }}>
-                    MAKE REPORTER
+                  <button onClick={() => assignRole(u.id, 'reporter')} disabled={processing === u.id} style={{ padding: '5px 12px', background: 'var(--mf-active-bg)', border: '1px solid var(--accent)', borderRadius: 4, fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--accent)', cursor: 'pointer' }}>
+                    Make organization
                   </button>
                 </div>
               ))
@@ -671,8 +671,8 @@ export default function AdminDashboard() {
                 }, 0)
                 return (
                   <div key={r} style={{ flex: 1, minWidth: 100, background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 8, padding: '14px 18px' }}>
-                    <div style={{ fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: 2, color: 'var(--muted)', marginBottom: 6 }}>{label}</div>
-                    <div style={{ fontFamily: 'var(--mono)', fontSize: 20, fontWeight: 700, color }}>{count}</div>
+                    <div style={{ fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 0.3, color: 'var(--muted)', marginBottom: 6 }}>{label}</div>
+                    <div style={{ fontFamily: 'var(--mono)', fontSize: 20, fontWeight: 600, color }}>{count}</div>
                   </div>
                 )
               })}
@@ -680,7 +680,7 @@ export default function AdminDashboard() {
 
             <div style={sectionTitle}><Cpu size={12} style={{display:'inline',verticalAlign:'middle',marginRight:6}} />Submissions ({feedback.length})<span style={{ flex: 1, height: 1, background: 'var(--border)' }} /></div>
 
-            {loading ? <div style={emptyState}>LOADING...</div>
+            {loading ? <div style={emptyState}>Loading...</div>
               : feedback.length === 0 ? <div style={emptyState}>No feedback submitted yet</div>
               : feedback.map(f => (
                 <div key={f.id} style={{ ...card, marginBottom: 16 }}>
@@ -690,10 +690,10 @@ export default function AdminDashboard() {
                       {(f.username || '?')[0].toUpperCase()}
                     </div>
                     <div>
-                      <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--text)', fontWeight: 600 }}>
+                      <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--text)', fontWeight: 600 }}>
                         {f.username || 'Anonymous'}
                       </div>
-                      <div style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--muted)' }}>
+                      <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)' }}>
                         <TimeStamp value={f.created_at} />
                       </div>
                     </div>
@@ -722,7 +722,7 @@ export default function AdminDashboard() {
                       const ratingLabel = { very_bad: 'Very Bad', bad: 'Bad', okay: 'Okay', good: 'Good', very_good: 'Very Good' }[val.rating] || '—'
                       return (
                         <div key={featureId} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', padding: '6px 10px', background: 'var(--bg)', borderRadius: 4 }}>
-                          <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)', minWidth: 160 }}>{feature}</div>
+                          <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', minWidth: 160 }}>{feature}</div>
                           <span style={{ fontFamily: 'var(--mono)', fontSize: 9, color: ratingColor, padding: '2px 6px', border: `1px solid ${ratingColor}44`, borderRadius: 3, flexShrink: 0 }}>
                             {ratingLabel}
                           </span>
@@ -739,7 +739,7 @@ export default function AdminDashboard() {
                   {/* Overall comment */}
                   {f.overall_comment && (
                     <div style={{ padding: '10px 14px', background: 'var(--active-bg)', border: '1px solid var(--border)', borderRadius: 6 }}>
-                      <div style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--accent)', marginBottom: 6, letterSpacing: 1 }}>OVERALL COMMENTS</div>
+                      <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--accent)', marginBottom: 6, letterSpacing: 0.3 }}>Overall comments</div>
                       <div style={{ fontSize: 12, color: 'var(--muted)', lineHeight: 1.6, fontFamily: 'var(--sans)' }}>{f.overall_comment}</div>
                     </div>
                   )}

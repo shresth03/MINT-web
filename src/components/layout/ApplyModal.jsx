@@ -16,7 +16,7 @@ export default function ApplyModal({ onClose }) {
           <div style={{ textAlign: "center", padding: "24px 0" }}>
             <div style={{ fontSize: 40, marginBottom: 12, color: "var(--verified)" }}>◆</div>
             <div style={{ fontFamily: "var(--mono)", color: "var(--verified)", fontSize: 14, marginBottom: 8 }}>
-              APPLICATION SUBMITTED
+              Application submitted
             </div>
             <div style={{ fontSize: 12, color: "var(--muted)" }}>
               Your application is under review. You'll be notified within 72 hours.
@@ -26,11 +26,11 @@ export default function ApplyModal({ onClose }) {
           <>
             <div className="modal-title">◈ Apply for OSINT Channel Status</div>
             <div className="modal-sub">
-              Verified OSINT channels gain exclusive access to post in the Intel Stories section.
+              Verified sources gain exclusive access to post in the Intel Stories section.
             </div>
 
-            <div style={{ fontFamily: "var(--mono)", fontSize: 9, color: "var(--accent)", letterSpacing: 2, marginBottom: 8 }}>
-              EVALUATION CRITERIA
+            <div style={{ fontFamily: "var(--mono)", fontSize: 11, color: "var(--accent)", letterSpacing: 0.3, marginBottom: 8 }}>
+              Evaluation criteria
             </div>
 
             <div className="criteria-list">
@@ -41,7 +41,7 @@ export default function ApplyModal({ onClose }) {
                 ["▣", "Track Record", "90+ days active, 50+ verified posts minimum"],
               ].map(([icon, label, text], i) => (
                 <div key={i} className="criteria-item">
-                  <span style={{ fontFamily: "var(--mono)", fontSize: 10, color: "var(--accent)" }}>{icon}</span>
+                  <span style={{ fontFamily: "var(--mono)", fontSize: 12, color: "var(--accent)" }}>{icon}</span>
                   <div>
                     <strong style={{ color: "var(--text)", fontSize: 11 }}>{label}</strong>
                     <br />{text}

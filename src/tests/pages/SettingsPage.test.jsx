@@ -51,7 +51,7 @@ describe('SettingsPage', () => {
 
   it('renders the SETTINGS page title in the shell', () => {
     renderPage()
-    expect(screen.getByText('SETTINGS')).toBeInTheDocument()
+    expect(screen.getAllByText('Settings').length).toBeGreaterThan(0)
   })
 
   it('renders all section headings', () => {
@@ -79,7 +79,7 @@ describe('SettingsPage', () => {
 
   it('shows role badge for osint user', () => {
     renderPage()
-    expect(screen.getByText(/VERIFIED OSINT/i)).toBeInTheDocument()
+    expect(screen.getByText(/Verified source/i)).toBeInTheDocument()
   })
 
   it('calls updateProfile with new username on Save', async () => {
@@ -88,7 +88,7 @@ describe('SettingsPage', () => {
     const input = screen.getByPlaceholderText('your username')
     await user.clear(input)
     await user.type(input, 'alice_v2')
-    await user.click(screen.getByText('SAVE CHANGES'))
+    await user.click(screen.getByText('Save changes'))
     await waitFor(() => {
       expect(mockUpdateProf).toHaveBeenCalledWith({ username: 'alice_v2' })
     })
@@ -96,7 +96,7 @@ describe('SettingsPage', () => {
 
   it('shows Saved! confirmation after successful save', async () => {
     renderPage()
-    fireEvent.click(screen.getByText('SAVE CHANGES'))
+    fireEvent.click(screen.getByText('Save changes'))
     await waitFor(() => {
       expect(screen.getByText(/Saved!/i)).toBeInTheDocument()
     })
@@ -106,12 +106,12 @@ describe('SettingsPage', () => {
 
   it('renders the SEND RESET LINK button', () => {
     renderPage()
-    expect(screen.getByText('SEND RESET LINK')).toBeInTheDocument()
+    expect(screen.getByText('Send reset link')).toBeInTheDocument()
   })
 
   it('calls resetPassword with user email when reset link clicked', async () => {
     renderPage()
-    fireEvent.click(screen.getByText('SEND RESET LINK'))
+    fireEvent.click(screen.getByText('Send reset link'))
     await waitFor(() => {
       expect(mockResetPw).toHaveBeenCalledWith('alice@test.com')
     })
@@ -119,7 +119,7 @@ describe('SettingsPage', () => {
 
   it('shows success message after reset link sent', async () => {
     renderPage()
-    fireEvent.click(screen.getByText('SEND RESET LINK'))
+    fireEvent.click(screen.getByText('Send reset link'))
     await waitFor(() => {
       expect(screen.getByText(/Reset link sent to your inbox/i)).toBeInTheDocument()
     })
@@ -128,7 +128,7 @@ describe('SettingsPage', () => {
   it('shows error message when reset link fails', async () => {
     mockResetPw.mockResolvedValue({ error: { message: 'User not found' } })
     renderPage()
-    fireEvent.click(screen.getByText('SEND RESET LINK'))
+    fireEvent.click(screen.getByText('Send reset link'))
     await waitFor(() => {
       expect(screen.getByText('User not found')).toBeInTheDocument()
     })
@@ -182,13 +182,13 @@ describe('SettingsPage', () => {
 
   it('renders SIGN OUT and DELETE ACCOUNT buttons', () => {
     renderPage()
-    expect(screen.getByText('SIGN OUT')).toBeInTheDocument()
-    expect(screen.getByText('DELETE ACCOUNT')).toBeInTheDocument()
+    expect(screen.getByText('Sign out')).toBeInTheDocument()
+    expect(screen.getByText('Delete account')).toBeInTheDocument()
   })
 
   it('sign out calls signOut and navigates to /login', async () => {
     renderPage()
-    fireEvent.click(screen.getByText('SIGN OUT'))
+    fireEvent.click(screen.getByText('Sign out'))
     await waitFor(() => {
       expect(mockSignOut).toHaveBeenCalled()
       expect(mockNavigate).toHaveBeenCalledWith('/login')
@@ -197,21 +197,21 @@ describe('SettingsPage', () => {
 
   it('clicking DELETE ACCOUNT reveals confirmation panel', () => {
     renderPage()
-    fireEvent.click(screen.getByText('DELETE ACCOUNT'))
+    fireEvent.click(screen.getByText('Delete account'))
     expect(screen.getByText(/This will permanently delete your account/i)).toBeInTheDocument()
   })
 
   it('CANCEL in confirmation panel hides it again', () => {
     renderPage()
-    fireEvent.click(screen.getByText('DELETE ACCOUNT'))
-    fireEvent.click(screen.getByText('CANCEL'))
+    fireEvent.click(screen.getByText('Delete account'))
+    fireEvent.click(screen.getByText('Cancel'))
     expect(screen.queryByText(/This will permanently delete your account/i))
       .not.toBeInTheDocument()
   })
 
   it('final delete button is disabled (requires server-side action)', () => {
     renderPage()
-    fireEvent.click(screen.getByText('DELETE ACCOUNT'))
+    fireEvent.click(screen.getByText('Delete account'))
     const confirmBtn = screen.getByText(/YES, DELETE MY ACCOUNT/i)
     expect(confirmBtn).toBeDisabled()
   })

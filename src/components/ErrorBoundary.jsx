@@ -4,7 +4,7 @@ import { TriangleAlert, RotateCw, ArrowLeft } from 'lucide-react'
 const button = {
   display: 'inline-flex', alignItems: 'center', gap: 6,
   padding: '8px 18px', borderRadius: 4, cursor: 'pointer',
-  fontFamily: 'var(--mono)', fontSize: 10, fontWeight: 700, letterSpacing: 1,
+  fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600, letterSpacing: 0.3,
   border: '1px solid var(--accent)',
 }
 
@@ -40,14 +40,14 @@ export default class ErrorBoundary extends Component {
           }}>
             <TriangleAlert size={22} aria-hidden="true" />
           </div>
-          <div style={{ fontFamily: 'var(--mono)', fontSize: 13, fontWeight: 700, letterSpacing: 2, color: 'var(--accent)' }}>
-            SYSTEM ERROR
+          <div style={{ fontFamily: 'var(--mono)', fontSize: 15, fontWeight: 600, letterSpacing: 0.3, color: 'var(--accent)' }}>
+            System error
           </div>
           <div style={{ fontFamily: 'var(--sans)', fontSize: 13, color: 'var(--muted)', maxWidth: '34ch' }}>
             Something went wrong on this page. Trying again usually fixes it.
           </div>
           <div style={{
-            fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)',
+            fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)',
             background: 'var(--surface2)', border: '1px solid var(--border)', borderRadius: 4,
             padding: '6px 10px', maxWidth: '90%', overflowWrap: 'anywhere',
           }}>

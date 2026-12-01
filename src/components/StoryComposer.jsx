@@ -8,7 +8,7 @@ export default function StoryComposer({ onClose, onPublished }) {
 
   const [step, setStep] = useState(1)
   const [body, setBody] = useState('')
-  const [tag, setTag] = useState('GEOPOLITICAL')
+  const [tag, setTag] = useState('Geopolitical')
   const [regionQuery, setRegionQuery]       = useState('')
   const [regionPlace, setRegionPlace]       = useState(null)  // { label, lat, lng }
   const [regionResults, setRegionResults]   = useState([])
@@ -177,28 +177,28 @@ export default function StoryComposer({ onClose, onPublished }) {
     outline: 'none', transition: 'border-color 0.15s', boxSizing: 'border-box'
   }
   const labelStyle = {
-    fontFamily: 'var(--mono)', fontSize: 9,
-    letterSpacing: 2, color: 'var(--muted)', marginBottom: 6, display: 'block'
+    fontFamily: 'var(--mono)', fontSize: 11,
+    letterSpacing: 0.3, color: 'var(--muted)', marginBottom: 6, display: 'block'
   }
   const aiLabelStyle = {
-    fontFamily: 'var(--mono)', fontSize: 9,
-    letterSpacing: 2, color: 'var(--accent)', marginBottom: 6, display: 'block'
+    fontFamily: 'var(--mono)', fontSize: 11,
+    letterSpacing: 0.3, color: 'var(--accent)', marginBottom: 6, display: 'block'
   }
   const btnPrimary = {
     padding: '10px 24px', background: 'var(--accent)', color: 'var(--on-accent)',
     border: 'none', borderRadius: 6, fontFamily: 'var(--mono)',
-    fontSize: 11, fontWeight: 700, cursor: 'pointer', letterSpacing: 1
+    fontSize: 12, fontWeight: 600, cursor: 'pointer', letterSpacing: 0.3
   }
   const btnSecondary = {
     padding: '10px 24px', background: 'transparent', color: 'var(--muted)',
     border: '1px solid var(--border)', borderRadius: 6, fontFamily: 'var(--mono)',
-    fontSize: 11, cursor: 'pointer', letterSpacing: 1
+    fontSize: 12, cursor: 'pointer', letterSpacing: 0.3
   }
   const regenBtn = {
-    fontFamily: 'var(--mono)', fontSize: 9,
+    fontFamily: 'var(--mono)', fontSize: 11,
     color: 'var(--muted)', background: 'none',
     border: '1px solid var(--border)', borderRadius: 4,
-    padding: '2px 8px', cursor: 'pointer', letterSpacing: 1
+    padding: '2px 8px', cursor: 'pointer', letterSpacing: 0.3
   }
 
   return (
@@ -212,11 +212,11 @@ export default function StoryComposer({ onClose, onPublished }) {
           flexShrink: 0
         }}>
           <div>
-            <div style={{ fontFamily: 'var(--mono)', fontSize: 12, letterSpacing: 2, color: 'var(--accent)' }}>
+            <div style={{ fontFamily: 'var(--mono)', fontSize: 13, letterSpacing: 0.3, color: 'var(--accent)' }}>
               ◆ WRITE INTEL
             </div>
-            <div style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--muted)', marginTop: 4 }}>
-              STEP {step} OF 3 — {['', 'YOUR STORY', 'ATTACH TO THREAD', 'PREVIEW & PUBLISH'][step]}
+            <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)', marginTop: 4 }}>
+              STEP {step} OF 3 — {['', 'Your story', 'Attach to thread', 'Preview & publish'][step]}
             </div>
           </div>
           <button onClick={onClose} aria-label="Close" style={{ background: 'none', border: 'none', color: 'var(--muted)', cursor: 'pointer', display: 'flex', alignItems: 'center' }}><X size={18} /></button>
@@ -227,13 +227,13 @@ export default function StoryComposer({ onClose, onPublished }) {
           {[1, 2, 3].map(s => (
             <div key={s} onClick={() => step > s && setStep(s)} style={{
               flex: 1, padding: '10px', textAlign: 'center',
-              fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: 1,
+              fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 0.3,
               color: step === s ? 'var(--accent)' : step > s ? 'var(--verified)' : 'var(--muted)',
               borderBottom: step === s ? '2px solid var(--accent)' : '2px solid transparent',
               cursor: step > s ? 'pointer' : 'default'
             }}>
               {step > s ? <Check size={11} style={{ display:'inline', verticalAlign:'middle', marginRight:3 }} /> : `${s}. `}
-              {['YOUR STORY', 'THREAD', 'PREVIEW'][s - 1]}
+              {['Your story', 'Thread', 'Preview'][s - 1]}
             </div>
           ))}
         </div>
@@ -254,7 +254,7 @@ export default function StoryComposer({ onClose, onPublished }) {
                   maxLength={1000}
                   autoFocus
                 />
-                <div style={{ fontFamily: 'var(--mono)', fontSize: 9, color: body.length > 900 ? 'var(--warn)' : 'var(--muted)', marginTop: 4, textAlign: 'right' }}>
+                <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: body.length > 900 ? 'var(--warn)' : 'var(--muted)', marginTop: 4, textAlign: 'right' }}>
                   {body.length}/1000
                 </div>
               </div>
@@ -267,7 +267,7 @@ export default function StoryComposer({ onClose, onPublished }) {
                   </select>
                 </div>
                 <div style={{ position: 'relative' }} ref={regionDropdownRef}>
-                  <label style={labelStyle}>LOCATION</label>
+                  <label style={labelStyle}>Location</label>
                   {regionPlace ? (
                     <div style={{
                       ...inputStyle, display: 'flex', alignItems: 'center',
@@ -309,7 +309,7 @@ export default function StoryComposer({ onClose, onPublished }) {
                           <MapPin size={11} style={{ color: 'var(--muted)', flexShrink: 0 }} />
                           <div>
                             <div style={{ fontSize: 12, color: 'var(--text)', fontFamily: 'var(--sans)' }}>{r.short}</div>
-                            <div style={{ fontSize: 9, color: 'var(--muted)', fontFamily: 'var(--mono)', marginTop: 2, letterSpacing: 0.5 }}>{r.type?.toUpperCase()}</div>
+                            <div style={{ fontSize: 11, color: 'var(--muted)', fontFamily: 'var(--mono)', marginTop: 2, letterSpacing: 0.3 }}>{r.type?.toUpperCase()}</div>
                           </div>
                         </button>
                       ))}
@@ -321,7 +321,7 @@ export default function StoryComposer({ onClose, onPublished }) {
               <div style={{
                 padding: '10px 14px', borderRadius: 6,
                 background: 'var(--story-active-bg)', border: '1px solid var(--topbar-hover)',
-                fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--muted)', lineHeight: 1.7
+                fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)', lineHeight: 1.7
               }}>
                 ◈ Your post will be auto-grouped into a relevant thread by the system.<br />
                 In the next step you can manually attach it to a specific thread.
@@ -338,7 +338,7 @@ export default function StoryComposer({ onClose, onPublished }) {
                 <div style={{
                   padding: '10px 14px', borderRadius: 6,
                   background: 'var(--story-active-bg)', border: '1px solid var(--mf-active-bg)',
-                  fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--accent)',
+                  fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--accent)',
                   display: 'flex', alignItems: 'center', gap: 8
                 }}>
                   <span style={{ animation: 'spin 1s linear infinite', display: 'inline-block' }}>⟳</span>
@@ -354,13 +354,13 @@ export default function StoryComposer({ onClose, onPublished }) {
                   display: 'flex', justifyContent: 'space-between', alignItems: 'center'
                 }}>
                   <div>
-                    <div style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--accent)', marginBottom: 4 }}>
-                      ATTACHED TO THREAD
+                    <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--accent)', marginBottom: 4 }}>
+                      Attached to thread
                     </div>
                     <div style={{ fontSize: 13, color: 'var(--text)', fontWeight: 600 }}>
                       {threadObj.headline}
                     </div>
-                    <div style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--muted)', marginTop: 4 }}>
+                    <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)', marginTop: 4 }}>
                       {threadObj.tag} · {threadObj.region}
                     </div>
                   </div>
@@ -373,7 +373,7 @@ export default function StoryComposer({ onClose, onPublished }) {
               <div style={{
                 padding: '8px 12px', borderRadius: 6,
                 background: 'var(--tl-bg)', border: '1px solid var(--tl-bg)',
-                fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--muted)', lineHeight: 1.7
+                fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)', lineHeight: 1.7
               }}>
                 ⚡ OPTIONAL — Skip this step and the system will auto-group your story.
               </div>
@@ -387,7 +387,7 @@ export default function StoryComposer({ onClose, onPublished }) {
                   <button key={t.id} onClick={() => { setThreadTab(t.id); if (t.id === 'recent') getRecentThreads().then(setAvailableThreads) }} style={{
                     padding: '8px 16px', background: 'none', border: 'none',
                     borderBottom: threadTab === t.id ? '2px solid var(--accent)' : '2px solid transparent',
-                    fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: 1,
+                    fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 0.3,
                     color: threadTab === t.id ? 'var(--accent)' : 'var(--muted)',
                     cursor: 'pointer', transition: 'all 0.15s'
                   }}>{t.label}</button>
@@ -407,11 +407,11 @@ export default function StoryComposer({ onClose, onPublished }) {
               {/* Thread list */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {loadingThreads ? (
-                  <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)', padding: 20, textAlign: 'center' }}>
-                    LOADING...
+                  <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', padding: 20, textAlign: 'center' }}>
+                    Loading...
                   </div>
                 ) : availableThreads.length === 0 ? (
-                  <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)', padding: 20, textAlign: 'center' }}>
+                  <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', padding: 20, textAlign: 'center' }}>
                     No threads found
                   </div>
                 ) : availableThreads.map(thread => {
@@ -438,14 +438,14 @@ export default function StoryComposer({ onClose, onPublished }) {
                           {thread.headline}
                         </div>
                         <div style={{ display: 'flex', gap: 6 }}>
-                          <span style={{ fontFamily: 'var(--mono)', fontSize: 8, color: 'var(--accent)', padding: '2px 6px', border: '1px solid var(--border)', borderRadius: 3 }}>
+                          <span style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--accent)', padding: '2px 6px', border: '1px solid var(--border)', borderRadius: 3 }}>
                             {thread.tag}
                           </span>
-                          <span style={{ fontFamily: 'var(--mono)', fontSize: 8, color: 'var(--muted)', padding: '2px 6px', border: '1px solid var(--border)', borderRadius: 3 }}>
+                          <span style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)', padding: '2px 6px', border: '1px solid var(--border)', borderRadius: 3 }}>
                             {thread.region}
                           </span>
                           {thread.confidence && (
-                            <span style={{ fontFamily: 'var(--mono)', fontSize: 8, color: confidenceColor(thread.confidence), marginLeft: 'auto' }}>
+                            <span style={{ fontFamily: 'var(--mono)', fontSize: 10, color: confidenceColor(thread.confidence), marginLeft: 'auto' }}>
                               {thread.confidence}% CONF
                             </span>
                           )}
@@ -469,7 +469,7 @@ export default function StoryComposer({ onClose, onPublished }) {
                     ...aiLabelStyle, marginBottom: 0,
                     color: headlineLoading ? 'var(--muted)' : headlineGenerated ? 'var(--accent)' : 'var(--muted)'
                   }}>
-                    {headlineLoading ? '⟳ GENERATING HEADLINE...' : headlineGenerated ? '✦ AI HEADLINE — EDIT IF NEEDED' : 'HEADLINE'}
+                    {headlineLoading ? '⟳ GENERATING HEADLINE...' : headlineGenerated ? '✦ AI HEADLINE — EDIT IF NEEDED' : 'Headline'}
                   </label>
                   {headlineGenerated && !headlineLoading && (
                     <button
@@ -508,7 +508,7 @@ export default function StoryComposer({ onClose, onPublished }) {
                     ...aiLabelStyle, marginBottom: 0,
                     color: summaryLoading ? 'var(--muted)' : summaryGenerated ? 'var(--accent)' : 'var(--muted)'
                   }}>
-                    {summaryLoading ? '⟳ SYNTHESISING SOURCES...' : summaryGenerated ? '✦ AI DRAFT — EDIT BEFORE PUBLISHING' : 'SUMMARY'}
+                    {summaryLoading ? '⟳ SYNTHESISING SOURCES...' : summaryGenerated ? '✦ AI DRAFT — EDIT BEFORE PUBLISHING' : 'Summary'}
                   </label>
                   {summaryGenerated && !summaryLoading && (
                     <button
@@ -545,14 +545,14 @@ export default function StoryComposer({ onClose, onPublished }) {
                 border: '1px solid var(--border)', borderRadius: 10,
                 background: 'var(--bg)', overflow: 'hidden'
               }}>
-                <div style={{ padding: '8px 14px', borderBottom: '1px solid var(--border)', fontFamily: 'var(--mono)', fontSize: 8, color: 'var(--muted)', letterSpacing: 1 }}>
-                  SOURCE POST PREVIEW
+                <div style={{ padding: '8px 14px', borderBottom: '1px solid var(--border)', fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)', letterSpacing: 0.3 }}>
+                  Source post preview
                 </div>
                 <div style={{ padding: 16 }}>
                   <div style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
-                    <span style={{ fontFamily: 'var(--mono)', fontSize: 9, padding: '3px 8px', borderRadius: 4, border: '1px solid var(--border)', color: 'var(--accent)', letterSpacing: 1 }}>{tag}</span>
-                    <span style={{ fontFamily: 'var(--mono)', fontSize: 9, padding: '3px 8px', borderRadius: 4, border: '1px solid var(--border)', color: 'var(--muted)', letterSpacing: 1 }}>{regionPlace ? regionPlace.short : 'No location'}</span>
-                    <span style={{ fontFamily: 'var(--mono)', fontSize: 9, padding: '3px 8px', borderRadius: 4, border: '1px solid color-mix(in srgb, var(--verified) 27%, transparent)', color: 'var(--verified)', letterSpacing: 1 }}>◆ OSINT</span>
+                    <span style={{ fontFamily: 'var(--mono)', fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid var(--border)', color: 'var(--accent)', letterSpacing: 0.3 }}>{tag}</span>
+                    <span style={{ fontFamily: 'var(--mono)', fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid var(--border)', color: 'var(--muted)', letterSpacing: 0.3 }}>{regionPlace ? regionPlace.short : 'No location'}</span>
+                    <span style={{ fontFamily: 'var(--mono)', fontSize: 11, padding: '3px 8px', borderRadius: 4, border: '1px solid color-mix(in srgb, var(--verified) 27%, transparent)', color: 'var(--verified)', letterSpacing: 0.3 }}>◆ OSINT</span>
                   </div>
                   <div style={{ fontSize: 13, color: 'var(--text)', lineHeight: 1.6, marginBottom: 12 }}>
                     {body}
@@ -561,7 +561,7 @@ export default function StoryComposer({ onClose, onPublished }) {
                     <div style={{
                       padding: '8px 12px', borderRadius: 6,
                       background: 'var(--story-active-bg)', border: '1px solid var(--topbar-hover)',
-                      fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--accent)'
+                      fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--accent)'
                     }}>
                       ◈ THREAD: {threadObj.headline}
                     </div>
@@ -569,7 +569,7 @@ export default function StoryComposer({ onClose, onPublished }) {
                     <div style={{
                       padding: '8px 12px', borderRadius: 6,
                       background: 'var(--tl-bg)', border: '1px solid var(--tl-bg)',
-                      fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--warn)'
+                      fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--warn)'
                     }}>
                       ⚡ Will be auto-grouped into a thread by the system
                     </div>
@@ -581,7 +581,7 @@ export default function StoryComposer({ onClose, onPublished }) {
                 <div style={{
                   padding: '10px 14px', borderRadius: 6,
                   background: 'color-mix(in srgb, var(--accent2) 10%, transparent)', border: '1px solid var(--accent2)',
-                  fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--accent2)'
+                  fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--accent2)'
                 }}>
                   {error}
                 </div>
@@ -597,11 +597,11 @@ export default function StoryComposer({ onClose, onPublished }) {
           flexShrink: 0, background: 'var(--surface)'
         }}>
           <button style={btnSecondary} onClick={step === 1 ? onClose : () => setStep(s => s - 1)}>
-            {step === 1 ? 'CANCEL' : '← BACK'}
+            {step === 1 ? 'Cancel' : '← Back'}
           </button>
           <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
             {step === 2 && (
-              <span style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--muted)' }}>
+              <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)' }}>
                 {threadId ? '1 thread selected' : 'no thread selected — auto-group'}
               </span>
             )}
@@ -611,7 +611,7 @@ export default function StoryComposer({ onClose, onPublished }) {
                 style={{ ...btnPrimary, opacity: step === 1 && !body.trim() ? 0.4 : 1, cursor: step === 1 && !body.trim() ? 'not-allowed' : 'pointer' }}
                 onClick={() => setStep(s => s + 1)}
               >
-                {step === 2 ? 'PREVIEW →' : 'NEXT →'}
+                {step === 2 ? 'Preview →' : 'Next →'}
               </button>
             ) : (
               <button
@@ -619,7 +619,7 @@ export default function StoryComposer({ onClose, onPublished }) {
                 onClick={handlePublish}
                 disabled={publishing}
               >
-                {publishing ? 'PUBLISHING...' : '◆ PUBLISH STORY'}
+                {publishing ? 'Publishing...' : '◆ PUBLISH STORY'}
               </button>
             )}
           </div>

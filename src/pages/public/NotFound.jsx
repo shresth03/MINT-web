@@ -29,9 +29,9 @@ export default function NotFound() {
           color: 'var(--muted)',
           borderRadius: 4,
           fontFamily: 'var(--mono)',
-          fontSize: 10,
+          fontSize: 12,
           cursor: 'pointer',
-          letterSpacing: 1,
+          letterSpacing: 0.3,
           transition: 'all 0.15s',
         }}
         onMouseOver={e => { e.currentTarget.style.borderColor = 'var(--accent)'; e.currentTarget.style.color = 'var(--accent)' }}

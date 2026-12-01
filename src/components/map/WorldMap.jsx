@@ -473,11 +473,11 @@ export default function WorldMap({ filter, onRegionClick, regions: propRegions }
         <div className="tooltip-box" style={{ left: tooltip.mx + 14, top: tooltip.my - 60 }}>
           <div className="tt-region">{tooltip.reg.name.toUpperCase()}</div>
           <div className="tt-count">{tooltip.reg.count}</div>
-          <div style={{ fontSize: 9, color: 'var(--muted)', fontFamily: 'var(--mono)', marginBottom: 4 }}>
+          <div style={{ fontSize: 11, color: 'var(--muted)', fontFamily: 'var(--mono)', marginBottom: 4 }}>
             active events
           </div>
           {tooltip.reg.breaking && (
-            <div style={{ fontFamily: 'var(--mono)', fontSize: 8, color: 'var(--accent2)', letterSpacing: 1, marginBottom: 4 }}>
+            <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--accent2)', letterSpacing: 0.3, marginBottom: 4 }}>
               ⚑ BREAKING EVENT
             </div>
           )}
@@ -508,7 +508,7 @@ export default function WorldMap({ filter, onRegionClick, regions: propRegions }
           >
             <div style={{
               fontFamily: "var(--mono)",
-              color: '#00d4ff', letterSpacing: 3, fontSize: 9,
+              color: '#00d4ff', letterSpacing: 0.3, fontSize: 11,
               marginBottom: 14, textTransform: 'uppercase',
             }}>
               ISRO · CHANDRAYAAN-3 · VIKRAM LANDER · SOUTH POLE · AUGUST 2023
@@ -533,7 +533,7 @@ export default function WorldMap({ filter, onRegionClick, regions: propRegions }
 
             <div style={{
               marginTop: 12, display: 'flex', justifyContent: 'space-between',
-              fontFamily: "var(--mono)", fontSize: 9,
+              fontFamily: "var(--mono)", fontSize: 11,
             }}>
               <span style={{ color: '#5a7a9a' }}>Pragyan rover · photographed by Vikram lander</span>
               <span style={{ color: '#3a5a6a' }}>ISRO 2023</span>

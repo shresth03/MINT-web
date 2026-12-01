@@ -81,7 +81,7 @@ export default function SearchPage() {
     width: size, height: size, borderRadius: '50%',
     background: 'var(--accent)',
     display: 'flex', alignItems: 'center', justifyContent: 'center',
-    fontSize: size === 28 ? 11 : 16, fontWeight: 700,
+    fontSize: size === 28 ? 11 : 16, fontWeight: 600,
     color: 'var(--on-accent)', flexShrink: 0, fontFamily: 'var(--mono)',
   })
 
@@ -100,8 +100,8 @@ export default function SearchPage() {
 
   const emptyState = {
     textAlign: 'center', padding: '48px 24px',
-    fontFamily: 'var(--mono)', fontSize: 11,
-    color: 'var(--muted)', letterSpacing: 1,
+    fontFamily: 'var(--mono)', fontSize: 12,
+    color: 'var(--muted)', letterSpacing: 0.3,
   }
 
   return (
@@ -142,7 +142,7 @@ export default function SearchPage() {
             style={{display:'flex',alignItems:'center'}}><X size={16} /></button>
           )}
         </div>
-        <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)', letterSpacing: 1, marginBottom: 16 }}>
+        <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', letterSpacing: 0.3, marginBottom: 16 }}>
           ⌘K to focus · ESC to go back · Search #hashtags directly
         </div>
 
@@ -189,13 +189,13 @@ export default function SearchPage() {
         {/* Active filters row */}
         {(tagFilter || dateFilter !== 'all') && (
           <div style={{ display: 'flex', gap: 8, marginBottom: 16, alignItems: 'center', flexWrap: 'wrap' }}>
-            <span style={{ fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--muted)', letterSpacing: 1 }}>FILTERS:</span>
+            <span style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)', letterSpacing: 0.3 }}>FILTERS:</span>
             {tagFilter && (
               <span style={{
                 display: 'flex', alignItems: 'center', gap: 4,
                 padding: '3px 8px', borderRadius: 10,
                 border: '1px solid var(--accent)', color: 'var(--accent)',
-                fontFamily: 'var(--mono)', fontSize: 9,
+                fontFamily: 'var(--mono)', fontSize: 11,
               }}>
                 #{tagFilter}
                 <button onClick={() => applyTagFilter(tagFilter)} style={{ background: 'none', border: 'none', color: 'var(--accent)', cursor: 'pointer', padding: 0, display:'flex', alignItems:'center' }}><X size={12} /></button>
@@ -206,7 +206,7 @@ export default function SearchPage() {
                 display: 'flex', alignItems: 'center', gap: 4,
                 padding: '3px 8px', borderRadius: 10,
                 border: '1px solid var(--accent)', color: 'var(--accent)',
-                fontFamily: 'var(--mono)', fontSize: 9,
+                fontFamily: 'var(--mono)', fontSize: 11,
               }}>
                 {DATE_OPTIONS.find(d => d.id === dateFilter)?.label}
                 <button onClick={() => applyDateFilter('all')} style={{ background: 'none', border: 'none', color: 'var(--accent)', cursor: 'pointer', padding: 0, display:'flex', alignItems:'center' }}><X size={12} /></button>
@@ -249,7 +249,7 @@ export default function SearchPage() {
                 >
                   {t.label}
                   <span style={{
-                    fontFamily: 'var(--mono)', fontSize: 9, padding: '2px 7px',
+                    fontFamily: 'var(--mono)', fontSize: 11, padding: '2px 7px',
                     background: 'var(--surface2)', border: '1px solid var(--border)',
                     borderRadius: 10, color: 'var(--muted)', marginLeft: 6,
                   }}>
@@ -279,8 +279,8 @@ export default function SearchPage() {
                       {s.tag}
                     </span>
                     <span style={tagStyle()}>{s.region}</span>
-                    <span style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)' }}><TimeStamp value={s.created_at} /></span>
-                    <span style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--accent)', marginLeft: 'auto' }}>
+                    <span style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)' }}><TimeStamp value={s.created_at} /></span>
+                    <span style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--accent)', marginLeft: 'auto' }}>
                       {s.confidence}% confidence
                     </span>
                   </div>
@@ -309,7 +309,7 @@ export default function SearchPage() {
                     <span
                       onClick={e => { e.stopPropagation(); navigate(`/channel/${p.users?.username}`) }}
                       style={{
-                        fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600, cursor: 'pointer',
+                        fontFamily: 'var(--mono)', fontSize: 13, fontWeight: 600, cursor: 'pointer',
                         color: p.users?.role === 'osint' ? 'var(--verified)'
                           : p.users?.role === 'admin' ? 'var(--accent)' : 'var(--text)'
                       }}
@@ -317,14 +317,14 @@ export default function SearchPage() {
                       {p.users?.username || 'Unknown'}
                       {p.users?.role === 'osint' && <BadgeCheck size={11} style={{ color: 'var(--verified)', marginLeft: 4, display:'inline', verticalAlign:'middle' }} />}
                     </span>
-                    <span style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)' }}>
+                    <span style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)' }}>
                       <TimeStamp value={p.created_at} />
                     </span>
                     {p.tag && (
                       <span
                         onClick={e => { e.stopPropagation(); applyTagFilter(p.tag) }}
                         style={{
-                          marginLeft: 'auto', fontFamily: 'var(--mono)', fontSize: 9, letterSpacing: 1,
+                          marginLeft: 'auto', fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: 0.3,
                           padding: '2px 8px', borderRadius: 10, cursor: 'pointer',
                           border: '1px solid var(--verified)', color: 'var(--verified)',
                         }}
@@ -337,8 +337,8 @@ export default function SearchPage() {
                     {highlight(p.body, query)}
                   </div>
                   <div style={{ display: 'flex', gap: 12 }}>
-                    <span style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)', display:'flex', alignItems:'center', gap:4 }}><Heart size={11} /> {p.likes || 0}</span>
-                    <span style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)', display:'flex', alignItems:'center', gap:4 }}><MessageCircle size={11} /> {p.reply_count || 0}</span>
+                    <span style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', display:'flex', alignItems:'center', gap:4 }}><Heart size={11} /> {p.likes || 0}</span>
+                    <span style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', display:'flex', alignItems:'center', gap:4 }}><MessageCircle size={11} /> {p.reply_count || 0}</span>
                   </div>
                 </div>
               ))
@@ -362,16 +362,16 @@ export default function SearchPage() {
                     <div style={{ flex: 1 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                         <span style={{
-                          fontFamily: 'var(--mono)', fontSize: 12, fontWeight: 600,
+                          fontFamily: 'var(--mono)', fontSize: 13, fontWeight: 600,
                           color: u.role === 'osint' ? 'var(--verified)'
                             : u.role === 'admin' ? 'var(--accent)' : 'var(--text)'
                         }}>
                           {highlight(u.username, query)}
                         </span>
-                        {u.role === 'osint' && <span style={{ color: 'var(--verified)', fontSize: 10, fontFamily: 'var(--mono)', display:'flex', alignItems:'center', gap:3 }}><BadgeCheck size={10} /> VERIFIED</span>}
-                        {u.role === 'admin' && <span style={{ color: 'var(--accent)', fontSize: 10, fontFamily: 'var(--mono)', display:'flex', alignItems:'center', gap:3 }}><ShieldAlert size={10} /> ADMIN</span>}
+                        {u.role === 'osint' && <span style={{ color: 'var(--verified)', fontSize: 12, fontFamily: 'var(--mono)', display:'flex', alignItems:'center', gap:3 }}><BadgeCheck size={10} /> VERIFIED</span>}
+                        {u.role === 'admin' && <span style={{ color: 'var(--accent)', fontSize: 12, fontFamily: 'var(--mono)', display:'flex', alignItems:'center', gap:3 }}><ShieldAlert size={10} /> ADMIN</span>}
                       </div>
-                      <div style={{ fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--muted)', marginTop: 2 }}>
+                      <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', marginTop: 2 }}>
                         @{u.username} · Score: {u.score || 0}/100
                       </div>
                     </div>

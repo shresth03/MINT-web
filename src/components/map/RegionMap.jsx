@@ -27,7 +27,7 @@ export default function RegionMap({ region }) {
     return (
       <div className="map-body" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 10 }}>
         <MapPin size={22} style={{ color: 'var(--muted)' }} />
-        <div style={{ fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--muted)', letterSpacing: 1, textAlign: 'center', maxWidth: 260 }}>
+        <div style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--muted)', letterSpacing: 0.3, textAlign: 'center', maxWidth: 260 }}>
           Google Maps not configured.
           <div style={{ marginTop: 4, fontSize: 10 }}>Set VITE_GOOGLE_MAPS_API_KEY to enable the region drill-down.</div>
         </div>
